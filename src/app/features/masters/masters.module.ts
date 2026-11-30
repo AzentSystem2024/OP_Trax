@@ -57,7 +57,7 @@ import { FacilityMultiplierMasterComponent } from './pages/facility-multiplier-m
 import { FacilityRegionComponent } from './pages/facility-region/facility-region.component';
 import { FacilityRegionNewFormModule } from '../../pages/POP-UP_PAGES/facility-region-new-form/facility-region-new-form.component';
 import { FacilityTypeComponent } from './pages/facility-type/facility-type.component';
-import { FacilityTypeNewFormModule } from '../../pages/POP-UP_PAGES/facility-type-new-form/facility-type-new-form.component';
+import { FacilityTypeNewFormModule } from './pages/facility/pop-up-pages/facility-type-new-form/facility-type-new-form.component';
 import { IcdAdocMappingComponent } from './pages/icd-adoc-mapping/icd-adoc-mapping.component';
 import { ImportMasterDataComponent } from './pages/import-master-data/import-master-data.component';
 import { ImportMasterDataFormModule } from '../../pages/POP-UP_PAGES/import-master-data-form/import-master-data-form.component';

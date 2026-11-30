@@ -6,7 +6,7 @@ import { NotificationService } from 'src/app/services/notification.service';
 import { DataService } from 'src/app/services';
 import {
   FacilityTypeNewFormComponent,
-} from '../../../../pages/POP-UP_PAGES/facility-type-new-form/facility-type-new-form.component';
+} from '../facility/pop-up-pages/facility-type-new-form/facility-type-new-form.component';
 import DataSource from 'devextreme/data/data_source';
 import { ActivatedRoute, Router } from '@angular/router';
 @Component({

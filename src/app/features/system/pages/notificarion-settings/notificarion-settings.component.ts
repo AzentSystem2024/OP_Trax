@@ -268,7 +268,24 @@ export class NotificationSettingsComponent implements OnInit {
     //   return;
     // }
 
-    const userID: any = JSON.parse(localStorage.getItem('logData')).UserID;
+    const logDataString = localStorage.getItem('logData');
+    if (!logDataString) {
+      this.notificationService.showNotification(
+        'User session is unavailable. Please sign in again.',
+        'error',
+      );
+      return;
+    }
+
+    const userID = JSON.parse(logDataString).UserID;
+    if (userID == null) {
+      this.notificationService.showNotification(
+        'User session is unavailable. Please sign in again.',
+        'error',
+      );
+      return;
+    }
+
     const receiverid = this.TestMailReceiverID ?? '';
     const subject = this.TestMailSubject;
     const Message = this.TestMailMessageBody;
