@@ -7,7 +7,7 @@ import { ReportService } from 'src/app/services/Report-data.service';
 import { MasterReportService } from '../../../../pages/MASTER PAGES/master-report.service';
 import {
   FacilityGroupNewFormComponent,
-} from '../../../../pages/POP-UP_PAGES/facility-group-new-form/facility-group-new-form.component';
+} from './pop-up-pages/facility-group-new-form/facility-group-new-form.component';
 import DataSource from 'devextreme/data/data_source';
 import { ActivatedRoute, Router } from '@angular/router';
 

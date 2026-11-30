@@ -52,7 +52,7 @@ import { DepartmentNewFormModule } from '../../pages/POP-UP_PAGES/department-new
 import { DepartmentEditFormModule } from '../../pages/POP-UP_PAGES/department-edit-form/department-edit-form.component';
 import { FacilityListComponent } from './pages/facility/facility-list.component';
 import { FacilityGroupListComponent } from './pages/facility-group/facility-group-list.component';
-import { FacilityGroupNewFormModule } from '../../pages/POP-UP_PAGES/facility-group-new-form/facility-group-new-form.component';
+import { FacilityGroupNewFormModule } from './pages/facility-group/pop-up-pages/facility-group-new-form/facility-group-new-form.component';
 import { FacilityMultiplierMasterComponent } from './pages/facility-multiplier-master/facility-multiplier-master.component';
 import { FacilityRegionComponent } from './pages/facility-region/facility-region.component';
 import { FacilityRegionNewFormModule } from '../../pages/POP-UP_PAGES/facility-region-new-form/facility-region-new-form.component';
