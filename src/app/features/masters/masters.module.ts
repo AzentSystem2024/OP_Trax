@@ -29,7 +29,7 @@ import { ADOCGroupComponent } from './pages/adoc-category/adoc-group.component';
 import { ADOCClassComponent } from './pages/adoc-class/adoc-class.component';
 import { AdocCountingRulesComponent } from './pages/adoc-counting-rules/adoc-counting-rules.component';
 import { AdocPriceMasterComponent } from './pages/adoc-price-master/price-master.component';
-import { AdocClassEditFormModule } from '../../pages/POP-UP_PAGES/adoc-class-edit-form/adoc-class-edit-form.component';
+import { AdocClassEditFormModule } from './pages/adoc-class/pop-up-pages/adoc-class-edit-form/adoc-class-edit-form.component';
 import { ClinicianComponent } from './pages/clinician/clinician.component';
 import { ClinicianNewFormModule } from '../../pages/POP-UP_PAGES/clinician-new-form/clinician-new-form.component';
 import { ClinicianEditFormModule } from '../../pages/POP-UP_PAGES/clinician-edit-form/clinician-edit-form.component';

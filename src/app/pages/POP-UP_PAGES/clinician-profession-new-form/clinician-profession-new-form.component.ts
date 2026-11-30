@@ -7,7 +7,6 @@ import { FormTextboxModule, FormPhotoUploaderModule } from 'src/app/components';
 @Component({
   selector: 'app-clinician-profession-new-form',
   templateUrl: './clinician-profession-new-form.component.html',
-  styleUrls: ['./clinician-profession-new-form.component.scss']
 })
 export class ClinicianProfessionNewFormComponent {
   clinicianProfession = {

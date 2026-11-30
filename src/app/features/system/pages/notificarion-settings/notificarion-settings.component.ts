@@ -1,14 +1,34 @@
 import { Message } from 'src/app/types/messages';
-import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { CommonModule } from '@angular/common';
 import {
+  Component,
+  NgModule,
+  OnDestroy,
+  OnInit,
+  ViewChild,
+} from '@angular/core';
+import { DxTabsModule } from 'devextreme-angular/ui/tabs';
+import {
+  DxFormModule,
+  DxTextBoxModule,
+  DxTextAreaModule,
+  DxButtonModule,
   DxFormComponent,
+  DxCheckBoxModule,
+  DxValidatorModule,
   DxValidatorComponent,
+  DxPopupModule,
+  DxDataGridModule,
   DxDataGridComponent,
+  DxValidationGroupModule,
 } from 'devextreme-angular';
 import {
   DxHtmlEditorComponent,
+  DxHtmlEditorModule,
   DxHtmlEditorTypes,
 } from 'devextreme-angular/ui/html-editor';
+
+import { DxTabPanelModule } from 'devextreme-angular';
 import { SystemServicesService } from '../../../../pages/SYSTEM PAGES/system-services.service';
 import { DxTextBoxTypes } from 'devextreme-angular/ui/text-box';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -248,7 +268,7 @@ export class NotificationSettingsComponent implements OnInit {
     //   return;
     // }
 
-    const userID: any = JSON.parse(localStorage.getItem('logData') ?? '{}').UserID;
+    const userID: any = JSON.parse(localStorage.getItem('logData')).UserID;
     const receiverid = this.TestMailReceiverID ?? '';
     const subject = this.TestMailSubject;
     const Message = this.TestMailMessageBody;

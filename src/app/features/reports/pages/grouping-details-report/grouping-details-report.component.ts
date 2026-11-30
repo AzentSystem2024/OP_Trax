@@ -51,7 +51,7 @@ import {
   CptMasterEditFormComponent,
   CptMasterEditFormModule,
 } from '../../../../pages/POP-UP_PAGES/cpt-master-edit-form/cpt-master-edit-form.component';
-import { AdocDetailPopupModule } from '../../../../pages/POP-UP_PAGES/adoc-detail-popup/adoc-detail-popup.component';
+import { AdocDetailPopupModule } from '../../../masters/pages/adoc-class/pop-up-pages/adoc-detail-popup/adoc-detail-popup.component';
 import { Subscription } from 'rxjs';
 
 @Component({
