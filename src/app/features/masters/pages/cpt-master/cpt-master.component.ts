@@ -1,6 +1,6 @@
 import { Component, ViewChild } from '@angular/core';
 import { DxDataGridComponent } from 'devextreme-angular';
-import { CptMasterNewFormComponent } from '../../../../pages/POP-UP_PAGES/cpt-master-new-form/cpt-master-new-form.component';
+import { CptMasterNewFormComponent } from './pop-up-pages/cpt-master-new-form/cpt-master-new-form.component';
 import { ReportService } from 'src/app/services/Report-data.service';
 import { MasterReportService } from '../../../../pages/MASTER PAGES/master-report.service';
 import DataSource from 'devextreme/data/data_source';
@@ -9,7 +9,7 @@ import { NotificationService } from 'src/app/services/notification.service';
 import { DataService } from 'src/app/services';
 import {
   CptMasterEditFormComponent,
-} from '../../../../pages/POP-UP_PAGES/cpt-master-edit-form/cpt-master-edit-form.component';
+} from './pop-up-pages/cpt-master-edit-form/cpt-master-edit-form.component';
 
 @Component({
   selector: 'app-cpt-master',

@@ -50,7 +50,7 @@ import { DxoSummaryModule } from 'devextreme-angular/ui/nested';
 import {
   CptMasterEditFormComponent,
   CptMasterEditFormModule,
-} from '../../../../pages/POP-UP_PAGES/cpt-master-edit-form/cpt-master-edit-form.component';
+} from '../../../masters/pages/cpt-master/pop-up-pages/cpt-master-edit-form/cpt-master-edit-form.component';
 import { AdocDetailPopupModule } from '../../../masters/pages/adoc-class/pop-up-pages/adoc-detail-popup/adoc-detail-popup.component';
 import { Subscription } from 'rxjs';
 

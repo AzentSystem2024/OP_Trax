@@ -1,24 +1,17 @@
 import { CommonModule } from '@angular/common';
-import {
-  Component,
-  Input,
-  NgModule,
-  OnChanges,
-  OnInit,
-  SimpleChanges,
-  ViewChild,
-} from '@angular/core';
+import { Component, NgModule, OnInit } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
 import {
+  DxBoxModule,
   DxButtonModule,
-  DxDataGridComponent,
   DxDataGridModule,
-  DxDropDownBoxComponent,
+  DxDateBoxModule,
   DxDropDownBoxModule,
   DxFormModule,
   DxNumberBoxModule,
   DxRadioGroupModule,
   DxSelectBoxModule,
+  DxTagBoxModule,
   DxTextAreaModule,
   DxTextBoxModule,
   DxValidatorModule,
@@ -26,18 +19,16 @@ import {
   DxLoadIndicatorModule,
 } from 'devextreme-angular';
 import { FormTextboxModule } from 'src/app/components';
-import { MasterReportService } from '../../MASTER PAGES/master-report.service';
-import { DataService } from 'src/app/services';
+import { MasterReportService } from '../../../../../../pages/MASTER PAGES/master-report.service';
 import { firstValueFrom } from 'rxjs';
+import { DataService } from 'src/app/services';
 
 @Component({
-  selector: 'app-cpt-master-edit-form',
-  templateUrl: './cpt-master-edit-form.component.html',
-  styleUrls: ['./cpt-master-edit-form.component.scss'],
+  selector: 'app-cpt-master-new-form',
+  templateUrl: './cpt-master-new-form.component.html',
+  styleUrls: ['./cpt-master-new-form.component.scss'],
 })
-export class CptMasterEditFormComponent implements OnChanges, OnInit {
-  @Input() formData: any;
-
+export class CptMasterNewFormComponent implements OnInit {
   CptType_DropDownData: any;
 
   newCptMasterData: any = {
@@ -49,21 +40,21 @@ export class CptMasterEditFormComponent implements OnChanges, OnInit {
     ADOCApplicationID: 0,
   };
 
+  dropdownsLoaded = false;
   specialityDataSource: any[] = [];
   ADOCClassDataSource: any[] = [];
   ADOCgroupDataSource: any[] = [];
   allADOCClassDataSource: any;
+
   ADOCApplicationDataSource: any[] = [];
   serviceCategoryDataSource: any[] = [];
-
-  dropdownsLoaded = false;
 
   constructor(
     private masterService: MasterReportService,
     private dataService: DataService,
   ) {}
 
-  getUpdateCptMasterData = () => ({
+  getNewCptMasterData = () => ({
     ...this.newCptMasterData,
     CPTADOCMappings: (this.newCptMasterData.CPTADOCMappings || [])
       .filter(
@@ -75,66 +66,38 @@ export class CptMasterEditFormComponent implements OnChanges, OnInit {
       .map((x: any) => {
         const { __KEY__, ...rest } = x;
         return {
-          ...rest,
+          ...rest
         };
       }),
   });
 
-  async ngOnInit() {
+  async ngOnInit(): Promise<void> {
     try {
       await Promise.all([
         this.getCpt_DropDown(),
+        this.getSpecialityDropdown(),
         this.get_ADOC_CLASS_Dropdown(),
         this.get_ADOC_GROUP_Dropdown(),
-        this.getSpecialityDropdown(),
         this.get_ADOC_Application_Dropdown(),
         this.getServiceCategoryDropdown(),
       ]);
 
       this.dropdownsLoaded = true;
-      this.bindFormData();
+
+      if (!this.newCptMasterData.CPTADOCMappings.length) {
+        this.newCptMasterData.CPTADOCMappings = [
+          {
+            SpecialityID: null,
+            ICDCode: '',
+            ADOCClassID: null,
+            ADOCCategoryID: null,
+          },
+        ];
+      }
     } catch (error) {
-      console.error(error);
+      console.error('Initialization error:', error);
     }
   }
-
-  async ngOnChanges(changes: SimpleChanges) {
-    if (!changes['formData'] || !this.formData?.ID) {
-      return;
-    }
-
-    this.bindFormData();
-  }
-
-  private bindFormData(): void {
-    if (!this.dropdownsLoaded || !this.formData) {
-      return;
-    }
-
-    this.newCptMasterData = {
-      ...this.formData,
-      ServiceCategoryID:
-        this.formData.ServiceCategoryID ??
-        null,
-      ADOCApplicationID:
-        this.formData.ADOCApplicationID ?? this.formData.ADOCApplication ?? 0,
-      CPTADOCMappings: [...(this.formData.CPTADOC || [])],
-    };
-
-    const hasEmptyRow = this.newCptMasterData.CPTADOCMappings.some(
-      (row: any) =>
-        (row.SpecialityID == null || row.SpecialityID === '') &&
-        (row.ADOCClassID == null || row.ADOCClassID === '') &&
-        (row.ADOCCategoryID == null || row.ADOCCategoryID === '') &&
-        (row.ICDCode == null || row.ICDCode === ''),
-    );
-
-    this.newCptMasterData.CPTADOCMappings = [
-      ...this.newCptMasterData.CPTADOCMappings,
-    ];
-  }
-
-  onAdocApplicationChanged(e: any) {}
 
   async getSpecialityDropdown(): Promise<void> {
     const response: any = await firstValueFrom(
@@ -157,9 +120,7 @@ export class CptMasterEditFormComponent implements OnChanges, OnInit {
       this.dataService.Get_GropDown('ADOC_GROUP'),
     );
 
-    if (response) {
-      this.ADOCgroupDataSource = response;
-    }
+    this.ADOCgroupDataSource = response || [];
   }
 
   async get_ADOC_CLASS_Dropdown(): Promise<void> {
@@ -167,10 +128,8 @@ export class CptMasterEditFormComponent implements OnChanges, OnInit {
       this.dataService.Get_GropDown('ADOC_CLASS'),
     );
 
-    if (response) {
-      this.allADOCClassDataSource = response;
-      this.ADOCClassDataSource = response;
-    }
+    this.allADOCClassDataSource = response || [];
+    this.ADOCClassDataSource = [...this.allADOCClassDataSource];
   }
 
   async get_ADOC_Application_Dropdown(): Promise<void> {
@@ -189,7 +148,70 @@ export class CptMasterEditFormComponent implements OnChanges, OnInit {
     this.serviceCategoryDataSource = response || [];
   }
 
+  onADOCGroupChanged(e: any) {
+    this.newCptMasterData.ADOCClassID = null;
+
+    if (!e.value) {
+      this.ADOCClassDataSource = [];
+      return;
+    }
+
+    const selectedGroup = this.ADOCgroupDataSource.find(
+      (x) => x.ID === e.value,
+    );
+
+    const prefix = selectedGroup.DESCRIPTION.split('-')[0]
+      .trim()
+      .charAt(0)
+      .toUpperCase();
+
+    this.ADOCClassDataSource = this.allADOCClassDataSource.filter((x: any) =>
+      x.DESCRIPTION?.trim().toUpperCase().startsWith(prefix),
+    );
+  }
+
+  checkDuplicateCPTCode = (params: any): Promise<boolean> => {
+    const inputValue = params.value?.toLowerCase().trim();
+
+    if (!inputValue) {
+      return Promise.resolve(true);
+    }
+    return new Promise((resolve) => {
+      this.masterService.Get_GropDown('CPT_CODE').subscribe({
+        next: (res: any) => {
+          const exists = res?.some(
+            (item: any) =>
+              item.DESCRIPTION?.toLowerCase().trim() === inputValue,
+          );
+          resolve(!exists);
+        },
+        error: () => {
+          resolve(true);
+        },
+      });
+    });
+  };
+
+  onAdocApplicationChanged(e: any) {
+    
+  }
+
   onEditorPreparingADOC(e: any) {
+    // Prevent duplicate Specialty selection
+    // if (e.parentType === 'dataRow' && e.dataField === 'SpecialityID') {
+    //   const currentRow = e.row?.data;
+
+    //   e.editorOptions.dataSource = this.specialityDataSource.filter(
+    //     (speciality: any) => {
+    //       return !this.newCptMasterData.CPTADOCMappings.some(
+    //         (row: any) =>
+    //           row !== currentRow && row.SpecialityID === speciality.ID,
+    //       );
+    //     },
+    //   );
+    // }
+
+    // ADOC Class
     if (e.parentType === 'dataRow' && e.dataField === 'ADOCClassID') {
       const originalHandler = e.editorOptions.onValueChanged;
 
@@ -290,6 +312,23 @@ export class CptMasterEditFormComponent implements OnChanges, OnInit {
         }, 50);
       };
     }
+
+
+  }
+
+  onADOCRowRemoving(e: any) {
+    const row = e.data;
+
+    const isEmptyRow =
+      (row.SpecialityID == null || row.SpecialityID === '') &&
+      (row.ADOCClassID == null || row.ADOCClassID === '') &&
+      (row.ADOCCategoryID == null || row.ADOCCategoryID === '') &&
+      (row.ICDCode == null || row.ICDCode.trim() === '');
+
+    // Prevent deleting the empty row
+    if (isEmptyRow) {
+      e.cancel = true;
+    }
   }
 
   onInitNewRowADOC(e: any) {
@@ -321,7 +360,7 @@ export class CptMasterEditFormComponent implements OnChanges, OnInit {
       CPTTypeID: null,
       ServiceCategoryID: null,
       CPTADOCMappings: [],
-      ADOCApplicationID: null,
+      ADOCApplicationID: 0,
     };
   }
 }
@@ -335,15 +374,18 @@ export class CptMasterEditFormComponent implements OnChanges, OnInit {
     CommonModule,
     ReactiveFormsModule,
     DxSelectBoxModule,
+    DxBoxModule,
     DxNumberBoxModule,
+    DxTagBoxModule,
     DxDataGridModule,
     DxDropDownBoxModule,
     DxButtonModule,
     DxRadioGroupModule,
+    DxDateBoxModule,
     DxCheckBoxModule,
     DxLoadIndicatorModule,
   ],
-  declarations: [CptMasterEditFormComponent],
-  exports: [CptMasterEditFormComponent],
+  declarations: [CptMasterNewFormComponent],
+  exports: [CptMasterNewFormComponent],
 })
-export class CptMasterEditFormModule {}
+export class CptMasterNewFormModule {}

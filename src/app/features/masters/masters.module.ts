@@ -41,10 +41,10 @@ import { ClinicianProfessionComponent } from './pages/clinician-profession/clini
 import { ClinicianProfessionNewFormModule } from './pages/clinician-profession/pop-up-pages/clinician-profession-new-form/clinician-profession-new-form.component';
 import { CPTCostingDepartmentAllocationComponent } from './pages/cpt-costing-department-allocation/cpt-costing-department-allocation.component';
 import { CPTMasterComponent } from './pages/cpt-master/cpt-master.component';
-import { CptMasterNewFormModule } from '../../pages/POP-UP_PAGES/cpt-master-new-form/cpt-master-new-form.component';
-import { CptMasterEditFormModule } from '../../pages/POP-UP_PAGES/cpt-master-edit-form/cpt-master-edit-form.component';
+import { CptMasterNewFormModule } from './pages/cpt-master/pop-up-pages/cpt-master-new-form/cpt-master-new-form.component';
+import { CptMasterEditFormModule } from './pages/cpt-master/pop-up-pages/cpt-master-edit-form/cpt-master-edit-form.component';
 import { CPTTypeComponent } from './pages/cpt-type/cpt-type.component';
-import { CptTypeNewFormModule } from '../../pages/POP-UP_PAGES/cpt-type-new-form/cpt-type-new-form.component';
+import { CptTypeNewFormModule } from './pages/cpt-master/pop-up-pages/cpt-type-new-form/cpt-type-new-form.component';
 import { CPTWeightageComponent } from './pages/cpt-weightage/cpt-weightage.component';
 import { DepartmentListComponent } from './pages/department/department-list.component';
 import { ContactPanelModule } from 'src/app/components/library/contact-panel/contact-panel.component';
