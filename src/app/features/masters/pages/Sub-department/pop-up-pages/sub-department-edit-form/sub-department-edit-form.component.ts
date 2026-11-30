@@ -1,4 +1,4 @@
-import { Component, EventEmitter, NgModule, OnInit, Output, ViewChild } from '@angular/core';
+import { Component, EventEmitter, Input, NgModule, OnChanges, OnInit, Output, SimpleChanges, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { DxButtonModule, DxCheckBoxModule, DxFormComponent, DxFormModule, DxTextAreaModule, DxValidationGroupComponent, DxValidationGroupModule, DxValidatorModule } from 'devextreme-angular';
 import { FormTextboxModule, FormPhotoUploaderModule } from 'src/app/components';
@@ -8,31 +8,31 @@ import { NotificationService } from 'src/app/services/notification.service';
 import { DataService } from 'src/app/services';
 import { DxSelectBoxModule } from 'devextreme-angular';
 import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
-import { MasterReportService } from '../../MASTER PAGES/master-report.service';
+import { MasterReportService } from '../../../../../../pages/MASTER PAGES/master-report.service';
 import validationEngine from 'devextreme/ui/validation_engine';
 
 @Component({
-  selector: 'sub-department-new-form',
-  templateUrl: './sub-department-new-form.component.html',
-  styleUrls: ['./sub-department-new-form.component.scss'],
+  selector: 'sub-department-edit-form',
+  templateUrl: './sub-department-edit-form.component.html',
+  styleUrls: ['./sub-department-edit-form.component.scss'],
   providers: [DataService],
 })
-export class SubDepartmentNewFormComponent {
-  @ViewChild('validationGroup', { static: false }) validationGroup: any;
-
+export class SubDepartmentEditFormComponent implements OnChanges {
+  @Input() departmentData: any;
   @Output() formClosed: EventEmitter<void> = new EventEmitter<void>();
+  @ViewChild('validationGroup', { static: false }) validationGroup: any;
   
 
-  newDepartmentData = {
+  newDepartmentData:any = {
     ID: '',
     SUB_DEPARTMENT: '',
     DEPARTMENT_ID: '',
+    IS_INACTIVE:''
   };
 
   newDepartment = this.newDepartmentData;
   Department_DropDownData: any;
   Denial_Category_DropDownData: any;
-
   getSizeQualifier = getSizeQualifier;
 
   constructor(private service: MasterReportService, private notificationService: NotificationService) {
@@ -41,9 +41,9 @@ export class SubDepartmentNewFormComponent {
 
   getNewDenialData = () => ({ ...this.newDepartment });
 
-  reset_NewDenialFormData() {
-    this.newDepartment.SUB_DEPARTMENT = '';
-    this.newDepartment.DEPARTMENT_ID = '';
+  resetFormData() {
+    this.newDepartmentData.DEPARTMENT = '';
+    this.newDepartmentData.COST_BUCKET_ID = '';
 
   }
   //=============Get Denial Type Drop dwn Data==============================
@@ -53,56 +53,59 @@ export class SubDepartmentNewFormComponent {
     });
   }
 
-  checkDuplicateSubDepartment = (params: any): Promise<boolean> => {
-  return new Promise((resolve, reject) => {
-    const subDep = params.value?.toLowerCase().trim();
-    const selectedDeptId = this.newDepartmentData.DEPARTMENT_ID;
+  ngOnChanges(changes: SimpleChanges): void {
 
-    if (!subDep || !selectedDeptId) {
-      resolve(true); // Don’t validate if department not selected
+  if (changes['departmentData'] && changes['departmentData'].currentValue) {
+    this.newDepartmentData = { ...this.departmentData };
+  }
+}
+
+checkDuplicateSubDepartment = (params: any): Promise<boolean> => {
+  return new Promise((resolve) => {
+    const inputValue = params.value?.toLowerCase().trim();
+    if (!inputValue) {
+      resolve(true);
       return;
     }
 
     this.service.getSubDepartmentData().subscribe({
       next: (res: any) => {
-        const existing = res.datas?.some(
-          (item: any) =>
-            item.SUB_DEPARTMENT?.toLowerCase().trim() === subDep &&
-            item.DEPARTMENT_ID === selectedDeptId
+        const existing = res.datas?.some((item: any) =>
+          item.SUB_DEPARTMENT?.toLowerCase().trim() === inputValue &&
+          item.DEPARTMENT_ID === this.newDepartmentData.DEPARTMENT_ID &&
+          item.ID !== this.newDepartmentData.ID // Exclude current record
         );
-        resolve(!existing); // false = show validation error
+        resolve(!existing);
       },
-      error: () => resolve(true) // Ignore error, allow saving
+      error: () => resolve(true),
     });
   });
 };
 
-  onSaveDepartment(validationGroup: DxValidationGroupComponent) {
+
+  onUpdateDepartment(validationGroup: DxValidationGroupComponent) {
   const result = validationGroup.instance.validate();
 
   if (result.status === 'pending') {
     result.complete.then((res: any) => {
       if (res.isValid) {
-        this.proceedToSave();
+        this.proceedToUpdate();
       }
     });
   } else if (result.isValid) {
-    this.proceedToSave();
+    this.proceedToUpdate();
   }
 }
 
-proceedToSave() {
-  const subdep = this.newDepartmentData.SUB_DEPARTMENT;
-  const departmentID = this.newDepartmentData.DEPARTMENT_ID;
+proceedToUpdate() {
+  const { ID, SUB_DEPARTMENT, DEPARTMENT_ID, IS_INACTIVE } = this.newDepartmentData;
 
-  this.service.addSubDepartment(subdep, departmentID).subscribe((res: any) => {
-    if (res.flag === '1') {
-      this.notificationService.showNotification("Sub Department saved successfully!", "success");
-      this.newDepartmentData.SUB_DEPARTMENT = '';
-      this.newDepartmentData.DEPARTMENT_ID = '';
+  this.service.updateSubDepartment(ID, SUB_DEPARTMENT, DEPARTMENT_ID, IS_INACTIVE).subscribe((res: any) => {
+    if (res.flag == '1') {
+      this.notificationService.showNotification('Sub Department updated successfully!', 'success');
       this.formClosed.emit();
     } else {
-      this.notificationService.showNotification("Failed to save Sub Department. Please try again.", "error");
+      this.notificationService.showNotification('Failed to update. Please try again.', 'error');
     }
   });
 }
@@ -124,7 +127,7 @@ proceedToSave() {
     DxValidatorModule,
     DxValidationGroupModule
   ],
-  declarations: [SubDepartmentNewFormComponent],
-  exports: [SubDepartmentNewFormComponent],
+  declarations: [SubDepartmentEditFormComponent],
+  exports: [SubDepartmentEditFormComponent],
 })
-export class SubDepartmentNewFormModule {}
+export class SubDepartmentEditFormModule {}

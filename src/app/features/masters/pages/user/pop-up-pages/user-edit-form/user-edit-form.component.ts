@@ -45,15 +45,15 @@ import {
   DxListModule,
   DxDropDownBoxModule,
 } from 'devextreme-angular';
-import { MasterReportService } from '../../MASTER PAGES/master-report.service';
+import { MasterReportService } from '../../../../../../pages/MASTER PAGES/master-report.service';
 import { FormTextboxModule } from 'src/app/components';
 import { BrowserModule } from '@angular/platform-browser';
 import CountryList from 'country-list-with-dial-code-and-flag';
-import { UserComponent } from '../../../features/masters/pages/user/user.component';
+import { UserComponent } from '../../user.component';
 import {
   ResetPasswordComponent,
   ResetPasswordModule,
-} from '../reset-password/reset-password.component';
+} from '../../../../../../pages/POP-UP_PAGES/reset-password/reset-password.component';
 import { NotificationService } from 'src/app/services/notification.service';
 
 @Component({

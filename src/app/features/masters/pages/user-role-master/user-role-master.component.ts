@@ -1,6 +1,6 @@
 import { Component, ViewChild } from '@angular/core';
 import { DxDataGridComponent } from 'devextreme-angular';
-import { UserLevelNewFormComponent } from '../../../../pages/POP-UP_PAGES/user-level-new-form/user-level-new-form.component';
+import { UserLevelNewFormComponent } from '../Sub-department/pop-up-pages/user-level-new-form/user-level-new-form.component';
 import { MasterReportService } from '../../../../pages/MASTER PAGES/master-report.service';
 import { ReportService } from 'src/app/services/Report-data.service';
 import DataSource from 'devextreme/data/data_source';
