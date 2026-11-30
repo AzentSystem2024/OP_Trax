@@ -31,10 +31,10 @@ import { AdocCountingRulesComponent } from './pages/adoc-counting-rules/adoc-cou
 import { AdocPriceMasterComponent } from './pages/adoc-price-master/price-master.component';
 import { AdocClassEditFormModule } from './pages/adoc-class/pop-up-pages/adoc-class-edit-form/adoc-class-edit-form.component';
 import { ClinicianComponent } from './pages/clinician/clinician.component';
-import { ClinicianNewFormModule } from '../../pages/POP-UP_PAGES/clinician-new-form/clinician-new-form.component';
-import { ClinicianEditFormModule } from '../../pages/POP-UP_PAGES/clinician-edit-form/clinician-edit-form.component';
+import { ClinicianNewFormModule } from './pages/clinician/pop-up-pages/clinician-new-form/clinician-new-form.component';
+import { ClinicianEditFormModule } from './pages/clinician-category/pop-up-pages/clinician-edit-form/clinician-edit-form.component';
 import { ClinicianCategoryComponent } from './pages/clinician-category/clinician-category.component';
-import { ClinicianCategoryNewFormModule } from '../../pages/POP-UP_PAGES/clinician-category-new-form/clinician-category-new-form.component';
+import { ClinicianCategoryNewFormModule } from './pages/clinician-category/pop-up-pages/clinician-category-new-form/clinician-category-new-form.component';
 import { ClinicianMajorComponent } from './pages/clinician-major/clinician-major.component';
 import { ClinicianMajorNewFormModule } from '../../pages/POP-UP_PAGES/clinician-major-new-form/clinician-major-new-form.component';
 import { ClinicianProfessionComponent } from './pages/clinician-profession/clinician-profession.component';

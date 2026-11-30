@@ -4,13 +4,13 @@ import { ReportService } from 'src/app/services/Report-data.service';
 import { MasterReportService } from '../../../../pages/MASTER PAGES/master-report.service';
 import { NotificationService } from 'src/app/services/notification.service';
 import { DataService } from 'src/app/services';
-import { ClinicianNewFormComponent } from '../../../../pages/POP-UP_PAGES/clinician-new-form/clinician-new-form.component';
+import { ClinicianNewFormComponent } from './pop-up-pages/clinician-new-form/clinician-new-form.component';
 import DataSource from 'devextreme/data/data_source';
 import { ActivatedRoute, Router } from '@angular/router';
 import { PopupStateService } from 'src/app/popupStateService.service';
 import {
   ClinicianEditFormComponent,
-} from '../../../../pages/POP-UP_PAGES/clinician-edit-form/clinician-edit-form.component';
+} from '../clinician-category/pop-up-pages/clinician-edit-form/clinician-edit-form.component';
 @Component({
   selector: 'app-clinician',
   templateUrl: './clinician.component.html',

@@ -10,7 +10,7 @@ import {
   DxValidatorComponent,
 } from 'devextreme-angular';
 import { FormTextboxModule, FormPhotoUploaderModule } from 'src/app/components';
-import { MasterReportService } from '../../MASTER PAGES/master-report.service';
+import { MasterReportService } from '../../../../../../pages/MASTER PAGES/master-report.service';
 
 @Component({
   selector: 'app-clinician-new-form',
