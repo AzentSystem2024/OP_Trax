@@ -38,7 +38,7 @@ import { ClinicianCategoryNewFormModule } from './pages/clinician-category/pop-u
 import { ClinicianMajorComponent } from './pages/clinician-major/clinician-major.component';
 import { ClinicianMajorNewFormModule } from './pages/clinician-major/pop-up-pages/clinician-major-new-form/clinician-major-new-form.component';
 import { ClinicianProfessionComponent } from './pages/clinician-profession/clinician-profession.component';
-import { ClinicianProfessionNewFormModule } from '../../pages/POP-UP_PAGES/clinician-profession-new-form/clinician-profession-new-form.component';
+import { ClinicianProfessionNewFormModule } from './pages/clinician-profession/pop-up-pages/clinician-profession-new-form/clinician-profession-new-form.component';
 import { CPTCostingDepartmentAllocationComponent } from './pages/cpt-costing-department-allocation/cpt-costing-department-allocation.component';
 import { CPTMasterComponent } from './pages/cpt-master/cpt-master.component';
 import { CptMasterNewFormModule } from '../../pages/POP-UP_PAGES/cpt-master-new-form/cpt-master-new-form.component';
