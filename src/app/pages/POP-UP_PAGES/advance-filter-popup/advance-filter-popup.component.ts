@@ -24,16 +24,16 @@ export class AdvanceFilterPopupComponent {
   @Input() columnData: any | null;
 
   @ViewChild(DxDataGridComponent, { static: true })
-  dataGrid: DxDataGridComponent;
+  dataGrid!: DxDataGridComponent;
 
   @ViewChild('fileInput') fileInput!: ElementRef;
 
   gridDataSource: any[] = [];
   formattedData: any;
-  ResultData: any[];
-  GridTabledata: any[];
+  ResultData!: any[];
+  GridTabledata! : any[];
   isFileNameAvailable: boolean = false;
-  importedFileName: string;
+  importedFileName!: string;
   constructor(private reportEngine: ReportEngineService, private notificationService: NotificationService) {}
 
   //===================Import Excel Data to datagrid==================
@@ -52,8 +52,10 @@ export class AdvanceFilterPopupComponent {
       );
       // Get DataGrid columns and convert them to lowercase
       const dataGridColumns = this.dataGrid.instance.getVisibleColumns();
-      const dataGridColumnNames: string[] = dataGridColumns.map((col: any) =>
-        col.dataField.toLowerCase()
+      const dataGridColumnNames: string[] = dataGridColumns.flatMap((column) =>
+        typeof column.dataField === 'string'
+          ? [column.dataField.toLowerCase()]
+          : []
       );
       // Check if the number of columns and their names match exactly
       const columnsMatched =
@@ -70,11 +72,15 @@ export class AdvanceFilterPopupComponent {
         const rowData: any = {};
         // Loop through each DataGrid column
         dataGridColumns.forEach((column) => {
-          const dataField = column.dataField.toLowerCase();
+          const field = column.dataField;
+          if (typeof field !== 'string') {
+            return;
+          }
+          const dataField = field.toLowerCase();
           const excelColumnIndex = excelColumnNames.indexOf(dataField);
           // Assign values if available
           if (excelColumnIndex !== -1) {
-            rowData[column.dataField] = row[excelColumnIndex];
+            rowData[field] = row[excelColumnIndex];
           }
         });
         // Add the row data if all columns are present
@@ -92,7 +98,8 @@ export class AdvanceFilterPopupComponent {
     // Get the column names from the DataGrid instance
     const columnNames = this.dataGrid.instance
       .getVisibleColumns()
-      .map((col) => col.dataField);
+      .map((column) => column.dataField)
+      .filter((column): column is string => typeof column === 'string');
     const formattedData: any = {};
     columnNames.forEach((column) => {
       const columnValues = data.map((item) => item[column] || '').join(', ');
