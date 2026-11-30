@@ -2,8 +2,8 @@ import { CommonModule } from '@angular/common';
 import { Component, NgModule, OnInit } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
 
-import { CptTypeNewFormComponent } from '../../../features/masters/pages/cpt-master/pop-up-pages/cpt-type-new-form/cpt-type-new-form.component';
-import { MasterReportService } from '../../MASTER PAGES/master-report.service';
+import { CptTypeNewFormComponent } from '../../../cpt-master/pop-up-pages/cpt-type-new-form/cpt-type-new-form.component';
+import { MasterReportService } from '../../../../../../pages/MASTER PAGES/master-report.service';
 import { DxFormModule, DxSelectBoxModule, DxTextAreaModule, DxTextBoxModule, DxValidationGroupModule, DxValidatorModule } from 'devextreme-angular';
 import { FormPhotoUploaderModule, FormTextboxModule } from 'src/app/components';
 import validationEngine from 'devextreme/ui/validation_engine';

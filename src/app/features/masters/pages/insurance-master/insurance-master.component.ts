@@ -1,6 +1,6 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { DxDataGridComponent } from 'devextreme-angular';
-import { InsuranceNewFormComponent } from '../../../../pages/POP-UP_PAGES/insurance-new-form/insurance-new-form.component';
+import { InsuranceNewFormComponent } from './pop-up-messages/insurance-new-form/insurance-new-form.component';
 import DataSource from 'devextreme/data/data_source';
 import { Router, ActivatedRoute } from '@angular/router';
 import { NotificationService } from 'src/app/services/notification.service';

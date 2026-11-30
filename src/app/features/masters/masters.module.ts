@@ -63,7 +63,7 @@ import { ImportMasterDataComponent } from './pages/import-master-data/import-mas
 import { ImportMasterDataFormModule } from '../../pages/POP-UP_PAGES/import-master-data-form/import-master-data-form.component';
 import { ViewImportedMasterDataFormModule } from '../../pages/POP-UP_PAGES/view-imported-master-data-form/view-imported-master-data-form.component';
 import { InsuranceMasterComponent } from './pages/insurance-master/insurance-master.component';
-import { InsuranceNewFormModule } from '../../pages/POP-UP_PAGES/insurance-new-form/insurance-new-form.component';
+import { InsuranceNewFormModule } from './pages/insurance-master/pop-up-messages/insurance-new-form/insurance-new-form.component';
 import { SpecialityComponent } from './pages/speciality/speciality.component';
 import { SpecialityNewFormModule } from './pages/speciality/pop-up-pages/speciality-new-form/speciality-new-form.component';
 import { SubDepartmentListComponent } from './pages/Sub-department/sub-department-list.component';
