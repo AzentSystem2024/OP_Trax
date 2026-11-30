@@ -48,14 +48,14 @@ import { CptTypeNewFormModule } from './pages/cpt-master/pop-up-pages/cpt-type-n
 import { CPTWeightageComponent } from './pages/cpt-weightage/cpt-weightage.component';
 import { DepartmentListComponent } from './pages/department/department-list.component';
 import { ContactPanelModule } from 'src/app/components/library/contact-panel/contact-panel.component';
-import { DepartmentNewFormModule } from '../../pages/POP-UP_PAGES/department-new-form/department-new-form.component';
-import { DepartmentEditFormModule } from '../../pages/POP-UP_PAGES/department-edit-form/department-edit-form.component';
+import { DepartmentNewFormModule } from './pages/department/pop-up-pages/department-new-form/department-new-form.component';
+import { DepartmentEditFormModule } from './pages/department/pop-up-pages/department-edit-form/department-edit-form.component';
 import { FacilityListComponent } from './pages/facility/facility-list.component';
 import { FacilityGroupListComponent } from './pages/facility-group/facility-group-list.component';
 import { FacilityGroupNewFormModule } from './pages/facility-group/pop-up-pages/facility-group-new-form/facility-group-new-form.component';
 import { FacilityMultiplierMasterComponent } from './pages/facility-multiplier-master/facility-multiplier-master.component';
 import { FacilityRegionComponent } from './pages/facility-region/facility-region.component';
-import { FacilityRegionNewFormModule } from '../../pages/POP-UP_PAGES/facility-region-new-form/facility-region-new-form.component';
+import { FacilityRegionNewFormModule } from './pages/facility-region/pop-up-pages/facility-region-new-form/facility-region-new-form.component';
 import { FacilityTypeComponent } from './pages/facility-type/facility-type.component';
 import { FacilityTypeNewFormModule } from './pages/facility/pop-up-pages/facility-type-new-form/facility-type-new-form.component';
 import { IcdAdocMappingComponent } from './pages/icd-adoc-mapping/icd-adoc-mapping.component';

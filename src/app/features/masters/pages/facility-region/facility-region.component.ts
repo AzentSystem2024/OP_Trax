@@ -1,6 +1,6 @@
 import { Component, ViewChild } from '@angular/core';
 import { DxDataGridComponent } from 'devextreme-angular';
-import { FacilityRegionNewFormComponent } from '../../../../pages/POP-UP_PAGES/facility-region-new-form/facility-region-new-form.component';
+import { FacilityRegionNewFormComponent } from './pop-up-pages/facility-region-new-form/facility-region-new-form.component';
 import { ReportService } from 'src/app/services/Report-data.service';
 import { MasterReportService } from '../../../../pages/MASTER PAGES/master-report.service';
 import DataSource from 'devextreme/data/data_source';

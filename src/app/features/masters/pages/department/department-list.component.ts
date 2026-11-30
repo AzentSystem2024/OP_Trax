@@ -14,8 +14,8 @@ import { ContactPanelComponent } from 'src/app/components/library/contact-panel/
 //   DenialNewFormComponent,
 //   DenialNewFormModule,
 // } from 'src/app/pages/POP-UP_PAGES/denial-new-form/denial-new-form.component';
-import { DepartmentNewFormComponent } from '../../../../pages/POP-UP_PAGES/department-new-form/department-new-form.component';
-import { DepartmentEditFormComponent } from '../../../../pages/POP-UP_PAGES/department-edit-form/department-edit-form.component';
+import { DepartmentNewFormComponent } from './pop-up-pages/department-new-form/department-new-form.component';
+import { DepartmentEditFormComponent } from './pop-up-pages/department-edit-form/department-edit-form.component';
 import { Router, ActivatedRoute } from '@angular/router';
 import { ReportService } from 'src/app/services/Report-data.service';
 import { MasterReportService } from '../../../../pages/MASTER PAGES/master-report.service';

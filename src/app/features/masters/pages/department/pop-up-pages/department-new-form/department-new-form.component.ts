@@ -25,7 +25,7 @@ import { NotificationService } from 'src/app/services/notification.service';
 import { DataService } from 'src/app/services';
 import { DxSelectBoxModule } from 'devextreme-angular';
 import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
-import { MasterReportService } from '../../MASTER PAGES/master-report.service';
+import { MasterReportService } from '../../../../../../pages/MASTER PAGES/master-report.service';
 import validationEngine from 'devextreme/ui/validation_engine';
 import { DxValidationGroupComponent } from 'devextreme-angular';
 
