@@ -10,7 +10,7 @@ import {
   DxCheckBoxModule,
 } from 'devextreme-angular';
 import { FormTextboxModule } from 'src/app/components';
-import { MasterReportService } from '../../MASTER PAGES/master-report.service';
+import { MasterReportService } from '../../../../../../pages/MASTER PAGES/master-report.service';
 import validationEngine from 'devextreme/ui/validation_engine';
 
 @Component({
