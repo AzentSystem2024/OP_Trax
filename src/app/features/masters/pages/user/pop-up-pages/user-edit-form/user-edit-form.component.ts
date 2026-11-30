@@ -53,7 +53,7 @@ import { UserComponent } from '../../user.component';
 import {
   ResetPasswordComponent,
   ResetPasswordModule,
-} from '../../../../../../pages/POP-UP_PAGES/reset-password/reset-password.component';
+} from '../../../../../system/pages/security-policy/pop-up-pages/reset-password/reset-password.component';
 import { NotificationService } from 'src/app/services/notification.service';
 
 @Component({

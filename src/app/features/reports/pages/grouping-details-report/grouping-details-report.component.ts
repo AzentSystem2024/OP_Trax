@@ -38,7 +38,7 @@ import {
 } from 'devextreme-angular';
 import { FormPopupModule } from 'src/app/components';
 import { ReportService } from 'src/app/services/Report-data.service';
-import { ReportEngineService } from '../../../../pages/REPORT PAGES/report-engine.service';
+import { ReportEngineService } from '../../../system/pages/Report-Email-Schedule/pop-up-pages/REPORT PAGES/report-engine.service';
 import DataSource from 'devextreme/data/data_source';
 import { Router, ActivatedRoute } from '@angular/router';
 import { NotificationService } from 'src/app/services/notification.service';

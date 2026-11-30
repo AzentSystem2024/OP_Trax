@@ -17,7 +17,7 @@ import {
   DxTooltipModule,
   DxValidatorModule,
 } from 'devextreme-angular';
-import { MasterReportService } from '../../MASTER PAGES/master-report.service';
+import { MasterReportService } from '../../../../../../pages/MASTER PAGES/master-report.service';
 import { NotificationService } from "src/app/services/notification.service";
 
 @Component({

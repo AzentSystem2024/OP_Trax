@@ -12,7 +12,7 @@ import {
   DxButtonModule,
   DxDataGridComponent,
 } from 'devextreme-angular';
-import { ReportEngineService } from '../../REPORT PAGES/report-engine.service';
+import { ReportEngineService } from '../../../features/system/pages/Report-Email-Schedule/pop-up-pages/REPORT PAGES/report-engine.service';
 import { NotificationService } from "src/app/services/notification.service";
 
 @Component({
