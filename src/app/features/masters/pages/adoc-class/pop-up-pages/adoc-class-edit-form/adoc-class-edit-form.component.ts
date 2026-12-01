@@ -10,7 +10,7 @@ import {
   DxNumberBoxModule,
   DxFormComponent,
 } from 'devextreme-angular';
-import { MasterReportService } from '../../../../../../pages/MASTER PAGES/master-report.service';
+import { MasterReportService } from '../../../../services/master-report.service';
 import validationEngine from 'devextreme/ui/validation_engine';
 import { NotificationService } from "src/app/services/notification.service";
 

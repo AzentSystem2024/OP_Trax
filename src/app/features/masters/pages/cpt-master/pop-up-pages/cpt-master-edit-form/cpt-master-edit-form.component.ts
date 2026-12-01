@@ -26,7 +26,7 @@ import {
   DxLoadIndicatorModule,
 } from 'devextreme-angular';
 import { FormTextboxModule } from 'src/app/components';
-import { MasterReportService } from '../../../../../../pages/MASTER PAGES/master-report.service';
+import { MasterReportService } from '../../../../services/master-report.service';
 import { DataService } from 'src/app/services';
 import { firstValueFrom } from 'rxjs';
 

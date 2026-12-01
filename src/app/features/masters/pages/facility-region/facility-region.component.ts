@@ -2,7 +2,7 @@ import { Component, ViewChild } from '@angular/core';
 import { DxDataGridComponent } from 'devextreme-angular';
 import { FacilityRegionNewFormComponent } from './pop-up-pages/facility-region-new-form/facility-region-new-form.component';
 import { ReportService } from 'src/app/services/Report-data.service';
-import { MasterReportService } from '../../../../pages/MASTER PAGES/master-report.service';
+import { MasterReportService } from '../../services/master-report.service';
 import DataSource from 'devextreme/data/data_source';
 import { ActivatedRoute, Router } from '@angular/router';
 import { NotificationService } from 'src/app/services/notification.service';

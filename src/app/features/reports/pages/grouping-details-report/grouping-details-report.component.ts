@@ -1,4 +1,4 @@
-import { MasterReportService } from 'src/app/pages/MASTER PAGES/master-report.service';
+import { MasterReportService } from 'src/app/features/masters/services/master-report.service';
 import { CommonModule, DatePipe } from '@angular/common';
 import {
   ChangeDetectorRef,

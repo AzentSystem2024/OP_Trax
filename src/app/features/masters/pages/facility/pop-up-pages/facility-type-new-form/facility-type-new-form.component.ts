@@ -3,7 +3,7 @@ import { Component, NgModule } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
 import { DxFormModule, DxSelectBoxModule, DxTextAreaModule, DxTextBoxModule, DxValidatorModule } from 'devextreme-angular';
 import { FormPhotoUploaderModule, FormTextboxModule } from 'src/app/components';
-import { MasterReportService } from '../../../../../../pages/MASTER PAGES/master-report.service';
+import { MasterReportService } from '../../../../services/master-report.service';
 
 @Component({
   selector: 'app-facility-type-new-form',

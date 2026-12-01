@@ -10,13 +10,13 @@ import { DxFileUploaderModule } from 'devextreme-angular/ui/file-uploader';
   styleUrls: ['./form-photo.component.scss'],
 })
 export class FormPhotoComponent implements OnInit {
-  @Input() link: string;
+  @Input() link: string = '';
 
   @Input() editable = false;
 
   @Input() size = 124;
 
-  imageUrl: string;
+  imageUrl: string = '';
 
   hostRef = this.elRef.nativeElement;
 

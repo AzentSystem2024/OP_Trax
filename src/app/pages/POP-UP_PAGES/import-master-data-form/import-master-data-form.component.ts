@@ -22,7 +22,7 @@ import {
   DxTooltipModule,
   DxValidatorModule,
 } from 'devextreme-angular';
-import { MasterReportService } from '../../MASTER PAGES/master-report.service';
+import { MasterReportService } from '../../../features/masters/services/master-report.service';
 import { ChangeDetectorRef } from '@angular/core';
 import * as XLSX from 'xlsx';
 import { Router } from '@angular/router';

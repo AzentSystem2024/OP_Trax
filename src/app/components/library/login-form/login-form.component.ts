@@ -31,7 +31,7 @@ import {
   DxTextBoxModule,
 } from 'devextreme-angular';
 import { firstValueFrom } from 'rxjs';
-import { MasterReportService } from 'src/app/pages/MASTER PAGES/master-report.service';
+import { MasterReportService } from 'src/app/features/masters/services/master-report.service';
 
 @Component({
   selector: 'app-login-form',

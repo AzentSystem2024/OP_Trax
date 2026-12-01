@@ -17,7 +17,7 @@ import {
   DxTooltipModule,
   DxValidatorModule,
 } from 'devextreme-angular';
-import { MasterReportService } from '../../MASTER PAGES/master-report.service';
+import { MasterReportService } from '../../../features/masters/services/master-report.service';
 import DataSource from 'devextreme/data/data_source';
 
 @Component({

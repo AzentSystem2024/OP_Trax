@@ -6,7 +6,7 @@ import {
   DxValidatorModule,
   DxScrollViewModule
 } from 'devextreme-angular';
-import { FormTextboxModule } from 'src/app/components/utils/form-textbox/form-textbox.component';
+import { FormTextboxModule } from 'src/app/components/utils/form-textbox.component';
 import { FormPhotoModule } from 'src/app/components/utils/form-photo/form-photo.component';
 import { ApplyPipeModule } from 'src/app/pipes/apply.pipe';
 import { PicturedItemSelectBoxModule } from 'src/app/components/library/pictured-item-select-box/pictured-item-select-box.component';

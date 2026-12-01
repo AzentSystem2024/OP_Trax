@@ -2,7 +2,7 @@ import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { DxDataGridComponent } from 'devextreme-angular';
 import { ClinicianMajorNewFormComponent } from './pop-up-pages/clinician-major-new-form/clinician-major-new-form.component';
 import { ReportService } from 'src/app/services/Report-data.service';
-import { MasterReportService } from '../../../../pages/MASTER PAGES/master-report.service';
+import { MasterReportService } from '../../services/master-report.service';
 import DataSource from 'devextreme/data/data_source';
 import { ActivatedRoute, Router } from '@angular/router';
 import { NotificationService } from 'src/app/services/notification.service';

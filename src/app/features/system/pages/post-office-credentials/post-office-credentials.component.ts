@@ -1,4 +1,4 @@
-import { MasterReportService } from '../../../../pages/MASTER PAGES/master-report.service';
+import { MasterReportService } from '../../../masters/services/master-report.service';
 import { CommonModule, formatDate } from '@angular/common';
 import {
   Component,

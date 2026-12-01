@@ -1,7 +1,7 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { DxDataGridComponent } from 'devextreme-angular';
 import { ReportService } from 'src/app/services/Report-data.service';
-import { MasterReportService } from '../../../../pages/MASTER PAGES/master-report.service';
+import { MasterReportService } from '../../services/master-report.service';
 import { NotificationService } from 'src/app/services/notification.service';
 import { DataService } from 'src/app/services';
 import { ClinicianNewFormComponent } from './pop-up-pages/clinician-new-form/clinician-new-form.component';

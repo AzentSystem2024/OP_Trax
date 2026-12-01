@@ -18,7 +18,7 @@ import { DepartmentNewFormComponent } from './pop-up-pages/department-new-form/d
 import { DepartmentEditFormComponent } from './pop-up-pages/department-edit-form/department-edit-form.component';
 import { Router, ActivatedRoute } from '@angular/router';
 import { ReportService } from 'src/app/services/Report-data.service';
-import { MasterReportService } from '../../../../pages/MASTER PAGES/master-report.service';
+import { MasterReportService } from '../../services/master-report.service';
 
 @Component({
   templateUrl: './department-list.component.html',

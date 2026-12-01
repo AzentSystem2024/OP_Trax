@@ -10,7 +10,7 @@ import {
   DxDataGridComponent,
 } from 'devextreme-angular';
 import DataSource from 'devextreme/data/data_source';
-import { MasterReportService } from '../../../../pages/MASTER PAGES/master-report.service';
+import { MasterReportService } from '../../services/master-report.service';
 import { ReportService } from 'src/app/services/Report-data.service';
 import { NotificationService } from 'src/app/services/notification.service';
 import { DataService } from 'src/app/services';

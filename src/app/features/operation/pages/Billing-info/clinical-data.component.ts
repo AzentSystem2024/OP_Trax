@@ -16,7 +16,7 @@ import { firstValueFrom, Subscription } from 'rxjs';
 import {
   CptMasterEditFormComponent,
 } from '../../../masters/pages/cpt-master/pop-up-pages/cpt-master-edit-form/cpt-master-edit-form.component';
-import { MasterReportService } from '../../../../pages/MASTER PAGES/master-report.service';
+import { MasterReportService } from '../../../masters/services/master-report.service';
 import { NotificationService } from 'src/app/services/notification.service';
 import { InactivityService } from 'src/app/services/inactivity.service';
 

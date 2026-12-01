@@ -10,7 +10,7 @@ import {
 } from 'devextreme-angular';
 import { FormPopupModule } from 'src/app/components';
 import { UserService } from 'src/app/services/user.service';
-import { MasterReportService } from '../../MASTER PAGES/master-report.service';
+import { MasterReportService } from '../../../features/masters/services/master-report.service';
 import { NotificationService } from 'src/app/services/notification.service';
 import { AuthService } from 'src/app/services';
 import { Router } from '@angular/router';

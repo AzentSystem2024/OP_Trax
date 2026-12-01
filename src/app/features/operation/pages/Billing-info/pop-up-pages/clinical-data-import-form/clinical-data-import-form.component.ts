@@ -30,7 +30,7 @@ import {
   DxDataGridComponent,
 } from 'devextreme-angular';
 import { FormTextboxModule, FormPhotoUploaderModule } from 'src/app/components';
-import { MasterReportService } from '../../../../../../pages/MASTER PAGES/master-report.service';
+import { MasterReportService } from '../../../../../masters/services/master-report.service';
 import * as XLSX from 'xlsx';
 import { OperationReportService } from '../../../../../reports/services/operation-report.service';
 import { ReportService } from 'src/app/services/Report-data.service';

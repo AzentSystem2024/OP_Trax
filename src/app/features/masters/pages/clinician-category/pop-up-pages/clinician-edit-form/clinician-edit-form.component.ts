@@ -19,7 +19,7 @@ import {
   DxLoadPanelModule,
 } from 'devextreme-angular';
 import { FormTextboxModule, FormPhotoUploaderModule } from 'src/app/components';
-import { MasterReportService } from '../../../../../../pages/MASTER PAGES/master-report.service';
+import { MasterReportService } from '../../../../services/master-report.service';
 import { firstValueFrom } from 'rxjs';
 
 @Component({

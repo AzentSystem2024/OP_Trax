@@ -23,7 +23,7 @@ import { OperationReportService } from 'src/app/features/reports/services/operat
 import { Workbook } from 'exceljs';
 import { exportDataGrid } from 'devextreme/excel_exporter';
 import { saveAs } from 'file-saver';
-import { MasterReportService } from '../../../../../../pages/MASTER PAGES/master-report.service';
+import { MasterReportService } from '../../../../services/master-report.service';
 import { AuthService, DataService } from 'src/app/services';
 import { firstValueFrom } from 'rxjs';
 import { AdocClassChangePopupModule } from '../adoc-class-change-popup/adoc-class-change-popup.component';

@@ -7,7 +7,7 @@ import { ReactiveFormsModule } from '@angular/forms';
 import { DataService } from 'src/app/services';
 import { DxSelectBoxModule } from 'devextreme-angular';
 import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
-import { MasterReportService } from '../../MASTER PAGES/master-report.service';
+import { MasterReportService } from '../../../features/masters/services/master-report.service';
 @Component({
   selector: 'denial-new-form',
   templateUrl: './denial-new-form.component.html',

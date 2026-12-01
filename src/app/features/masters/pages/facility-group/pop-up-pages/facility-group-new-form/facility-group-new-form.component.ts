@@ -9,7 +9,7 @@ import {
 import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
 import { DxTextAreaModule } from 'devextreme-angular';
 import { FormPhotoUploaderModule, FormTextboxModule } from 'src/app/components';
-import { MasterReportService } from 'src/app/pages/MASTER PAGES/master-report.service';
+import { MasterReportService } from 'src/app/features/masters/services/master-report.service';
 
 @Component({
   selector: 'app-facility-group-new-form',

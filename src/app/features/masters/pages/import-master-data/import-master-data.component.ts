@@ -3,7 +3,7 @@ import { DxDataGridComponent, DxValidationGroupComponent } from 'devextreme-angu
 import {
   ImportMasterDataFormComponent,
 } from '../../../../pages/POP-UP_PAGES/import-master-data-form/import-master-data-form.component';
-import { MasterReportService } from '../../../../pages/MASTER PAGES/master-report.service';
+import { MasterReportService } from '../../services/master-report.service';
 import {
   ViewImportedMasterDataFormComponent,
 } from '../../../../pages/POP-UP_PAGES/view-imported-master-data-form/view-imported-master-data-form.component';

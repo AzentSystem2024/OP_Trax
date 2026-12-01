@@ -13,7 +13,7 @@ import {
   DxDateBoxModule,
 } from 'devextreme-angular';
 import DataSource from 'devextreme/data/data_source';
-import { MasterReportService } from '../../../../pages/MASTER PAGES/master-report.service';
+import { MasterReportService } from '../../services/master-report.service';
 import { DataService } from 'src/app/services';
 import { ActivatedRoute } from '@angular/router';
 import { NotificationService } from 'src/app/services/notification.service';

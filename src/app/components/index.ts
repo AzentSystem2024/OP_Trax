@@ -29,7 +29,7 @@ export * from './utils/form-datebox/form-datebox.component';
 export * from './utils/form-photo/form-photo.component';
 export * from './utils/form-photo-uploader/form-photo-uploader.component';
 export * from './utils/form-popup/form-popup.component';
-export * from './utils/form-textbox/form-textbox.component';
+export * from './utils/form-textbox.component';
 export * from './utils/leads-ticker/leads-ticker.component';
 export * from './utils/opportunities-ticker/opportunities-ticker.component';
 export * from './utils/opportunity-tile/opportunity-tile.component';
