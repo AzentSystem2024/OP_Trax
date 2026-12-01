@@ -29,8 +29,9 @@ import { NotificationService } from 'src/app/services/notification.service';
 import { DataService } from 'src/app/services';
 import { DxSelectBoxModule } from 'devextreme-angular';
 import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
-import { MasterReportService } from '../../../../services/master-report.service';
 import validationEngine from 'devextreme/ui/validation_engine';
+import { MasterLookupService } from 'src/app/features/masters/services/master-lookup.service';
+import { DepartmentMasterService } from 'src/app/features/masters/services/department-master.service';
 
 @Component({
   selector: 'department-edit-form',
@@ -66,7 +67,7 @@ export class DepartmentEditFormComponent implements OnChanges {
 
   OverheadCostCenterList: any;
 
-  constructor(private service: MasterReportService, private notificationService: NotificationService) {
+  constructor(private masterLookupService: MasterLookupService, private departmentMasterService: DepartmentMasterService, private notificationService: NotificationService) {
     this.getCostBucket_DropDown();
   }
 
@@ -81,13 +82,13 @@ export class DepartmentEditFormComponent implements OnChanges {
   }
   //=============Get Denial Type Drop dwn Data==============================
   getCostBucket_DropDown() {
-    this.service.Get_GropDown('COST_BUCKET').subscribe((data: any) => {
+    this.masterLookupService.Get_GropDown('COST_BUCKET').subscribe((data: any) => {
       this.Cost_Bucket_DropDownData = data;
     });
-    this.service.Get_GropDown('COST_CENTER_TYPE').subscribe((data: any) => {
+    this.masterLookupService.Get_GropDown('COST_CENTER_TYPE').subscribe((data: any) => {
       this.Cost_Type_List = data;
     });
-     this.service.Get_GropDown('OVERHEAD_COST_CENTERS').subscribe((data: any) => {
+     this.masterLookupService.Get_GropDown('OVERHEAD_COST_CENTERS').subscribe((data: any) => {
       this.OverheadCostCenterList = data;
     });
   }
@@ -121,7 +122,7 @@ export class DepartmentEditFormComponent implements OnChanges {
         this.newDepartmentData.DEPARTMENT?.trim()?.toLowerCase();
       const currentId = this.newDepartmentData.ID;
 
-      this.service.getDepartmentData().subscribe({
+      this.departmentMasterService.getDepartmentData().subscribe({
         next: (res: any) => {
           const exists = res.datas.some((d: any) => {
             return (
@@ -161,7 +162,7 @@ export class DepartmentEditFormComponent implements OnChanges {
       COST_BUCKET_ID,
       COST_CENTER_TYPE_ID
     );
-    this.service
+    this.departmentMasterService
       .updateDepartment(
         ID,
         DEPARTMENT,

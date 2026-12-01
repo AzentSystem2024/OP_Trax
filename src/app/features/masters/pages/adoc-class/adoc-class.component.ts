@@ -5,9 +5,9 @@ import { DataSource } from 'devextreme/common/data';
 import { NotificationService } from 'src/app/services/notification.service';
 import { DataService } from 'src/app/services';
 import { ReportService } from 'src/app/services/Report-data.service';
-import { MasterReportService } from '../../services/master-report.service';
 import { firstValueFrom } from 'rxjs';
 import validationEngine from 'devextreme/ui/validation_engine';
+import { AdocMasterService } from 'src/app/features/masters/services/adoc-master.service';
 @Component({
   selector: 'app-adoc-class',
   templateUrl: './adoc-class.component.html',
@@ -36,7 +36,7 @@ export class ADOCClassComponent {
   dataSource = new DataSource<any>({
     load: () =>
       new Promise((resolve, reject) => {
-        this.masterService.get_adocClass_List().subscribe({
+        this.adocMasterService.get_adocClass_List().subscribe({
           next: (response: any) => resolve(response.datas),
           error: (error: any) => reject(error.message),
         });
@@ -67,7 +67,7 @@ export class ADOCClassComponent {
 
   constructor(
     private service: ReportService,
-    private masterService: MasterReportService,
+    private adocMasterService: AdocMasterService,
     private route: ActivatedRoute,
     private dataService: DataService,
     private notificationService: NotificationService,
@@ -160,7 +160,7 @@ export class ADOCClassComponent {
       return;
     }
 
-    this.masterService
+    this.adocMasterService
       .Insert_adocClass_Data(
         this.newADOCClass.Code,
         this.newADOCClass.Name,
@@ -196,7 +196,7 @@ export class ADOCClassComponent {
     e.cancel = true; // Prevent default popup
     const id = e.data.ID;
     this.loadingVisible = true;
-    this.masterService.Select_adocClass_Row_Data(id).subscribe({
+    this.adocMasterService.Select_adocClass_Row_Data(id).subscribe({
       next: (res: any) => {
         this.loadingVisible = false;
         if (res && res.flag === '1' && res.data && res.data.length > 0) {
@@ -244,7 +244,7 @@ export class ADOCClassComponent {
     let adocCategory = combinedData.GroupID;
     let IsInactive = combinedData.IsInactive;
 
-    this.masterService
+    this.adocMasterService
       .update_adocClass_data(id, Code, Name, adocCategory, IsInactive)
       .subscribe((data: any) => {
         if (data) {
@@ -271,7 +271,7 @@ export class ADOCClassComponent {
   onRowRemoving(event: any) {
     event.cancel = true;
     let SelectedRow = event.key;
-    this.masterService
+    this.adocMasterService
       .Remove_adocClass_Row_Data(SelectedRow.ID)
       .subscribe(() => {
         try {
@@ -295,7 +295,7 @@ export class ADOCClassComponent {
     const ID = e.row.data.ID;
     this.DetailedPopupTitle = `${e.row.data?.ClassCode ?? ''} - ${e.row.data?.ClassName ?? ''}`;
     this.loadingVisible = true;
-    this.masterService.fetch_ADOC_Detailed_data(ID).subscribe((res: any) => {
+    this.adocMasterService.fetch_ADOC_Detailed_data(ID).subscribe((res: any) => {
       if (res && res.flag === '1') {
         this.DetailedClassData = res.data;
         this.isDetailPopupVisible = true;

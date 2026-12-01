@@ -8,8 +8,9 @@ import { NotificationService } from 'src/app/services/notification.service';
 import { DataService } from 'src/app/services';
 import { DxSelectBoxModule } from 'devextreme-angular';
 import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
-import { MasterReportService } from '../../../../services/master-report.service';
 import validationEngine from 'devextreme/ui/validation_engine';
+import { MasterLookupService } from 'src/app/features/masters/services/master-lookup.service';
+import { DepartmentMasterService } from 'src/app/features/masters/services/department-master.service';
 
 @Component({
   selector: 'sub-department-edit-form',
@@ -35,7 +36,7 @@ export class SubDepartmentEditFormComponent implements OnChanges {
   Denial_Category_DropDownData: any;
   getSizeQualifier = getSizeQualifier;
 
-  constructor(private service: MasterReportService, private notificationService: NotificationService) {
+  constructor(private masterLookupService: MasterLookupService, private departmentMasterService: DepartmentMasterService, private notificationService: NotificationService) {
     this.getCostBucket_DropDown();
   }
 
@@ -48,7 +49,7 @@ export class SubDepartmentEditFormComponent implements OnChanges {
   }
   //=============Get Denial Type Drop dwn Data==============================
   getCostBucket_DropDown() {
-    this.service.Get_GropDown('DEPARTMENT').subscribe((data: any) => {
+    this.masterLookupService.Get_GropDown('DEPARTMENT').subscribe((data: any) => {
       this.Department_DropDownData = data;
     });
   }
@@ -68,7 +69,7 @@ checkDuplicateSubDepartment = (params: any): Promise<boolean> => {
       return;
     }
 
-    this.service.getSubDepartmentData().subscribe({
+    this.departmentMasterService.getSubDepartmentData().subscribe({
       next: (res: any) => {
         const existing = res.datas?.some((item: any) =>
           item.SUB_DEPARTMENT?.toLowerCase().trim() === inputValue &&
@@ -100,7 +101,7 @@ checkDuplicateSubDepartment = (params: any): Promise<boolean> => {
 proceedToUpdate() {
   const { ID, SUB_DEPARTMENT, DEPARTMENT_ID, IS_INACTIVE } = this.newDepartmentData;
 
-  this.service.updateSubDepartment(ID, SUB_DEPARTMENT, DEPARTMENT_ID, IS_INACTIVE).subscribe((res: any) => {
+  this.departmentMasterService.updateSubDepartment(ID, SUB_DEPARTMENT, DEPARTMENT_ID, IS_INACTIVE).subscribe((res: any) => {
     if (res.flag == '1') {
       this.notificationService.showNotification('Sub Department updated successfully!', 'success');
       this.formClosed.emit();

@@ -10,7 +10,6 @@ import {
   DxCheckBoxModule,
 } from 'devextreme-angular';
 import { FormTextboxModule } from 'src/app/components';
-import { MasterReportService } from '../../../../services/master-report.service';
 import validationEngine from 'devextreme/ui/validation_engine';
 
 @Component({
@@ -29,7 +28,7 @@ export class SpecialityNewFormComponent {
   IsADOCExcluded: boolean = true;
 
   newSpecialityData = this.SpecialityData;
-  constructor(private masterService: MasterReportService) { }
+  constructor() { }
 
   validateForm(): boolean {
     return validationEngine.validateGroup('specialityValidation').isValid || false;

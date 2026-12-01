@@ -2,11 +2,11 @@ import { Component, ViewChild } from '@angular/core';
 import { DxDataGridComponent } from 'devextreme-angular';
 import { FacilityRegionNewFormComponent } from './pop-up-pages/facility-region-new-form/facility-region-new-form.component';
 import { ReportService } from 'src/app/services/Report-data.service';
-import { MasterReportService } from '../../services/master-report.service';
 import DataSource from 'devextreme/data/data_source';
 import { ActivatedRoute, Router } from '@angular/router';
 import { NotificationService } from 'src/app/services/notification.service';
 import { DataService } from 'src/app/services';
+import { FacilityMasterService } from 'src/app/features/masters/services/facility-master.service';
 
 @Component({
   selector: 'app-facility-region',
@@ -32,7 +32,7 @@ export class FacilityRegionComponent {
   dataSource = new DataSource<any>({
     load: () =>
       new Promise((resolve, reject) => {
-        this.masterService.Get_Facility_Region_Data().subscribe({
+        this.facilityMasterService.Get_Facility_Region_Data().subscribe({
           next: (response: any) => resolve(response.data),
           error: (error) => reject(error.message),
         });
@@ -54,7 +54,7 @@ export class FacilityRegionComponent {
 
   constructor(
     private service: ReportService,
-    private masterService: MasterReportService,
+    private facilityMasterService: FacilityMasterService,
     private router: Router,
     private dataService: DataService,
     private route: ActivatedRoute, private notificationService: NotificationService
@@ -89,7 +89,7 @@ export class FacilityRegionComponent {
   onClickSaveNewFacilityRegion = () => {
     const { FacilityregionValue, DescriptionValue } =
       this.facilityRegionComponent.getNewFacilityRegionData();
-    this.masterService
+    this.facilityMasterService
       .Insert_FacilityRegion_Data(FacilityregionValue, DescriptionValue)
       .subscribe((response: any) => {
         if (response) {
@@ -112,7 +112,7 @@ export class FacilityRegionComponent {
   onRowRemoving(event: any) {
     event.cancel = true;
     let SelectedRow = event.key;
-    this.masterService
+    this.facilityMasterService
       .Remove_FacilityRegion_Row_Data(SelectedRow.ID)
       .subscribe(() => {
         try {
@@ -133,7 +133,7 @@ export class FacilityRegionComponent {
     let FacilityRegion = combinedData.FacilityRegion;
     let Description = combinedData.Description;
 
-    this.masterService
+    this.facilityMasterService
       .update_facilityRegion_data(id, FacilityRegion, Description)
       .subscribe((data: any) => {
         if (data) {

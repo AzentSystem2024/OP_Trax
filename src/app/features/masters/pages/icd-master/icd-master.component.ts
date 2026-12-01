@@ -10,10 +10,11 @@ import {
   DxDataGridComponent,
 } from 'devextreme-angular';
 import DataSource from 'devextreme/data/data_source';
-import { MasterReportService } from '../../services/master-report.service';
 import { ReportService } from 'src/app/services/Report-data.service';
 import { NotificationService } from 'src/app/services/notification.service';
 import { DataService } from 'src/app/services';
+import { IcdRulesService } from 'src/app/features/masters/services/icd-rules.service';
+import { MasterLookupService } from 'src/app/features/masters/services/master-lookup.service';
 
 @Component({
   selector: 'app-icd-master',
@@ -27,7 +28,7 @@ import { DataService } from 'src/app/services';
   ],
   templateUrl: './icd-master.component.html',
   styleUrls: ['./icd-master.component.scss'],
-  providers: [MasterReportService, ReportService, DataService]
+  providers: [ReportService, DataService]
 })
 export class IcdMasterComponent implements OnInit {
   @ViewChild(DxDataGridComponent, { static: false }) dataGrid!: DxDataGridComponent;
@@ -58,7 +59,7 @@ export class IcdMasterComponent implements OnInit {
   dataSource = new DataSource<any>({
     load: () =>
       new Promise((resolve, reject) => {
-        this.masterService.Get_IcdMaster_Data().subscribe({
+        this.icdRulesService.Get_IcdMaster_Data().subscribe({
           next: (response: any) => resolve(response.datas),
           error: (error) => reject(error.message),
         });
@@ -67,7 +68,7 @@ export class IcdMasterComponent implements OnInit {
 
   constructor(
     private service: ReportService,
-    private masterService: MasterReportService,
+    private icdRulesService: IcdRulesService, private masterLookupService: MasterLookupService,
     private router: Router,
     private dataService: DataService,
     private route: ActivatedRoute, private notificationService: NotificationService
@@ -96,7 +97,7 @@ export class IcdMasterComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.masterService.Get_GropDown('SPECIALITY').subscribe((response: any) => {
+    this.masterLookupService.Get_GropDown('SPECIALITY').subscribe((response: any) => {
       this.specialityDatasource = response;
     });
   }
@@ -109,7 +110,7 @@ export class IcdMasterComponent implements OnInit {
   onRowRemoving(e: any) {
     e.cancel = true;
     let SelectedRow = e.key;
-    this.masterService
+    this.icdRulesService
       .Remove_IcdMaster_Row_Data(SelectedRow.ID)
       .subscribe(() => {
         try {
@@ -135,7 +136,7 @@ export class IcdMasterComponent implements OnInit {
     let IsInactive = combinedData.IsInactive;
     let SpecialtyID = combinedData.SpecialtyID;
 
-    this.masterService
+    this.icdRulesService
       .update_IcdMaster_data(id, ICDCode, ICDName, ICDDescription, IsInactive, SpecialtyID)
       .subscribe((data: any) => {
         if (data) {
@@ -173,7 +174,7 @@ export class IcdMasterComponent implements OnInit {
     const validation = formInstance.validate();
     if (validation.isValid) {
       const { ICDCode, ICDName, ICDDescription, SpecialtyID } = this.newIcdData;
-      this.masterService
+      this.icdRulesService
         .Insert_IcdMaster_Data(ICDCode, ICDName, ICDDescription, SpecialtyID)
         .subscribe((response: any) => {
           if (response) {

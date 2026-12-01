@@ -3,7 +3,6 @@ import { DxDataGridComponent, DxValidationGroupComponent } from 'devextreme-angu
 import {
   ImportMasterDataFormComponent,
 } from '../../../../pages/POP-UP_PAGES/import-master-data-form/import-master-data-form.component';
-import { MasterReportService } from '../../services/master-report.service';
 import {
   ViewImportedMasterDataFormComponent,
 } from '../../../../pages/POP-UP_PAGES/view-imported-master-data-form/view-imported-master-data-form.component';
@@ -11,6 +10,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { NotificationService } from 'src/app/services/notification.service';
 import { DataService } from 'src/app/services';
 import { DataSource } from 'devextreme/common/data';
+import { MasterImportService } from 'src/app/features/masters/services/master-import.service';
 
 @Component({
   selector: 'app-import-master-data',
@@ -45,7 +45,7 @@ export class ImportMasterDataComponent implements OnInit {
   dataSource = new DataSource<any>({
     load: () =>
       new Promise((resolve, reject) => {
-        this.service.get_Importing_Master_Log_List().subscribe({
+        this.masterImportService.get_Importing_Master_Log_List().subscribe({
           next: (res: any) => resolve(res.data),
           error: (err) => reject(err.message),
         });
@@ -61,7 +61,7 @@ export class ImportMasterDataComponent implements OnInit {
     CanExport: false,
   };
   constructor(
-    private service: MasterReportService,
+    private masterImportService: MasterImportService,
     private router: Router,
     private dataService: DataService,
     private route: ActivatedRoute, private notificationService: NotificationService

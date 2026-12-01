@@ -10,11 +10,11 @@ import {
 } from 'devextreme-angular';
 import { FormPopupModule } from 'src/app/components';
 import { UserService } from 'src/app/services/user.service';
-import { MasterReportService } from '../../../features/masters/services/master-report.service';
 import { NotificationService } from 'src/app/services/notification.service';
 import { AuthService } from 'src/app/services';
 import { Router } from '@angular/router';
 import { CustomReuseStrategy } from 'src/app/custom-reuse-strategy';
+import { UserMasterService } from 'src/app/features/masters/services/user-master.service';
 
 @Component({
   selector: 'app-change-password',
@@ -42,7 +42,7 @@ export class ChangePasswordComponent implements OnInit {
   isSaving: boolean = false; // Property to track saving state
 
   constructor(
-    private service: MasterReportService,
+    private userMasterService: UserMasterService,
     private authService: AuthService,
     private route: Router,
     private reuseStrategy: CustomReuseStrategy, private notificationService: NotificationService
@@ -94,7 +94,7 @@ export class ChangePasswordComponent implements OnInit {
     };
     console.log(PasswordData, 'password form data');
 
-    this.service.reset_Password(PasswordData).subscribe((res) => {
+    this.userMasterService.reset_Password(PasswordData).subscribe((res) => {
       try {
         if (res.message === 'Success') {
           this.notificationService.showNotification('Password Updated successfully', 'success');
@@ -172,14 +172,14 @@ export class ChangePasswordComponent implements OnInit {
   }
 
   getUserPassword() {
-    this.service.get_User_Data_By_Id(this.UserID).subscribe((res: any) => {
+    this.userMasterService.get_User_Data_By_Id(this.UserID).subscribe((res: any) => {
       this.getOldPassword = res.Password;
       console.log(this.oldPassword, 'old password');
     });
   }
 
   getSecurityPolicyData() {
-    this.service.getUserSecurityPolicityData().subscribe((res: any) => {
+    this.userMasterService.getUserSecurityPolicityData().subscribe((res: any) => {
       this.securityPolicyData = res?.data?.[0];
     });
   }

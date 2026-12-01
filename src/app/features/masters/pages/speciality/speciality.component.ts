@@ -1,12 +1,12 @@
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { DxDataGridComponent } from 'devextreme-angular';
 import { ReportService } from 'src/app/services/Report-data.service';
-import { MasterReportService } from '../../services/master-report.service';
 import { SpecialityNewFormComponent } from './pop-up-pages/speciality-new-form/speciality-new-form.component';
 import DataSource from 'devextreme/data/data_source';
 import { ActivatedRoute, Router } from '@angular/router';
 import { NotificationService } from 'src/app/services/notification.service';
 import { DataService } from 'src/app/services';
+import { InsuranceMasterService } from 'src/app/features/masters/services/insurance-master.service';
 @Component({
   selector: 'app-speciality',
   templateUrl: './speciality.component.html',
@@ -33,7 +33,7 @@ export class SpecialityComponent {
   dataSource = new DataSource<any>({
     load: () =>
       new Promise((resolve, reject) => {
-        this.masterService.get_Speciality_List().subscribe({
+        this.insuranceMasterService.get_Speciality_List().subscribe({
           next: (response: any) => resolve(response.data),
           error: (error) => reject(error.message),
         });
@@ -46,7 +46,7 @@ export class SpecialityComponent {
   menuPrevilage: any;
   constructor(
     private service: ReportService,
-    private masterService: MasterReportService,
+    private insuranceMasterService: InsuranceMasterService,
     private router: Router,
     private dataService: DataService,
     private route: ActivatedRoute, private notificationService: NotificationService
@@ -118,7 +118,7 @@ export class SpecialityComponent {
       this.SpecialityNewForm.getNewSpecialityData();
 
 
-    this.masterService
+    this.insuranceMasterService
       .Insert_Speciality_Data(
         SpecialityCode,
         SpecialityName,
@@ -146,7 +146,7 @@ export class SpecialityComponent {
   onRowRemoving(event: any) {
     event.cancel = true;
     let SelectedRow = event.key;
-    this.masterService
+    this.insuranceMasterService
       .Remove_Speciality_Row_Data(SelectedRow.ID)
       .subscribe(() => {
         try {
@@ -188,7 +188,7 @@ export class SpecialityComponent {
       return;
     }
 
-    this.masterService
+    this.insuranceMasterService
       .update_Speciality_data(
         id,
         SpecialityCode,
@@ -220,7 +220,7 @@ export class SpecialityComponent {
   //================take list for duplication checking=====================
   get_speciality_List() {
 
-    this.masterService.get_Speciality_List().subscribe((response: any) => {
+    this.insuranceMasterService.get_Speciality_List().subscribe((response: any) => {
       this.list_Speciality = response.data;
     })
   }

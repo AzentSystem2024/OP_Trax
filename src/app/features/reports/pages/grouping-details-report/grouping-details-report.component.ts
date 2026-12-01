@@ -1,4 +1,3 @@
-import { MasterReportService } from 'src/app/features/masters/services/master-report.service';
 import { CommonModule, DatePipe } from '@angular/common';
 import {
   ChangeDetectorRef,
@@ -53,6 +52,7 @@ import {
 } from '../../../masters/pages/cpt-master/pop-up-pages/cpt-master-edit-form/cpt-master-edit-form.component';
 import { AdocDetailPopupModule } from '../../../masters/pages/adoc-class/pop-up-pages/adoc-detail-popup/adoc-detail-popup.component';
 import { Subscription } from 'rxjs';
+import { CptMasterService } from 'src/app/features/masters/services/cpt-master.service';
 
 @Component({
   selector: 'app-grouping-details-report',
@@ -165,7 +165,7 @@ export class GroupingDetailsReportComponent implements OnInit {
     private router: Router,
     private reportengine: ReportEngineService,
     private datePipe: DatePipe,
-    private masterService: MasterReportService,
+    private cptMasterService: CptMasterService,
     private popupStateService: PopupStateService,
     private cdr: ChangeDetectorRef,
     private operationService: OperationReportService,
@@ -748,7 +748,7 @@ export class GroupingDetailsReportComponent implements OnInit {
         showError('CPT Code is empty');
         return;
       }
-      this.masterService.selectCptMaster(code).subscribe((res: any) => {
+      this.cptMasterService.selectCptMaster(code).subscribe((res: any) => {
         if (res.flag === '1' && res.data?.[0]) {
           this.selectedCptCodeData = res.data[0];
           this.isCptEditFormPopupOpened = true;
@@ -770,7 +770,7 @@ export class GroupingDetailsReportComponent implements OnInit {
       ADOCApplicationID,
     } = this.CptEditFormComponent.getUpdateCptMasterData();
 
-    this.masterService
+    this.cptMasterService
       .update_CptMaster_data(
         ID,
         CPTTypeID,

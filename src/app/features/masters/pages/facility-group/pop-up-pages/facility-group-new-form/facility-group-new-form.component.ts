@@ -9,13 +9,11 @@ import {
 import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
 import { DxTextAreaModule } from 'devextreme-angular';
 import { FormPhotoUploaderModule, FormTextboxModule } from 'src/app/components';
-import { MasterReportService } from 'src/app/features/masters/services/master-report.service';
-
+import { MasterLookupService } from 'src/app/features/masters/services/master-lookup.service';
 @Component({
   selector: 'app-facility-group-new-form',
   templateUrl: './facility-group-new-form.component.html',
   styleUrls: ['./facility-group-new-form.component.scss'],
-  providers: [MasterReportService],
 })
 export class FacilityGroupNewFormComponent implements OnInit {
   FacilityGroupData = {
@@ -31,7 +29,7 @@ export class FacilityGroupNewFormComponent implements OnInit {
 
   newFacilityGroupData = this.FacilityGroupData;
   facilityGroupDatasource: any;
-  constructor(private masterService: MasterReportService) {
+  constructor(private masterLookupService: MasterLookupService) {
     this.get_FacilityGroup_DropDown();
   }
 
@@ -52,7 +50,7 @@ export class FacilityGroupNewFormComponent implements OnInit {
   //==================== Facility group dropdown data loading ========================
   //====================get Facility group category dropdown ==============
   get_FacilityGroup_DropDown() {
-    this.masterService
+    this.masterLookupService
       .Get_GropDown('FACILITY_GROUP_CATEGORY')
       .subscribe((response: any) => {
         this.FacilityLevelDatasource = response;

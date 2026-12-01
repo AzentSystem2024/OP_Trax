@@ -4,9 +4,10 @@ import { DxDataGridComponent } from 'devextreme-angular';
 import { NotificationService } from 'src/app/services/notification.service';
 import { DataService } from 'src/app/services';
 import { ReportService } from 'src/app/services/Report-data.service';
-import { MasterReportService } from '../../services/master-report.service';
 import * as XLSX from 'xlsx';
 import { forkJoin } from 'rxjs';
+import { FacilityMasterService } from 'src/app/features/masters/services/facility-master.service';
+import { MasterLookupService } from 'src/app/features/masters/services/master-lookup.service';
 
 export interface ImportedMultiplierRow {
   SerialNumber?: number;
@@ -127,7 +128,7 @@ export class FacilityMultiplierMasterComponent implements AfterViewInit {
   selectedImportOption: boolean = true;
 
   constructor(
-    private masterService: MasterReportService,
+    private facilityMasterService: FacilityMasterService, private masterLookupService: MasterLookupService,
     private service: ReportService,
     private route: ActivatedRoute,
     private dataService: DataService,
@@ -286,7 +287,7 @@ export class FacilityMultiplierMasterComponent implements AfterViewInit {
 
   fetch_Facility_multiplier_list() {
     this.showLoading('Data Loading...');
-    this.masterService
+    this.facilityMasterService
       .get_Facility_Multiplier_List(this.selectedFacilityID || '')
       .subscribe({
         next: (response: any) => {
@@ -388,7 +389,7 @@ export class FacilityMultiplierMasterComponent implements AfterViewInit {
     const ID = e.row.data.ReceiverID;
     const FacilityID = this.selectedFacilityID;
     this.showLoading('Data Loading...');
-    this.masterService
+    this.facilityMasterService
       .get_Facility_Multiplier_History_List(ID, FacilityID)
       .subscribe({
         next: (response: any) => {
@@ -684,7 +685,7 @@ export class FacilityMultiplierMasterComponent implements AfterViewInit {
   }
 
   loadDropdowns() {
-    this.masterService.Get_GropDown('RECEIVER_ID').subscribe({
+    this.masterLookupService.Get_GropDown('RECEIVER_ID').subscribe({
       next: (res: any) => {
         const raw = Array.isArray(res) ? res : res?.data || [];
         this.receiverDataSource = raw.map((item: any) => ({
@@ -710,7 +711,7 @@ export class FacilityMultiplierMasterComponent implements AfterViewInit {
       },
     });
 
-    this.masterService.Get_GropDown('SERVICE_CATEGORY').subscribe({
+    this.masterLookupService.Get_GropDown('SERVICE_CATEGORY').subscribe({
       next: (res: any) => {
         const raw = Array.isArray(res) ? res : res?.data || [];
         this.serviceCategoryDataSource = raw.map((item: any) => ({
@@ -947,7 +948,7 @@ export class FacilityMultiplierMasterComponent implements AfterViewInit {
     };
 
     this.showLoading('Data Saving...');
-    this.masterService.Insert_Facility_Multiplier_Data(payload).subscribe({
+    this.facilityMasterService.Insert_Facility_Multiplier_Data(payload).subscribe({
       next: (response: any) => {
         this.hideLoading();
         if (
@@ -1611,7 +1612,7 @@ export class FacilityMultiplierMasterComponent implements AfterViewInit {
 
   sendImportBatch(payload: any): Promise<any> {
     return new Promise((resolve, reject) => {
-      this.masterService.Import_Facility_Multiplier_Data(payload).subscribe({
+      this.facilityMasterService.Import_Facility_Multiplier_Data(payload).subscribe({
         next: (res: any) => resolve(res),
         error: (err: any) => reject(err),
       });

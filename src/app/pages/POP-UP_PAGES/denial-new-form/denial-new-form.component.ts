@@ -7,7 +7,7 @@ import { ReactiveFormsModule } from '@angular/forms';
 import { DataService } from 'src/app/services';
 import { DxSelectBoxModule } from 'devextreme-angular';
 import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
-import { MasterReportService } from '../../../features/masters/services/master-report.service';
+import { MasterLookupService } from 'src/app/features/masters/services/master-lookup.service';
 @Component({
   selector: 'denial-new-form',
   templateUrl: './denial-new-form.component.html',
@@ -30,7 +30,7 @@ export class DenialNewFormComponent {
   Denial_Category_DropDownData: any;
   getSizeQualifier = getSizeQualifier;
 
-  constructor(private service: MasterReportService) {
+  constructor(private masterLookupService: MasterLookupService) {
     this.getDenial_DropDown();
   }
 
@@ -44,11 +44,11 @@ export class DenialNewFormComponent {
   }
   //=============Get Denial Type Drop dwn Data==============================
   getDenial_DropDown() {
-    this.service.Get_GropDown('DENIALTYPE').subscribe((data: any) => {
+    this.masterLookupService.Get_GropDown('DENIALTYPE').subscribe((data: any) => {
       this.Denial_Type_DropDownData = data;
     });
 
-    this.service.Get_GropDown('DENIALCATEGORY').subscribe((data: any) => {
+    this.masterLookupService.Get_GropDown('DENIALCATEGORY').subscribe((data: any) => {
       this.Denial_Category_DropDownData = data;
     });
   }

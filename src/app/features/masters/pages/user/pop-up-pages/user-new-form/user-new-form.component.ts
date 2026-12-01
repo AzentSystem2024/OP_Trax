@@ -42,16 +42,18 @@ import {
   DxDropDownBoxModule,
   DxListModule,
 } from 'devextreme-angular';
-import { MasterReportService } from '../../../../services/master-report.service';
 import { FormTextboxModule } from 'src/app/components';
 import { BrowserModule } from '@angular/platform-browser';
 import CountryList from 'country-list-with-dial-code-and-flag';
+import { UserMasterService } from 'src/app/features/masters/services/user-master.service';
+import { MasterLookupService } from 'src/app/features/masters/services/master-lookup.service';
+import { FacilityMasterService } from 'src/app/features/masters/services/facility-master.service';
 
 @Component({
   selector: 'app-user-new-form',
   templateUrl: './user-new-form.component.html',
   styleUrls: ['./user-new-form.component.scss'],
-  providers: [MasterReportService, ReactiveFormsModule],
+  providers: [ReactiveFormsModule],
 })
 export class UserNewFormComponent implements OnInit, AfterViewChecked {
   @ViewChild('fileUploader', { static: false })
@@ -150,7 +152,7 @@ export class UserNewFormComponent implements OnInit, AfterViewChecked {
   exampleTimeFormat: any;
 
   constructor(
-    private service: MasterReportService,
+    private userMasterService: UserMasterService, private masterLookupService: MasterLookupService, private facilityMasterService: FacilityMasterService,
     private cdr: ChangeDetectorRef,
   ) {}
   getNewUserData = () => ({ ...this.newUserData });
@@ -307,7 +309,7 @@ export class UserNewFormComponent implements OnInit, AfterViewChecked {
   }
 
   getUSerData() {
-    this.service.get_User_data().subscribe((data) => {
+    this.userMasterService.get_User_data().subscribe((data) => {
       this.userList = data;
       console.log('datasource', this.userList);
     });
@@ -546,7 +548,7 @@ export class UserNewFormComponent implements OnInit, AfterViewChecked {
   }
 
   getDropDownData(data: any) {
-    this.service.Get_GropDown(data).subscribe((res) => {
+    this.masterLookupService.Get_GropDown(data).subscribe((res) => {
       console.log(res, 'res');
       if (data === 'GENDER_DATA') {
         this.gender = res;
@@ -572,14 +574,14 @@ export class UserNewFormComponent implements OnInit, AfterViewChecked {
   }
 
   getFacilityData() {
-    this.service.Get_All_Facility_List_Data().subscribe((res: any) => {
+    this.facilityMasterService.Get_All_Facility_List_Data().subscribe((res: any) => {
       this.facilityList = res.data;
       console.log('facility data', this.facilityList);
     });
   }
 
   getUserSecurityPolicyData() {
-    this.service.getUserSecurityPolicityData().subscribe({
+    this.userMasterService.getUserSecurityPolicityData().subscribe({
       next: (res: any) => {
         this.securityPolicyData =
           res && Array.isArray(res.data) && res.data.length > 0

@@ -5,8 +5,9 @@ import DataSource from 'devextreme/data/data_source';
 import { Router, ActivatedRoute } from '@angular/router';
 import { NotificationService } from 'src/app/services/notification.service';
 import { DataService } from 'src/app/services';
-import { MasterReportService } from '../../services/master-report.service';
 import { ReportService } from 'src/app/services/Report-data.service';
+import { InsuranceMasterService } from 'src/app/features/masters/services/insurance-master.service';
+import { MasterLookupService } from 'src/app/features/masters/services/master-lookup.service';
 @Component({
   selector: 'app-insurance-master',
   templateUrl: './insurance-master.component.html',
@@ -34,7 +35,7 @@ export class InsuranceMasterComponent {
   dataSource = new DataSource<any>({
     load: () =>
       new Promise((resolve, reject) => {
-        this.masterService.get_Insurance_List().subscribe({
+        this.insuranceMasterService.get_Insurance_List().subscribe({
           next: (response: any) => {
             this.insuranceList = response.data;
 
@@ -61,7 +62,7 @@ export class InsuranceMasterComponent {
   menuPrevilage: any;
 
   constructor(
-    private masterService: MasterReportService,
+    private insuranceMasterService: InsuranceMasterService, private masterLookupService: MasterLookupService,
     private service: ReportService,
     private dataService: DataService,
     private activatedRoute: ActivatedRoute, private notificationService: NotificationService
@@ -74,7 +75,7 @@ export class InsuranceMasterComponent {
   }
 
   fetch_classification_Dropdown() {
-    this.masterService.Get_GropDown('INSURANCECLASSIFICATION').subscribe({
+    this.masterLookupService.Get_GropDown('INSURANCECLASSIFICATION').subscribe({
       next: (res: any) => {
         if (res && Array.isArray(res)) {
           this.insuranceClassificationList = res;
@@ -165,7 +166,7 @@ export class InsuranceMasterComponent {
   onClickSaveNewData = () => {
     const { InsuranceID, InsuranceName, InsuranceShortName, } =
       this.InsuranceNewForm.getNewInsuranceData();
-    this.masterService
+    this.insuranceMasterService
       .Insert_Insurance_Data(
         InsuranceID,
         InsuranceName,
@@ -193,7 +194,7 @@ export class InsuranceMasterComponent {
   onRowRemoving(event: any) {
     event.cancel = true;
     let SelectedRow = event.key;
-    this.masterService
+    this.insuranceMasterService
       .Remove_Insurance_Row_Data(SelectedRow.ID)
       .subscribe(() => {
         try {
@@ -259,7 +260,7 @@ export class InsuranceMasterComponent {
     }
 
 
-    this.masterService
+    this.insuranceMasterService
       .update_Insurance_data(
         id,
         Insuranceid,

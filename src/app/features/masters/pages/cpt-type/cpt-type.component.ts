@@ -1,12 +1,12 @@
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { DxDataGridComponent } from 'devextreme-angular';
 import { ReportService } from 'src/app/services/Report-data.service';
-import { MasterReportService } from '../../services/master-report.service';
 import { CptTypeNewFormComponent } from '../cpt-master/pop-up-pages/cpt-type-new-form/cpt-type-new-form.component';
 import DataSource from 'devextreme/data/data_source';
 import { ActivatedRoute, Router } from '@angular/router';
 import { NotificationService } from 'src/app/services/notification.service';
 import { DataService } from 'src/app/services';
+import { CptMasterService } from 'src/app/features/masters/services/cpt-master.service';
 @Component({
   selector: 'app-cpt-type',
   templateUrl: './cpt-type.component.html',
@@ -31,7 +31,7 @@ export class CPTTypeComponent {
   dataSource = new DataSource<any>({
     load: () =>
       new Promise((resolve, reject) => {
-        this.masterService.get_CptType_List().subscribe({
+        this.cptMasterService.get_CptType_List().subscribe({
           next: (response: any) => resolve(response.data), // Resolve with the data
           error: (error) => reject(error.message), // Reject with the error message
         });
@@ -52,7 +52,7 @@ export class CPTTypeComponent {
 
   constructor(
     private service: ReportService,
-    private masterService: MasterReportService,
+    private cptMasterService: CptMasterService,
     private router: Router,
     private dataService: DataService,
     private route: ActivatedRoute, private notificationService: NotificationService
@@ -115,7 +115,7 @@ export class CPTTypeComponent {
   onClickSaveNewCptType = () => {
     const { CptTypeValue, DescriptionValue } =
       this.CptTypeComponent.getNewCptTypeData();
-    this.masterService
+    this.cptMasterService
       .Insert_CptType_Data(CptTypeValue, DescriptionValue)
       .subscribe((response: any) => {
         if (response) {
@@ -139,7 +139,7 @@ export class CPTTypeComponent {
   onRowRemoving(event: any) {
     event.cancel = true;
     let SelectedRow = event.key;
-    this.masterService.Remove_CPTType_Row_Data(SelectedRow.ID).subscribe(() => {
+    this.cptMasterService.Remove_CPTType_Row_Data(SelectedRow.ID).subscribe(() => {
       try {
         this.notificationService.showNotification('Delete operation successful', 'success');
       } catch (error) {
@@ -158,7 +158,7 @@ export class CPTTypeComponent {
     let CptType = combinedData.CptType;
     let Description = combinedData.Description;
 
-    this.masterService
+    this.cptMasterService
       .update_CptType_data(id, CptType, Description)
       .subscribe((data: any) => {
         if (data) {

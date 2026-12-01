@@ -17,8 +17,8 @@ import {
   DxTooltipModule,
   DxValidatorModule,
 } from 'devextreme-angular';
-import { MasterReportService } from '../../../features/masters/services/master-report.service';
 import DataSource from 'devextreme/data/data_source';
+import { MasterImportService } from 'src/app/features/masters/services/master-import.service';
 
 @Component({
   selector: 'app-view-imported-master-data-form',
@@ -35,7 +35,7 @@ export class ViewImportedMasterDataFormComponent implements OnChanges {
   importedDate: any;
   user: any;
   isLoading: boolean = false;
-  constructor(private service: MasterReportService) {}
+  constructor(private masterImportService: MasterImportService) {}
 
   clearData() {
     this.dataSource = [];
@@ -54,7 +54,7 @@ export class ViewImportedMasterDataFormComponent implements OnChanges {
         load: () => {
           return new Promise((resolve, reject) => {
             // API call to get data based on the formdata ID
-            this.service.get_Imported_Data_By_Id(this.formdata.ID).subscribe(
+            this.masterImportService.get_Imported_Data_By_Id(this.formdata.ID).subscribe(
               (res: any) => {
                 if (res) {
                   // Store general information for display

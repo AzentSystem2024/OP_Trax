@@ -8,8 +8,9 @@ import { NotificationService } from 'src/app/services/notification.service';
 import { DataService } from 'src/app/services';
 import { DxSelectBoxModule } from 'devextreme-angular';
 import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
-import { MasterReportService } from '../../../features/masters/services/master-report.service';
 import validationEngine from 'devextreme/ui/validation_engine';
+import { MasterLookupService } from 'src/app/features/masters/services/master-lookup.service';
+import { DepartmentMasterService } from 'src/app/features/masters/services/department-master.service';
 
 @Component({
   selector: 'sub-department-new-form',
@@ -35,7 +36,7 @@ export class SubDepartmentNewFormComponent {
 
   getSizeQualifier = getSizeQualifier;
 
-  constructor(private service: MasterReportService, private notificationService: NotificationService) {
+  constructor(private masterLookupService: MasterLookupService, private departmentMasterService: DepartmentMasterService, private notificationService: NotificationService) {
     this.getCostBucket_DropDown();
   }
 
@@ -48,7 +49,7 @@ export class SubDepartmentNewFormComponent {
   }
   //=============Get Denial Type Drop dwn Data==============================
   getCostBucket_DropDown() {
-    this.service.Get_GropDown('DEPARTMENT').subscribe((data: any) => {
+    this.masterLookupService.Get_GropDown('DEPARTMENT').subscribe((data: any) => {
       this.Department_DropDownData = data;
     });
   }
@@ -63,7 +64,7 @@ export class SubDepartmentNewFormComponent {
       return;
     }
 
-    this.service.getSubDepartmentData().subscribe({
+    this.departmentMasterService.getSubDepartmentData().subscribe({
       next: (res: any) => {
         const existing = res.datas?.some(
           (item: any) =>
@@ -95,7 +96,7 @@ proceedToSave() {
   const subdep = this.newDepartmentData.SUB_DEPARTMENT;
   const departmentID = this.newDepartmentData.DEPARTMENT_ID;
 
-  this.service.addSubDepartment(subdep, departmentID).subscribe((res: any) => {
+  this.departmentMasterService.addSubDepartment(subdep, departmentID).subscribe((res: any) => {
     if (res.flag === '1') {
       this.notificationService.showNotification("Sub Department saved successfully!", "success");
       this.newDepartmentData.SUB_DEPARTMENT = '';

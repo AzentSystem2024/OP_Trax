@@ -20,12 +20,12 @@ import {
   DxNumberBoxModule,
   DxFormComponent,
 } from 'devextreme-angular';
-import { MasterReportService } from '../../../../services/master-report.service';
 import { AuthService } from 'src/app/services/auth.service';
 import { DataService } from 'src/app/services/data.service';
 import { OperationReportService } from 'src/app/features/reports/services/operation-report.service';
 import validationEngine from 'devextreme/ui/validation_engine';
 import { NotificationService } from 'src/app/services/notification.service';
+import { AdocMasterService } from 'src/app/features/masters/services/adoc-master.service';
 
 @Component({
   selector: 'app-adoc-class-change-popup',
@@ -47,7 +47,7 @@ export class AdocClassChangePopupComponent implements OnChanges, OnInit {
   editData: any = {};
 
   constructor(
-    private masterService: MasterReportService,
+    private adocMasterService: AdocMasterService,
     private dataService: DataService,
     private operationService: OperationReportService,
     private authService: AuthService,
@@ -76,7 +76,7 @@ export class AdocClassChangePopupComponent implements OnChanges, OnInit {
     const adocClassID = e.value;
     console.log('adocClassID', adocClassID);
     if (adocClassID) {
-      this.masterService.Select_adocClass_Row_Data(adocClassID).subscribe({
+      this.adocMasterService.Select_adocClass_Row_Data(adocClassID).subscribe({
         next: (res: any) => {
           if (res && res.flag === '1' && res.data && res.data.length > 0) {
             this.editData = { ...res.data[0] };

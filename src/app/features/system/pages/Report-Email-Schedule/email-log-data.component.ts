@@ -14,19 +14,21 @@ import {
   DxTagBoxModule,
   DxTextBoxModule,
 } from 'devextreme-angular';
-import { MasterReportService } from '../../../masters/services/master-report.service';
 import { ReportService } from 'src/app/services/Report-data.service';
 import DataSource from 'devextreme/data/data_source';
 import { NotificationService } from 'src/app/services/notification.service';
 import { DataService } from 'src/app/services';
 import CustomStore from 'devextreme/data/custom_store';
 import { DxDataGridTypes } from 'devextreme-angular/ui/data-grid';
+import { FacilityMasterService } from 'src/app/features/masters/services/facility-master.service';
+import { UserMasterService } from 'src/app/features/masters/services/user-master.service';
+import { MasterLookupService } from 'src/app/features/masters/services/master-lookup.service';
 
 @Component({
   selector: 'app-email-log-data',
   templateUrl: './email-log-data.component.html',
   styleUrls: ['./email-log-data.component.scss'],
-  providers: [DataService, MasterReportService, ReportService],
+  providers: [DataService, ReportService],
 })
 export class EmailLogDataComponent {
   @ViewChild(DxDataGridComponent, { static: true })
@@ -86,7 +88,7 @@ export class EmailLogDataComponent {
   isFilterRowVisible: boolean = false;
 
   constructor(
-    private masterService: MasterReportService,
+    private facilityMasterService: FacilityMasterService, private userMasterService: UserMasterService, private masterLookupService: MasterLookupService,
     private service: ReportService,
     private dataService: DataService, private notificationService: NotificationService
   ) {
@@ -199,7 +201,7 @@ export class EmailLogDataComponent {
   }
   //=======================fetch values dropdown fields================
   get_filter_dropdownValues() {
-    this.masterService.Get_Facility_List_Data().subscribe((response: any) => {
+    this.facilityMasterService.Get_Facility_List_Data().subscribe((response: any) => {
       if (response.flag == '1') {
         this.Facility_DataSource = this.makeAsyncDataSourceFromJson(
           response.data
@@ -207,7 +209,7 @@ export class EmailLogDataComponent {
       }
     });
 
-    this.masterService.get_User_data().subscribe((response: any) => {
+    this.userMasterService.get_User_data().subscribe((response: any) => {
       this.userListDataSource =
         this.makeAsyncDataSourceFromJsonforUser(response);
     });
@@ -223,13 +225,13 @@ export class EmailLogDataComponent {
 
   //======================Drop down datas===========================
   get_dropdown_Datasource() {
-    this.masterService
+    this.masterLookupService
       .Get_GropDown('REPORT_PERIOD')
       .subscribe((response: any) => {
         this.timePeriodDataSource = response;
       });
 
-    this.masterService.Get_GropDown('REPORT').subscribe((response: any) => {
+    this.masterLookupService.Get_GropDown('REPORT').subscribe((response: any) => {
       this.reportNameDatasource = this.makeAsyncDataSourceFromJson(response);
     });
   }

@@ -9,8 +9,7 @@ import {
   DxValidatorModule,
 } from 'devextreme-angular';
 import { FormPhotoUploaderModule, FormTextboxModule } from 'src/app/components';
-import { MasterReportService } from '../../../../services/master-report.service';
-
+import { CptMasterService } from 'src/app/features/masters/services/cpt-master.service';
 @Component({
   selector: 'app-cpt-type-new-form',
   templateUrl: './cpt-type-new-form.component.html',
@@ -24,7 +23,7 @@ export class CptTypeNewFormComponent {
 
   newCptTypeData = this.CpyTypeData;
   CptTypeDatasource: any;
-  constructor(private masterService: MasterReportService) {}
+  constructor(private cptMasterService: CptMasterService) {}
 
   getNewCptTypeData = () => ({ ...this.newCptTypeData });
 
@@ -36,7 +35,7 @@ export class CptTypeNewFormComponent {
   }
 
   return new Promise((resolve) => {
-    this.masterService.get_CptType_List().subscribe({
+    this.cptMasterService.get_CptType_List().subscribe({
       next: (res: any) => {
         const exists = res?.data?.some(
           (item: any) =>

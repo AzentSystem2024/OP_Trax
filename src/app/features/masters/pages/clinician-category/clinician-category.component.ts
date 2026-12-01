@@ -1,12 +1,12 @@
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { DxDataGridComponent } from 'devextreme-angular';
 import { ReportService } from 'src/app/services/Report-data.service';
-import { MasterReportService } from '../../services/master-report.service';
 import { ClinicianCategoryNewFormComponent } from './pop-up-pages/clinician-category-new-form/clinician-category-new-form.component';
 import DataSource from 'devextreme/data/data_source';
 import { ActivatedRoute, Router } from '@angular/router';
 import { NotificationService } from 'src/app/services/notification.service';
 import { DataService } from 'src/app/services';
+import { ClinicianMasterService } from 'src/app/features/masters/services/clinician-master.service';
 @Component({
   selector: 'app-clinician-category',
   templateUrl: './clinician-category.component.html',
@@ -32,7 +32,7 @@ export class ClinicianCategoryComponent {
   dataSource = new DataSource<any>({
     load: () =>
       new Promise((resolve, reject) => {
-        this.masterService.Get_ClinicianCategory_Data().subscribe({
+        this.clinicianMasterService.Get_ClinicianCategory_Data().subscribe({
           next: (response: any) => resolve(response.data), // Resolve with the data
           error: (error) => reject(error.message), // Reject with the error message
         });
@@ -52,7 +52,7 @@ export class ClinicianCategoryComponent {
 
   constructor(
     private service: ReportService,
-    private masterService: MasterReportService,
+    private clinicianMasterService: ClinicianMasterService,
     private router: Router,
     private dataService: DataService,
     private route: ActivatedRoute, private notificationService: NotificationService
@@ -88,7 +88,7 @@ export class ClinicianCategoryComponent {
   onClickSaveNewData = () => {
     const { CategoryValue, DescriptionValue } =
       this.ClinicianCategory.getNewclinicianCategory();
-    this.masterService
+    this.clinicianMasterService
       .Insert_ClinicianCategory_Data(CategoryValue, DescriptionValue)
       .subscribe((response: any) => {
         if (response) {
@@ -106,7 +106,7 @@ export class ClinicianCategoryComponent {
   onRowRemoving(event: any) {
     event.cancel = true;
     let SelectedRow = event.key;
-    this.masterService
+    this.clinicianMasterService
       .remove_ClinicianCategory(SelectedRow.ID)
       .subscribe(() => {
         try {
@@ -128,7 +128,7 @@ export class ClinicianCategoryComponent {
     let Category = combinedData.Category;
     let Description = combinedData.Description;
 
-    this.masterService
+    this.clinicianMasterService
       .update_ClinicianCategory_data(id, Category, Description)
       .subscribe((data: any) => {
         if (data) {

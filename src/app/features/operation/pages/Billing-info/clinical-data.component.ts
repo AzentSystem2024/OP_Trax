@@ -16,9 +16,9 @@ import { firstValueFrom, Subscription } from 'rxjs';
 import {
   CptMasterEditFormComponent,
 } from '../../../masters/pages/cpt-master/pop-up-pages/cpt-master-edit-form/cpt-master-edit-form.component';
-import { MasterReportService } from '../../../masters/services/master-report.service';
 import { NotificationService } from 'src/app/services/notification.service';
 import { InactivityService } from 'src/app/services/inactivity.service';
+import { CptMasterService } from 'src/app/features/masters/services/cpt-master.service';
 
 @Component({
   selector: 'app-clinical-data',
@@ -112,7 +112,7 @@ export class ClinicalDataComponent implements OnInit, OnDestroy {
     private dataService: DataService,
     private operationService: OperationReportService,
     private datePipe: DatePipe,
-    private masterService: MasterReportService,
+    private cptMasterService: CptMasterService,
     private notificationService: NotificationService,
     private inactivityService: InactivityService,
     private activatedRoute: ActivatedRoute,
@@ -440,7 +440,7 @@ export class ClinicalDataComponent implements OnInit, OnDestroy {
         showError('CPT Code is empty');
         return;
       }
-      this.masterService.selectCptMaster(code).subscribe((res: any) => {
+      this.cptMasterService.selectCptMaster(code).subscribe((res: any) => {
         if (res.flag === '1' && res.data?.[0]) {
           this.selectedCptCodeData = res.data[0];
           this.isCptEditFormPopupOpened = true;
@@ -462,7 +462,7 @@ export class ClinicalDataComponent implements OnInit, OnDestroy {
       ADOCApplicationID,
     } = this.CptEditFormComponent.getUpdateCptMasterData();
 
-    this.masterService
+    this.cptMasterService
       .update_CptMaster_data(
         ID,
         CPTTypeID,

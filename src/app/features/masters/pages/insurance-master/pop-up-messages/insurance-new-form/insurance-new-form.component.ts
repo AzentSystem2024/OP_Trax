@@ -1,13 +1,11 @@
 import { CommonModule } from '@angular/common';
 import { Component, NgModule, OnInit } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
-import { MasterReportService } from '../../../../services/master-report.service';
-
 import { CptTypeNewFormComponent } from '../../../cpt-master/pop-up-pages/cpt-type-new-form/cpt-type-new-form.component';
-//import { MasterReportService } from '../../../../services/master-report.service';
 import { DxFormModule, DxSelectBoxModule, DxTextAreaModule, DxTextBoxModule, DxValidationGroupModule, DxValidatorModule } from 'devextreme-angular';
 import { FormPhotoUploaderModule, FormTextboxModule } from 'src/app/components';
 import validationEngine from 'devextreme/ui/validation_engine';
+import { MasterLookupService } from 'src/app/features/masters/services/master-lookup.service';
 
 @Component({
   selector: 'app-insurance-new-form',
@@ -28,7 +26,7 @@ export class InsuranceNewFormComponent implements OnInit {
 
 
   newInsuranceData = this.InsuranceData;
-  constructor(private masterService: MasterReportService) { }
+  constructor(private masterLookupService: MasterLookupService) { }
 
   ngOnInit() {
     this.fetch_classification_Dropdown();
@@ -39,7 +37,7 @@ export class InsuranceNewFormComponent implements OnInit {
   }
 
   fetch_classification_Dropdown() {
-    this.masterService.Get_GropDown('INSURANCECLASSIFICATION').subscribe({
+    this.masterLookupService.Get_GropDown('INSURANCECLASSIFICATION').subscribe({
       next: (res: any) => {
         if (res && Array.isArray(res)) {
           this.insuranceClassificationList = res;

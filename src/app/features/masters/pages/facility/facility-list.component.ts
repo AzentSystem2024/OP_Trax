@@ -3,9 +3,10 @@ import { DxDataGridComponent } from 'devextreme-angular';
 import { NotificationService } from 'src/app/services/notification.service';
 import { DataService } from 'src/app/services';
 import { ReportService } from 'src/app/services/Report-data.service';
-import { MasterReportService } from '../../services/master-report.service';
 import DataSource from 'devextreme/data/data_source';
 import { ActivatedRoute } from '@angular/router';
+import { FacilityMasterService } from 'src/app/features/masters/services/facility-master.service';
+import { MasterLookupService } from 'src/app/features/masters/services/master-lookup.service';
 
 @Component({
   selector: 'app-facility-list',
@@ -31,7 +32,7 @@ export class FacilityListComponent implements OnInit {
   dataSource = new DataSource<any>({
     load: () =>
       new Promise((resolve, reject) => {
-        this.masterService.Get_Facility_List_Data().subscribe({
+        this.facilityMasterService.Get_Facility_List_Data().subscribe({
           next: (response: any) => {
             if (response) {
               resolve(response.data); // Resolve with the data if response exists
@@ -50,7 +51,7 @@ export class FacilityListComponent implements OnInit {
 
   constructor(
     private service: ReportService,
-    private masterService: MasterReportService,
+    private facilityMasterService: FacilityMasterService, private masterLookupService: MasterLookupService,
     private dataservice: DataService,
     private route: ActivatedRoute, private notificationService: NotificationService
   ) {}
@@ -69,7 +70,7 @@ export class FacilityListComponent implements OnInit {
   };
 
   get_All_DropDown_Data() {
-    this.masterService
+    this.masterLookupService
       .Get_GropDown('FACILITYTYPE')
       .subscribe((response: any) => {
         if (response) {
@@ -77,7 +78,7 @@ export class FacilityListComponent implements OnInit {
         }
       });
 
-    this.masterService
+    this.masterLookupService
       .Get_GropDown('FACILITYGROUP')
       .subscribe((response: any) => {
         if (response) {
@@ -85,7 +86,7 @@ export class FacilityListComponent implements OnInit {
         }
       });
 
-      this.masterService
+      this.masterLookupService
       .Get_GropDown('FACILITY_REGION')
       .subscribe((response: any) => {
         if (response) {
@@ -93,7 +94,7 @@ export class FacilityListComponent implements OnInit {
         }
       });
 
-    this.masterService.Get_GropDown('POSTOFFICE').subscribe((response: any) => {
+    this.masterLookupService.Get_GropDown('POSTOFFICE').subscribe((response: any) => {
       if (response) {
         this.postOffice_DataSource = response;
       }
@@ -126,7 +127,7 @@ export class FacilityListComponent implements OnInit {
     let CategoryID = combinedData.CategoryID;
     let KPI=combinedData.KPI
 
-    this.masterService
+    this.facilityMasterService
       .update_facility_data(
         id,
         FacilityLicense,
@@ -161,7 +162,7 @@ export class FacilityListComponent implements OnInit {
   onRowRemoving(event: any) {
     event.cancel = true;
     let SelectedRow = event.key;
-    this.masterService
+    this.facilityMasterService
       .Remove_Facility_Row_Data(SelectedRow.ID)
       .subscribe(() => {
         try {

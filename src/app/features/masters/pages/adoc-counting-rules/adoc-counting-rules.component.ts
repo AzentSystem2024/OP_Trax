@@ -4,8 +4,7 @@ import { DxDataGridComponent } from 'devextreme-angular';
 import { DataSource } from 'devextreme/common/data';
 import { DataService } from 'src/app/services';
 import { ReportService } from 'src/app/services/Report-data.service';
-import { MasterReportService } from '../../services/master-report.service';
-
+import { AdocMasterService } from 'src/app/features/masters/services/adoc-master.service';
 @Component({
   selector: 'app-adoc-counting-rules',
   templateUrl: './adoc-counting-rules.component.html',
@@ -29,7 +28,7 @@ export class AdocCountingRulesComponent {
   dataSource = new DataSource<any>({
     load: () =>
       new Promise((resolve, reject) => {
-        this.masterService.get_ADOC_CountingRule_List().subscribe({
+        this.adocMasterService.get_ADOC_CountingRule_List().subscribe({
           next: (response: any) => resolve(response.data),
           error: (error: any) => reject(error.message),
         });
@@ -38,7 +37,7 @@ export class AdocCountingRulesComponent {
 
   constructor(
     private service: ReportService,
-    private masterService: MasterReportService,
+    private adocMasterService: AdocMasterService,
     private route: ActivatedRoute,
     private dataService: DataService,
   ) {

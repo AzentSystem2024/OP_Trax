@@ -3,8 +3,9 @@ import { ActivatedRoute } from '@angular/router';
 import { DxDataGridComponent } from 'devextreme-angular';
 import { NotificationService } from 'src/app/services/notification.service';
 import { DataService } from 'src/app/services';
-import { MasterReportService } from '../../services/master-report.service';
 import { forkJoin } from 'rxjs';
+import { MasterLookupService } from 'src/app/features/masters/services/master-lookup.service';
+import { CptMasterService } from 'src/app/features/masters/services/cpt-master.service';
 
 @Component({
   selector: 'app-cpt-costing-department-allocation',
@@ -45,7 +46,7 @@ export class CPTCostingDepartmentAllocationComponent implements OnInit {
   constructor(
     private dataService: DataService,
     private route: ActivatedRoute,
-    private masterService: MasterReportService, private notificationService: NotificationService
+    private masterLookupService: MasterLookupService, private cptMasterService: CptMasterService, private notificationService: NotificationService
   ) {}
 
   ngOnInit() {
@@ -60,9 +61,9 @@ export class CPTCostingDepartmentAllocationComponent implements OnInit {
   initializeData() {
     this.loadingVisible = true;
     forkJoin({
-      cpt: this.masterService.Get_GropDown('CPT'),
-      encounter: this.masterService.Get_GropDown('ENCOUNTER_TYPE'),
-      dept: this.masterService.Get_GropDown('DEPARTMENT'),
+      cpt: this.masterLookupService.Get_GropDown('CPT'),
+      encounter: this.masterLookupService.Get_GropDown('ENCOUNTER_TYPE'),
+      dept: this.masterLookupService.Get_GropDown('DEPARTMENT'),
     }).subscribe({
       next: (res: any) => {
         this.cptToSearchDataSource = res.cpt;
@@ -82,7 +83,7 @@ export class CPTCostingDepartmentAllocationComponent implements OnInit {
   // ============= fetch datasource ========
   getDataSource() {
     this.loadingVisible = true;
-    this.masterService
+    this.cptMasterService
       .getCptCostingDepartmentAllocationData()
       .subscribe((res: any) => {
         this.dataSource = this.transformEffectiveCPTID(res.datas);
@@ -346,7 +347,7 @@ export class CPTCostingDepartmentAllocationComponent implements OnInit {
     };
 
     // ===== API call =====
-    this.masterService.addCptCostingDepartmentAllocation(payload).subscribe({
+    this.cptMasterService.addCptCostingDepartmentAllocation(payload).subscribe({
       next: () => {
         this.notificationService.showNotification('Row saved successfully', 'success');
         this.getDataSource();
@@ -400,7 +401,7 @@ export class CPTCostingDepartmentAllocationComponent implements OnInit {
       IsInactive: rowData.Status === 'Inactive' ? true : false,
     };
 
-    this.masterService.updateCptCostingDepartmentAllocation(payload).subscribe({
+    this.cptMasterService.updateCptCostingDepartmentAllocation(payload).subscribe({
       next: (res) => {
         this.notificationService.showNotification('Row updated successfully', 'success');
         this.getDataSource();
@@ -420,7 +421,7 @@ export class CPTCostingDepartmentAllocationComponent implements OnInit {
       return;
     }
 
-    this.masterService
+    this.cptMasterService
       .removeCptCostingDepartmentAllocation(rowData.ID)
       .subscribe({
         next: (res) => {

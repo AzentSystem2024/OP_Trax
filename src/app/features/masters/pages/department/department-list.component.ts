@@ -18,8 +18,8 @@ import { DepartmentNewFormComponent } from './pop-up-pages/department-new-form/d
 import { DepartmentEditFormComponent } from './pop-up-pages/department-edit-form/department-edit-form.component';
 import { Router, ActivatedRoute } from '@angular/router';
 import { ReportService } from 'src/app/services/Report-data.service';
-import { MasterReportService } from '../../services/master-report.service';
-
+import { DepartmentMasterService } from 'src/app/features/masters/services/department-master.service';
+import { MasterLookupService } from 'src/app/features/masters/services/master-lookup.service';
 @Component({
   templateUrl: './department-list.component.html',
   styleUrls: ['./department-list.component.scss'],
@@ -51,7 +51,7 @@ export class DepartmentListComponent  {
   dataSource = new DataSource<any>({
     load: () =>
       new Promise((resolve, reject) => {
-        this.service.getDepartmentData().subscribe({
+        this.departmentMasterService.getDepartmentData().subscribe({
           next: (res: any) => resolve(res.datas),
           error: ({ message }) => reject(message),
         });
@@ -74,7 +74,7 @@ export class DepartmentListComponent  {
   };
 
   constructor(
-    private service: MasterReportService,
+    private departmentMasterService: DepartmentMasterService, private masterLookupService: MasterLookupService,
     private router: Router,
     private route: ActivatedRoute,
     private reportservice: ReportService,
@@ -105,7 +105,7 @@ export class DepartmentListComponent  {
   openEditingStart(event: any) {
     event.cancel = true;
     const ID = event.data.ID;
-    this.service.selectDepartment(ID).subscribe((response: any) => {
+    this.departmentMasterService.selectDepartment(ID).subscribe((response: any) => {
       this.selectedDepartment = response.data;
       this.isEditDepartmentPopupOpened = true;
     });
@@ -120,7 +120,7 @@ export class DepartmentListComponent  {
     this.dataSource = new DataSource<any>({
     load: () =>
       new Promise((resolve, reject) => {
-        this.service.getDepartmentData().subscribe({
+        this.departmentMasterService.getDepartmentData().subscribe({
           next: (res: any) => resolve(res.datas),
           error: ({ message }) => reject(message),
         });
@@ -149,11 +149,11 @@ export class DepartmentListComponent  {
 
   //=============Get Denial Type Drop dwn Data==============================
   getDenial_DropDown() {
-    this.service.Get_GropDown('DENIALTYPE').subscribe((data: any) => {
+    this.masterLookupService.Get_GropDown('DENIALTYPE').subscribe((data: any) => {
       this.Denial_Type_DropDownData = data;
     });
 
-    this.service.Get_GropDown('DENIALCATEGORY').subscribe((data: any) => {
+    this.masterLookupService.Get_GropDown('DENIALCATEGORY').subscribe((data: any) => {
       this.Denial_category_DropDownData = data;
     });
   }
@@ -162,7 +162,7 @@ export class DepartmentListComponent  {
   onRowRemoving(event: any) {
     event.cancel = true;
     var SelectedRow = event.key;
-    this.service.removeDepartment(SelectedRow.ID).subscribe(() => {
+    this.departmentMasterService.removeDepartment(SelectedRow.ID).subscribe(() => {
       try {
         this.notificationService.showNotification('Delete operation successful', 'success');
 

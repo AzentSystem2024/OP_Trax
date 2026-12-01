@@ -2,7 +2,6 @@ import { Component, ViewChild } from '@angular/core';
 import { DxDataGridComponent } from 'devextreme-angular';
 import { CptMasterNewFormComponent } from './pop-up-pages/cpt-master-new-form/cpt-master-new-form.component';
 import { ReportService } from 'src/app/services/Report-data.service';
-import { MasterReportService } from '../../services/master-report.service';
 import DataSource from 'devextreme/data/data_source';
 import { ActivatedRoute, Router } from '@angular/router';
 import { NotificationService } from 'src/app/services/notification.service';
@@ -10,6 +9,7 @@ import { DataService } from 'src/app/services';
 import {
   CptMasterEditFormComponent,
 } from './pop-up-pages/cpt-master-edit-form/cpt-master-edit-form.component';
+import { CptMasterService } from 'src/app/features/masters/services/cpt-master.service';
 
 @Component({
   selector: 'app-cpt-master',
@@ -42,7 +42,7 @@ export class CPTMasterComponent {
   dataSource = new DataSource<any>({
     load: () =>
       new Promise((resolve, reject) => {
-        this.masterService.get_CptMaster_List().subscribe({
+        this.cptMasterService.get_CptMaster_List().subscribe({
           next: (response: any) => resolve(response.data),
           error: (error) => reject(error.message),
         });
@@ -59,7 +59,7 @@ export class CPTMasterComponent {
 
   constructor(
     private service: ReportService,
-    private masterService: MasterReportService,
+    private cptMasterService: CptMasterService,
     private router: Router,
     private dataService: DataService,
     private route: ActivatedRoute,
@@ -98,7 +98,7 @@ export class CPTMasterComponent {
     if (this.dataGrid && this.dataGrid.instance) {
       this.dataGrid.instance.beginCustomLoading('Loading...');
     }
-    this.masterService.selectCptMaster(ID).subscribe({
+    this.cptMasterService.selectCptMaster(ID).subscribe({
       next: (response: any) => {
         this.selectedCptMaster = response.data[0];
         this.isEditFormPopupOpened = true;
@@ -130,7 +130,7 @@ export class CPTMasterComponent {
       ServiceCategoryID,
     } = this.CptNewFormComponent.getNewCptMasterData();
 
-    this.masterService
+    this.cptMasterService
       .Insert_CptMaster_Data(
         CPTTypeID,
         CPTCode,
@@ -180,7 +180,7 @@ export class CPTMasterComponent {
       ServiceCategoryID,
     );
 
-    this.masterService
+    this.cptMasterService
       .update_CptMaster_data(
         ID,
         CPTTypeID,
@@ -213,7 +213,7 @@ export class CPTMasterComponent {
   onRowRemoving(event: any) {
     event.cancel = true;
     let SelectedRow = event.key;
-    this.masterService
+    this.cptMasterService
       .Remove_CptMaster_Row_Data(SelectedRow.ID)
       .subscribe(() => {
         try {

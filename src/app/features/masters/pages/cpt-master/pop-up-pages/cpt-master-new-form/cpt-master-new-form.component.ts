@@ -19,9 +19,9 @@ import {
   DxLoadIndicatorModule,
 } from 'devextreme-angular';
 import { FormTextboxModule } from 'src/app/components';
-import { MasterReportService } from '../../../../services/master-report.service';
 import { firstValueFrom } from 'rxjs';
 import { DataService } from 'src/app/services';
+import { MasterLookupService } from 'src/app/features/masters/services/master-lookup.service';
 
 @Component({
   selector: 'app-cpt-master-new-form',
@@ -50,7 +50,7 @@ export class CptMasterNewFormComponent implements OnInit {
   serviceCategoryDataSource: any[] = [];
 
   constructor(
-    private masterService: MasterReportService,
+    private masterLookupService: MasterLookupService,
     private dataService: DataService,
   ) {}
 
@@ -109,7 +109,7 @@ export class CptMasterNewFormComponent implements OnInit {
 
   async getCpt_DropDown(): Promise<void> {
     const response: any = await firstValueFrom(
-      this.masterService.Get_GropDown('CPTTYPE'),
+      this.masterLookupService.Get_GropDown('CPTTYPE'),
     );
 
     this.CptType_DropDownData = response || [];
@@ -142,7 +142,7 @@ export class CptMasterNewFormComponent implements OnInit {
 
   async getServiceCategoryDropdown(): Promise<void> {
     const response: any = await firstValueFrom(
-      this.masterService.Get_GropDown('SERVICE_CATEGORY'),
+      this.masterLookupService.Get_GropDown('SERVICE_CATEGORY'),
     );
 
     this.serviceCategoryDataSource = response || [];
@@ -177,7 +177,7 @@ export class CptMasterNewFormComponent implements OnInit {
       return Promise.resolve(true);
     }
     return new Promise((resolve) => {
-      this.masterService.Get_GropDown('CPT_CODE').subscribe({
+      this.masterLookupService.Get_GropDown('CPT_CODE').subscribe({
         next: (res: any) => {
           const exists = res?.some(
             (item: any) =>

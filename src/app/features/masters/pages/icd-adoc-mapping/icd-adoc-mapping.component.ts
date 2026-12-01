@@ -4,9 +4,9 @@ import { DxDataGridComponent, DxFormComponent } from 'devextreme-angular';
 import { NotificationService } from 'src/app/services/notification.service';
 import { DataService } from 'src/app/services';
 import { ReportService } from 'src/app/services/Report-data.service';
-import { MasterReportService } from '../../services/master-report.service';
 import { DataSource } from 'devextreme/common/data';
 import validationEngine from 'devextreme/ui/validation_engine';
+import { IcdRulesService } from 'src/app/features/masters/services/icd-rules.service';
 
 @Component({
   selector: 'app-icd-adoc-mapping',
@@ -66,7 +66,7 @@ export class IcdAdocMappingComponent implements OnInit {
           return;
         }
         const versionParam = String(this.selectedVersion);
-        this.masterService.get_icdAdocMapping_List(versionParam).subscribe({
+        this.icdRulesService.get_icdAdocMapping_List(versionParam).subscribe({
           next: (response: any) =>
             resolve(response.datas || response.data || response || []),
           error: (error: any) => reject(error.message),
@@ -90,7 +90,7 @@ export class IcdAdocMappingComponent implements OnInit {
 
   constructor(
     private service: ReportService,
-    private masterService: MasterReportService,
+    private icdRulesService: IcdRulesService,
     private route: ActivatedRoute,
     private dataService: DataService,
     private notificationService: NotificationService,
@@ -275,7 +275,7 @@ export class IcdAdocMappingComponent implements OnInit {
       ADOCVersion: this.selectedVersion || undefined,
     };
 
-    this.masterService.insert_icdAdocMapping_Data(payload).subscribe({
+    this.icdRulesService.insert_icdAdocMapping_Data(payload).subscribe({
       next: (res: any) => {
         if (
           res &&
@@ -344,7 +344,7 @@ export class IcdAdocMappingComponent implements OnInit {
       ADOCVersion: combinedData.ADOCVersion || this.selectedVersion || undefined,
     };
 
-    this.masterService.update_icdAdocMapping_data(payload).subscribe({
+    this.icdRulesService.update_icdAdocMapping_data(payload).subscribe({
       next: (res: any) => {
         if (
           res &&
@@ -380,7 +380,7 @@ export class IcdAdocMappingComponent implements OnInit {
   onRowRemoving(event: any) {
     event.cancel = true;
     let SelectedRow = event.key;
-    this.masterService
+    this.icdRulesService
       .Remove_icdAdocMapping_Row_Data(SelectedRow.ID)
       .subscribe({
         next: (res: any) => {

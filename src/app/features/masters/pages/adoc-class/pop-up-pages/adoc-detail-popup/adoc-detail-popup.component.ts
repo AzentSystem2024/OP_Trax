@@ -23,11 +23,11 @@ import { OperationReportService } from 'src/app/features/reports/services/operat
 import { Workbook } from 'exceljs';
 import { exportDataGrid } from 'devextreme/excel_exporter';
 import { saveAs } from 'file-saver';
-import { MasterReportService } from '../../../../services/master-report.service';
 import { AuthService, DataService } from 'src/app/services';
 import { firstValueFrom } from 'rxjs';
 import { AdocClassChangePopupModule } from '../adoc-class-change-popup/adoc-class-change-popup.component';
 import { NotificationService } from 'src/app/services/notification.service';
+import { AdocMasterService } from 'src/app/features/masters/services/adoc-master.service';
 
 @Component({
   selector: 'app-adoc-detail-popup',
@@ -67,7 +67,7 @@ export class AdocDetailPopupComponent implements OnInit, OnChanges {
 
   constructor(
     private operationService: OperationReportService,
-    private masterService: MasterReportService,
+    private adocMasterService: AdocMasterService,
     private dataService: DataService,
     private authService: AuthService,
     private notificationService: NotificationService,
@@ -358,7 +358,7 @@ export class AdocDetailPopupComponent implements OnInit, OnChanges {
       this.selectedActivityUID = e.data.ActivityUID;
       if (adocClassID) {
         this.isPopupProcessing = true;
-        this.masterService.Select_adocClass_Row_Data(adocClassID).subscribe({
+        this.adocMasterService.Select_adocClass_Row_Data(adocClassID).subscribe({
           next: (res: any) => {
             this.isPopupProcessing = false;
             if (res && res.flag === '1' && res.data && res.data.length > 0) {

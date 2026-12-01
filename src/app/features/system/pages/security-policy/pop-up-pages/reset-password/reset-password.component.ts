@@ -17,8 +17,8 @@ import {
   DxTooltipModule,
   DxValidatorModule,
 } from 'devextreme-angular';
-import { MasterReportService } from '../../../../../masters/services/master-report.service';
 import { NotificationService } from "src/app/services/notification.service";
+import { UserMasterService } from 'src/app/features/masters/services/user-master.service';
 
 @Component({
   selector: 'app-reset-password',
@@ -36,13 +36,13 @@ export class ResetPasswordComponent implements OnChanges {
   formData: any;
   newFormData: any;
 
-  constructor(private service: MasterReportService, private notificationService: NotificationService) {
+  constructor(private userMasterService: UserMasterService, private notificationService: NotificationService) {
     this.loginuserId = sessionStorage.getItem('UserID');
     console.log(this.loginuserId, 'userid');
 
     this.generatedPassword = this.generateRandomPassword();
 
-    this.service.getUserSecurityPolicityData().subscribe({
+    this.userMasterService.getUserSecurityPolicityData().subscribe({
       next: (res: any) => {
         this.securityPolicyData =
           res && Array.isArray(res.data) && res.data.length > 0
@@ -215,7 +215,7 @@ export class ResetPasswordComponent implements OnChanges {
 
   ResetPassword() {
     console.log(this.newFormData, 'formdata');
-    this.service.reset_Password(this.newFormData).subscribe((data) => {
+    this.userMasterService.reset_Password(this.newFormData).subscribe((data) => {
       try {
         if (data.message === 'Success') {
           this.notificationService.showNotification('Password reset done successfully', 'success');

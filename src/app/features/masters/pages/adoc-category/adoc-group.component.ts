@@ -5,11 +5,11 @@ import {
 } from 'devextreme-angular';
 import DataSource from 'devextreme/data/data_source';
 import { ReportService } from 'src/app/services/Report-data.service';
-import { MasterReportService } from '../../services/master-report.service';
 import { ActivatedRoute } from '@angular/router';
 import { NotificationService } from 'src/app/services/notification.service';
 import { DataService } from 'src/app/services';
 import validationEngine from 'devextreme/ui/validation_engine';
+import { AdocMasterService } from 'src/app/features/masters/services/adoc-master.service';
 
 @Component({
   selector: 'app-adoc-group',
@@ -36,7 +36,7 @@ export class ADOCGroupComponent {
   dataSource = new DataSource<any>({
     load: () =>
       new Promise((resolve, reject) => {
-        this.masterService.get_adocGroup_List().subscribe({
+        this.adocMasterService.get_adocGroup_List().subscribe({
           next: (response: any) => resolve(response.datas),
           error: (error: any) => reject(error.message),
         });
@@ -62,7 +62,7 @@ export class ADOCGroupComponent {
 
   constructor(
     private service: ReportService,
-    private masterService: MasterReportService,
+    private adocMasterService: AdocMasterService,
     private route: ActivatedRoute,
     private dataService: DataService,
     private notificationService: NotificationService,
@@ -136,7 +136,7 @@ export class ADOCGroupComponent {
       return;
     }
 
-    this.masterService
+    this.adocMasterService
       .Insert_adocGroup_Data(
         this.newADOCGroup.GroupCode,
         this.newADOCGroup.GroupName,
@@ -196,7 +196,7 @@ export class ADOCGroupComponent {
     let Chargeable = combinedData.IsChargeable;
     let IsInactive = combinedData.IsInactive;
 
-    this.masterService
+    this.adocMasterService
       .update_adocGroup_data(id, GroupCode, GroupName, Chargeable, IsInactive)
       .subscribe((res: any) => {
         if (res.flag === '1') {
@@ -222,7 +222,7 @@ export class ADOCGroupComponent {
   onRowRemoving(event: any) {
     event.cancel = true;
     let SelectedRow = event.key;
-    this.masterService
+    this.adocMasterService
       .Remove_adocGroupList_Row_Data(SelectedRow.ID)
       .subscribe(() => {
         try {

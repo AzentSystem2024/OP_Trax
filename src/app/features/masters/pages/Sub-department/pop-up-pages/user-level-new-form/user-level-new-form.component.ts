@@ -14,14 +14,13 @@ import {
   DxValidatorModule,
   DxValidatorComponent,
 } from 'devextreme-angular';
-import { MasterReportService } from '../../../../services/master-report.service';
 import { NotificationService } from "src/app/services/notification.service";
+import { UserMasterService } from 'src/app/features/masters/services/user-master.service';
 
 @Component({
   selector: 'app-user-level-new-form',
   templateUrl: './user-level-new-form.component.html',
   styleUrls: ['./user-level-new-form.component.scss'],
-  providers: [MasterReportService],
 })
 export class UserLevelNewFormComponent implements OnInit {
   @Input() editValue: any;
@@ -57,7 +56,7 @@ export class UserLevelNewFormComponent implements OnInit {
   canReprocessCostingData: boolean = false;
 
   // ======= constructor – injects the masterservice to call backend APIs ==============
-  constructor(private masterservice: MasterReportService, private notificationService: NotificationService) {}
+  constructor(private userMasterService: UserMasterService, private notificationService: NotificationService) {}
 
   // ======= lifecycle hook – gets called on component initialization ==============
   ngOnInit(): void {
@@ -67,7 +66,7 @@ export class UserLevelNewFormComponent implements OnInit {
 
   // ======= fetches the menu list for UserLevel from API and initializes default values =======
   get_All_MenuList() {
-    this.masterservice.get_userLevel_menuList().subscribe((response: any) => {
+    this.userMasterService.get_userLevel_menuList().subscribe((response: any) => {
       this.MenuDatasource = response.Data;
       this.initializeBooleanFields();
       this.set_initial_Values();
@@ -309,7 +308,7 @@ export class UserLevelNewFormComponent implements OnInit {
 
   // ======= fetches all user level role list for copy user-level functionality =======
   fetch_all_UserLevel_list() {
-    this.masterservice.get_userLevel_List().subscribe({
+    this.userMasterService.get_userLevel_List().subscribe({
       next: (response: any) => {
         const list = response?.data || response?.Data || [];
         this.UserListdataSource = list;

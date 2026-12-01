@@ -4,8 +4,8 @@ import { DxDataGridComponent } from 'devextreme-angular';
 import { NotificationService } from 'src/app/services/notification.service';
 import { DataService } from 'src/app/services';
 import { ReportService } from 'src/app/services/Report-data.service';
-import { MasterReportService } from '../../services/master-report.service';
 import { DataSource } from 'devextreme/common/data';
+import { CptMasterService } from 'src/app/features/masters/services/cpt-master.service';
 
 @Component({
   selector: 'app-cpt-weightage',
@@ -50,7 +50,7 @@ export class CPTWeightageComponent {
   weighategHistoryData: any = [];
 
   constructor(
-    private masterService: MasterReportService,
+    private cptMasterService: CptMasterService,
     private service: ReportService,
     private route: ActivatedRoute,
     private dataService: DataService, private notificationService: NotificationService
@@ -113,7 +113,7 @@ export class CPTWeightageComponent {
     this.cptWeightageData = new DataSource({
       load: () =>
         new Promise((resolve, reject) => {
-          this.masterService
+          this.cptMasterService
             .get_CPT_Weightage_List(this.selectedFacilityID || '')
             .subscribe({
               next: (response: any) => {
@@ -150,7 +150,7 @@ export class CPTWeightageComponent {
   onHistoryClick(e: any) {
     const ID = e.row.data.CPTID;
     this.isLoading = true;
-    this.masterService.selectCptMaster(ID).subscribe((response: any) => {
+    this.cptMasterService.selectCptMaster(ID).subscribe((response: any) => {
       if (response.flag === '1') {
         this.weighategHistoryData = response.data[0].CPTWeightages || [];
         this.historyPopupVisible = true;
@@ -251,7 +251,7 @@ export class CPTWeightageComponent {
       EffectTo: null,
     }));
 
-    this.masterService
+    this.cptMasterService
       .Insert_CPTWeightage_Data(payload)
       .subscribe((response: any) => {
         if (response.flag === '1') {

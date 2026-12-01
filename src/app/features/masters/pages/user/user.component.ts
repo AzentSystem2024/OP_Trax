@@ -1,7 +1,6 @@
 import { ChangeDetectorRef, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { DxDataGridComponent } from 'devextreme-angular';
 import { ReportService } from 'src/app/services/Report-data.service';
-import { MasterReportService } from '../../services/master-report.service';
 import {
   UserNewFormComponent,
 } from './pop-up-pages/user-new-form/user-new-form.component';
@@ -12,12 +11,13 @@ import DataSource from 'devextreme/data/data_source';
 import { ActivatedRoute, Router } from '@angular/router';
 import { NotificationService } from 'src/app/services/notification.service';
 import { DataService } from 'src/app/services';
+import { UserMasterService } from 'src/app/features/masters/services/user-master.service';
 
 @Component({
   selector: 'app-user',
   templateUrl: './user.component.html',
   styleUrls: ['./user.component.scss'],
-  providers: [MasterReportService, ReportService, DataService],
+  providers: [ReportService, DataService],
 })
 export class UserComponent {
   @ViewChild(DxDataGridComponent, { static: true })
@@ -40,7 +40,7 @@ export class UserComponent {
   datasource = new DataSource<any>({
     load: () =>
       new Promise((resolve, reject) => {
-        this.service.get_User_data().subscribe({
+        this.userMasterService.get_User_data().subscribe({
           next: (data: any) => {
             resolve(data);
           },
@@ -61,7 +61,7 @@ export class UserComponent {
   };
 
   constructor(
-    private service: MasterReportService,
+    private userMasterService: UserMasterService,
     private reportService: ReportService,
     private cdr: ChangeDetectorRef,
     private router: Router,
@@ -93,7 +93,7 @@ export class UserComponent {
     event.cancel = true;
     const Id = event.data.UserID;
     this.isEditPopupOpened = true;
-    this.service.get_User_Data_By_Id(Id).subscribe((res) => {
+    this.userMasterService.get_User_Data_By_Id(Id).subscribe((res) => {
       this.selectedRowData = res;
       this.cdr.detectChanges(); // Ensure Angular picks up the change
     });
@@ -113,7 +113,7 @@ export class UserComponent {
   onClickSaveNewData() {
     const data = this.userNewForm.getNewUserData();
     console.log(data, 'PAYLOAD IN SAVE');
-    this.service.insert_User_Data(data).subscribe((res: any) => {
+    this.userMasterService.insert_User_Data(data).subscribe((res: any) => {
       try {
         if (res.message === 'Success') {
           this.notificationService.showNotification('data saved successfully', 'success');
@@ -133,7 +133,7 @@ export class UserComponent {
   onRowRemoving(event: any) {
     event.cancel = true;
     let SelectedRow = event.key;
-    this.service.remove_User_Data(SelectedRow.UserID).subscribe(() => {
+    this.userMasterService.remove_User_Data(SelectedRow.UserID).subscribe(() => {
       try {
         this.notificationService.showNotification('Delete operation successful', 'success');
         this.dataGrid.instance.refresh();

@@ -22,10 +22,10 @@ import {
 } from 'devextreme-angular';
 import { DxFormModule } from 'devextreme-angular/ui/form';
 import { DxLoadIndicatorModule } from 'devextreme-angular/ui/load-indicator';
-import { MasterReportService } from 'src/app/features/masters/services/master-report.service';
 import { NotificationService } from 'src/app/services/notification.service';
 import { AuthService, IResponse } from 'src/app/services';
 import { UserService } from 'src/app/services/user.service';
+import { UserMasterService } from 'src/app/features/masters/services/user-master.service';
 
 const notificationText =
   "We've sent a link to reset your password. Check your inbox.";
@@ -76,7 +76,7 @@ export class ResetPasswordFormComponent implements OnInit, OnDestroy {
     private router: Router,
     private ngZone: NgZone,
     private cdr: ChangeDetectorRef,
-    private userservice: MasterReportService, private notificationService: NotificationService
+    private userMasterService: UserMasterService, private notificationService: NotificationService
   ) {}
 
   validateEmailOrPhone(value: string): boolean {
@@ -197,7 +197,7 @@ export class ResetPasswordFormComponent implements OnInit, OnDestroy {
       EmailID: emailorphone,
     };
 
-    this.userservice.getOtp(data).subscribe((res) => {
+    this.userMasterService.getOtp(data).subscribe((res) => {
       // console.log(res,"result");
       if (res.Flag === 1) {
         this.UserID = res.UserID;
@@ -295,7 +295,7 @@ export class ResetPasswordFormComponent implements OnInit, OnDestroy {
 
     // console.log(data, 'postdata');
 
-    this.userservice.reset_Password(data).subscribe((res) => {
+    this.userMasterService.reset_Password(data).subscribe((res) => {
       if (res.flag === '1') {
         this.notificationService.showNotification('Password reset successfully. Redirecting to login...', 'success');
         // Redirect to login page after successful password reset
@@ -310,7 +310,7 @@ export class ResetPasswordFormComponent implements OnInit, OnDestroy {
   }
 
   getSecurityPolicyData() {
-    this.userservice.getUserSecurityPolicityData().subscribe((res: any) => {
+    this.userMasterService.getUserSecurityPolicityData().subscribe((res: any) => {
       this.securityPolicyData = res.data[0];
       this.EmailEnabled = res.EmailEnabled;
       this.SmsEnabled = res.SmsEnabled

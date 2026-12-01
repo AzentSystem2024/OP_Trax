@@ -13,10 +13,11 @@ import {
   DxDateBoxModule,
 } from 'devextreme-angular';
 import DataSource from 'devextreme/data/data_source';
-import { MasterReportService } from '../../services/master-report.service';
 import { DataService } from 'src/app/services';
 import { ActivatedRoute } from '@angular/router';
 import { NotificationService } from 'src/app/services/notification.service';
+import { IcdRulesService } from 'src/app/features/masters/services/icd-rules.service';
+import { ClinicianMasterService } from 'src/app/features/masters/services/clinician-master.service';
 
 @Component({
   selector: 'app-exclusion-inclusion',
@@ -32,7 +33,7 @@ import { NotificationService } from 'src/app/services/notification.service';
     DxValidatorModule,
     DxDateBoxModule,
   ],
-  providers: [MasterReportService, DataService],
+  providers: [DataService],
   templateUrl: './exclusion-inclusion.component.html',
   styleUrl: './exclusion-inclusion.component.scss',
 })
@@ -77,7 +78,7 @@ export class ExclusionInclusionComponent {
   dataSource = new DataSource<any>({
     load: () =>
       new Promise((resolve, reject) => {
-        this.masterService.get_ExclusionInclusion_List().subscribe({
+        this.icdRulesService.get_ExclusionInclusion_List().subscribe({
           next: (response: any) => {
             const dataWithSerialNo = (response.datas || []).map(
               (item: any, index: number) => ({
@@ -100,7 +101,7 @@ export class ExclusionInclusionComponent {
   });
 
   constructor(
-    private masterService: MasterReportService,
+    private icdRulesService: IcdRulesService, private clinicianMasterService: ClinicianMasterService,
     private dataService: DataService,
     private route: ActivatedRoute,
     private notificationService: NotificationService,
@@ -108,7 +109,7 @@ export class ExclusionInclusionComponent {
     this.dataService.Get_GropDown('SPECIALITY').subscribe((res: any) => {
       this.specialityList = res || [];
     });
-    this.masterService.get_Clinian_Table_Data().subscribe((res: any) => {
+    this.clinicianMasterService.get_Clinian_Table_Data().subscribe((res: any) => {
       this.clinicianList = res.data || res || [];
       this.clinicianDataSource = new DataSource({
         store: {
@@ -249,7 +250,7 @@ export class ExclusionInclusionComponent {
       EffectFrom: formattedDate,
     };
 
-    this.masterService.Insert_ExclusionInclusion_Data(payload).subscribe({
+    this.icdRulesService.Insert_ExclusionInclusion_Data(payload).subscribe({
       next: (response: any) => {
         if (response && response.flag === '1') {
           this.dataGrid.instance.refresh();
@@ -362,7 +363,7 @@ export class ExclusionInclusionComponent {
       EffectFrom: formattedDate,
     };
 
-    this.masterService.update_ExclusionInclusion_data(payload).subscribe({
+    this.icdRulesService.update_ExclusionInclusion_data(payload).subscribe({
       next: (data: any) => {
         if (data && data.flag === '1') {
           this.dataGrid.instance.refresh();
@@ -397,7 +398,7 @@ export class ExclusionInclusionComponent {
     let SelectedRow = event.key;
     const id = SelectedRow.ID ? SelectedRow.ID : SelectedRow;
 
-    this.masterService.Remove_ExclusionInclusion_Row_Data(id).subscribe({
+    this.icdRulesService.Remove_ExclusionInclusion_Row_Data(id).subscribe({
       next: (response: any) => {
         if (response && response.flag === '1') {
           this.notificationService.showNotification(

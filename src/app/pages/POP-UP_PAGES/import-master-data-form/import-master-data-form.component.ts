@@ -22,13 +22,15 @@ import {
   DxTooltipModule,
   DxValidatorModule,
 } from 'devextreme-angular';
-import { MasterReportService } from '../../../features/masters/services/master-report.service';
 import { ChangeDetectorRef } from '@angular/core';
 import * as XLSX from 'xlsx';
 import { Router } from '@angular/router';
 import * as pako from 'pako';
 import { debounce } from 'lodash';
 import { NotificationService } from "src/app/services/notification.service";
+import { MasterLookupService } from 'src/app/features/masters/services/master-lookup.service';
+import { DepartmentMasterService } from 'src/app/features/masters/services/department-master.service';
+import { MasterImportService } from 'src/app/features/masters/services/master-import.service';
 
 @Component({
   selector: 'app-import-master-data-form',
@@ -84,7 +86,7 @@ export class ImportMasterDataFormComponent implements OnInit {
 
   newImportData = this.importData;
   constructor(
-    private service: MasterReportService,
+    private masterLookupService: MasterLookupService, private departmentMasterService: DepartmentMasterService, private masterImportService: MasterImportService,
     private cdr: ChangeDetectorRef,
     private router: Router, private notificationService: NotificationService
   ) {
@@ -104,39 +106,39 @@ export class ImportMasterDataFormComponent implements OnInit {
   }
 
   getCostingDepartmentList() {
-    this.service.Get_GropDown('COST_DEPARTMENT').subscribe((response: any) => {
+    this.masterLookupService.Get_GropDown('COST_DEPARTMENT').subscribe((response: any) => {
       this.costDepartmentList = response;
     });
   }
 
   getDepartmentList() {
-    this.service.getDepartmentData().subscribe((res: any) => {
+    this.departmentMasterService.getDepartmentData().subscribe((res: any) => {
       this.departmentList = res.datas;
     });
   }
 
   getCPTDepartmentList() {
-    this.service.getSubDepartmentData().subscribe((res: any) => {
+    this.departmentMasterService.getSubDepartmentData().subscribe((res: any) => {
       this.CPTDepartmentList = res.datas;
     });
   }
 
   getCostBucketList() {
-    this.service.Get_GropDown('COST_BUCKET').subscribe((res: any) => {
+    this.masterLookupService.Get_GropDown('COST_BUCKET').subscribe((res: any) => {
       this.CostBucketList = res;
       console.log(this.CostBucketList, '++++++++++++++++++++++');
     });
   }
 
   getMainGroupList() {
-    this.service.Get_GropDown('MAIN_GROUP').subscribe((res: any) => {
+    this.masterLookupService.Get_GropDown('MAIN_GROUP').subscribe((res: any) => {
       this.MainGroupList = res;
       console.log(this.MainGroupList, '++++++++++++++++++++++');
     });
   }
 
   getCostTypeList() {
-    this.service.Get_GropDown('COST_TYPE').subscribe((res: any) => {
+    this.masterLookupService.Get_GropDown('COST_TYPE').subscribe((res: any) => {
       this.CostTypeList = res;
     });
   }
@@ -481,7 +483,7 @@ export class ImportMasterDataFormComponent implements OnInit {
   }
 
   getImportingMasterList() {
-    this.service.get_Importing_Master_List().subscribe((res: any) => {
+    this.masterImportService.get_Importing_Master_List().subscribe((res: any) => {
       this.masterList = res.Master;
       this.clinicianColumns = res.Clinician;
       this.denialColumns = res.Denial;
@@ -668,7 +670,7 @@ export class ImportMasterDataFormComponent implements OnInit {
         console.log(`Sending chunk ${index}:`, data);
 
         // Send chunk to the server
-        this.service.Insert_Imported_Data(data).subscribe(
+        this.masterImportService.Insert_Imported_Data(data).subscribe(
           (res: any) => {
             if (res.flag === 1) {
               console.log(`Chunk ${index} uploaded successfully`);
@@ -721,7 +723,7 @@ export class ImportMasterDataFormComponent implements OnInit {
       Action: 2,
     };
 
-    this.service.Insert_Imported_Data(finalData).subscribe(
+    this.masterImportService.Insert_Imported_Data(finalData).subscribe(
       (res: any) => {
         if (res.flag === 1) {
           this.notificationService.showNotification('Data imported successfully.', 'success');

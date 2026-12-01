@@ -19,8 +19,9 @@ import {
   DxLoadPanelModule,
 } from 'devextreme-angular';
 import { FormTextboxModule, FormPhotoUploaderModule } from 'src/app/components';
-import { MasterReportService } from '../../../../services/master-report.service';
 import { firstValueFrom } from 'rxjs';
+import { MasterLookupService } from 'src/app/features/masters/services/master-lookup.service';
+import { ClinicianMasterService } from 'src/app/features/masters/services/clinician-master.service';
 
 @Component({
   selector: 'app-clinician-edit-form',
@@ -62,7 +63,7 @@ export class ClinicianEditFormComponent implements OnInit, OnChanges {
   dropdownsLoaded: boolean = false;
   isLoading: boolean = false;
 
-  constructor(private masterService: MasterReportService) {}
+  constructor(private masterLookupService: MasterLookupService, private clinicianMasterService: ClinicianMasterService) {}
 
   async ngOnInit() {
     await this.loadInitialData();
@@ -88,13 +89,13 @@ export class ClinicianEditFormComponent implements OnInit, OnChanges {
         department,
         clinicians,
       ] = await Promise.all([
-        firstValueFrom(this.masterService.Get_GropDown('SPECIALITY')),
-        firstValueFrom(this.masterService.Get_GropDown('CLINICIANMAJOR')),
-        firstValueFrom(this.masterService.Get_GropDown('CLINICIANPROFESSION')),
-        firstValueFrom(this.masterService.Get_GropDown('CLINICIANCATEGORY')),
-        firstValueFrom(this.masterService.Get_GropDown('GENDER')),
-        firstValueFrom(this.masterService.Get_GropDown('DEPARTMENT')),
-        firstValueFrom(this.masterService.get_Clinian_Table_Data()),
+        firstValueFrom(this.masterLookupService.Get_GropDown('SPECIALITY')),
+        firstValueFrom(this.masterLookupService.Get_GropDown('CLINICIANMAJOR')),
+        firstValueFrom(this.masterLookupService.Get_GropDown('CLINICIANPROFESSION')),
+        firstValueFrom(this.masterLookupService.Get_GropDown('CLINICIANCATEGORY')),
+        firstValueFrom(this.masterLookupService.Get_GropDown('GENDER')),
+        firstValueFrom(this.masterLookupService.Get_GropDown('DEPARTMENT')),
+        firstValueFrom(this.clinicianMasterService.get_Clinian_Table_Data()),
       ]);
 
       this.specialityDatasource = speciality;
@@ -150,33 +151,33 @@ export class ClinicianEditFormComponent implements OnInit, OnChanges {
   }
 
   get_DropDown_Data() {
-    this.masterService.Get_GropDown('SPECIALITY').subscribe((response: any) => {
+    this.masterLookupService.Get_GropDown('SPECIALITY').subscribe((response: any) => {
       this.specialityDatasource = response;
     });
 
-    this.masterService
+    this.masterLookupService
       .Get_GropDown('CLINICIANMAJOR')
       .subscribe((response: any) => {
         this.clinicianMajorDatasource = response;
       });
 
-    this.masterService
+    this.masterLookupService
       .Get_GropDown('CLINICIANPROFESSION')
       .subscribe((response: any) => {
         this.clinicianProfessionDatasource = response;
       });
 
-    this.masterService
+    this.masterLookupService
       .Get_GropDown('CLINICIANCATEGORY')
       .subscribe((response: any) => {
         this.clinicianCategoryDatasource = response;
       });
 
-    this.masterService.Get_GropDown('GENDER').subscribe((response: any) => {
+    this.masterLookupService.Get_GropDown('GENDER').subscribe((response: any) => {
       this.genderDatasource = response;
     });
 
-    this.masterService.Get_GropDown('DEPARTMENT').subscribe((response: any) => {
+    this.masterLookupService.Get_GropDown('DEPARTMENT').subscribe((response: any) => {
       this.departmentDatasource = response;
     });
   }
@@ -223,7 +224,7 @@ export class ClinicianEditFormComponent implements OnInit, OnChanges {
   }
 
   getCliniciansData() {
-    this.masterService.get_Clinian_Table_Data().subscribe((res: any) => {
+    this.clinicianMasterService.get_Clinian_Table_Data().subscribe((res: any) => {
       this.cliniciansList = res.data;
       console.log('datasource', this.cliniciansList);
     });

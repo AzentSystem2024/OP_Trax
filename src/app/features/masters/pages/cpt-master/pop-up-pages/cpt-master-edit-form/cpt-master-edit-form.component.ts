@@ -26,9 +26,9 @@ import {
   DxLoadIndicatorModule,
 } from 'devextreme-angular';
 import { FormTextboxModule } from 'src/app/components';
-import { MasterReportService } from '../../../../services/master-report.service';
 import { DataService } from 'src/app/services';
 import { firstValueFrom } from 'rxjs';
+import { MasterLookupService } from 'src/app/features/masters/services/master-lookup.service';
 
 @Component({
   selector: 'app-cpt-master-edit-form',
@@ -59,7 +59,7 @@ export class CptMasterEditFormComponent implements OnChanges, OnInit {
   dropdownsLoaded = false;
 
   constructor(
-    private masterService: MasterReportService,
+    private masterLookupService: MasterLookupService,
     private dataService: DataService,
   ) {}
 
@@ -146,7 +146,7 @@ export class CptMasterEditFormComponent implements OnChanges, OnInit {
 
   async getCpt_DropDown(): Promise<void> {
     const response: any = await firstValueFrom(
-      this.masterService.Get_GropDown('CPTTYPE'),
+      this.masterLookupService.Get_GropDown('CPTTYPE'),
     );
 
     this.CptType_DropDownData = response || [];
@@ -183,7 +183,7 @@ export class CptMasterEditFormComponent implements OnChanges, OnInit {
 
   async getServiceCategoryDropdown(): Promise<void> {
     const response: any = await firstValueFrom(
-      this.masterService.Get_GropDown('SERVICE_CATEGORY'),
+      this.masterLookupService.Get_GropDown('SERVICE_CATEGORY'),
     );
 
     this.serviceCategoryDataSource = response || [];

@@ -8,8 +8,9 @@ import {
   DxCheckBoxModule,
   DxDataGridComponent,
 } from 'devextreme-angular';
-import { MasterReportService } from '../../services/master-report.service';
 import { NotificationService } from 'src/app/services/notification.service';
+import { MasterLookupService } from 'src/app/features/masters/services/master-lookup.service';
+import { AdocMasterService } from 'src/app/features/masters/services/adoc-master.service';
 
 @Component({
   selector: 'app-specialty-adoc-mapping',
@@ -44,7 +45,7 @@ export class SpecialtyAdocMappingComponent implements OnInit {
   showNavButtons: boolean = true;
 
   constructor(
-    private masterService: MasterReportService,
+    private masterLookupService: MasterLookupService, private adocMasterService: AdocMasterService,
     private notificationService: NotificationService,
   ) {}
 
@@ -68,7 +69,7 @@ export class SpecialtyAdocMappingComponent implements OnInit {
 
   get_ADOC_VERSION_Dropdown(): void {
     this.showLoading('Loading ADOC Versions...');
-    this.masterService.Get_GropDown('ADOC_VERSION').subscribe({
+    this.masterLookupService.Get_GropDown('ADOC_VERSION').subscribe({
       next: (response: any) => {
         this.versionList = Array.isArray(response)
           ? response
@@ -141,7 +142,7 @@ export class SpecialtyAdocMappingComponent implements OnInit {
       ? String(this.selectedVersion)
       : undefined;
 
-    this.masterService
+    this.adocMasterService
       .get_Speciality_ADOC_Mapping_List(versionParam)
       .subscribe({
         next: (response: any) => {

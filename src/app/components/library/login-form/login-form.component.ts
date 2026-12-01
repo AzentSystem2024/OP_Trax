@@ -31,8 +31,7 @@ import {
   DxTextBoxModule,
 } from 'devextreme-angular';
 import { firstValueFrom } from 'rxjs';
-import { MasterReportService } from 'src/app/features/masters/services/master-report.service';
-
+import { UserMasterService } from 'src/app/features/masters/services/user-master.service';
 @Component({
   selector: 'app-login-form',
   templateUrl: './login-form.component.html',
@@ -79,7 +78,7 @@ export class LoginFormComponent implements OnInit, OnDestroy {
     private inactive: InactivityService,
     private SystemService: SystemServicesService,
     private dataService: DataService,
-    private userservice: MasterReportService,
+    private userMasterService: UserMasterService,
     private notificationService: NotificationService,
   ) {
     this.formData = {};
@@ -593,7 +592,7 @@ export class LoginFormComponent implements OnInit, OnDestroy {
   }
 
   getSecurityPolicyData() {
-    this.userservice.getUserSecurityPolicityData().subscribe((res: any) => {
+    this.userMasterService.getUserSecurityPolicityData().subscribe((res: any) => {
       this.securityPolicyData = res;
       // console.log('user security policy data', this.securityPolicyData);
     });

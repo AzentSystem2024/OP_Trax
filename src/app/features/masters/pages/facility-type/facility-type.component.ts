@@ -1,7 +1,6 @@
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { DxDataGridComponent } from 'devextreme-angular';
 import { ReportService } from 'src/app/services/Report-data.service';
-import { MasterReportService } from '../../services/master-report.service';
 import { NotificationService } from 'src/app/services/notification.service';
 import { DataService } from 'src/app/services';
 import {
@@ -9,6 +8,7 @@ import {
 } from '../facility/pop-up-pages/facility-type-new-form/facility-type-new-form.component';
 import DataSource from 'devextreme/data/data_source';
 import { ActivatedRoute, Router } from '@angular/router';
+import { FacilityMasterService } from 'src/app/features/masters/services/facility-master.service';
 @Component({
   selector: 'app-facility-type',
   templateUrl: './facility-type.component.html',
@@ -33,7 +33,7 @@ export class FacilityTypeComponent {
   dataSource = new DataSource<any>({
     load: () =>
       new Promise((resolve, reject) => {
-        this.masterService.Get_Facility_Type_Data().subscribe({
+        this.facilityMasterService.Get_Facility_Type_Data().subscribe({
           next: (response: any) => resolve(response.data),
           error: (error) => reject(error.message),
         });
@@ -53,7 +53,7 @@ export class FacilityTypeComponent {
 
   constructor(
     private service: ReportService,
-    private masterService: MasterReportService,
+    private facilityMasterService: FacilityMasterService,
     private router: Router,
     private dataService: DataService,
     private route: ActivatedRoute, private notificationService: NotificationService
@@ -90,7 +90,7 @@ export class FacilityTypeComponent {
   onClickSaveNewFacilityType = () => {
     const { FacilityTypeValue, DescriptionValue } =
       this.facilityTypeComponent.getNewFacilityTypeData();
-    this.masterService
+    this.facilityMasterService
       .Insert_FacilityType_Data(FacilityTypeValue, DescriptionValue)
       .subscribe((response: any) => {
         if (response) {
@@ -113,7 +113,7 @@ export class FacilityTypeComponent {
   onRowRemoving(event: any) {
     event.cancel = true;
     let SelectedRow = event.key;
-    this.masterService
+    this.facilityMasterService
       .Remove_FacilityType_Row_Data(SelectedRow.ID)
       .subscribe(() => {
         try {
@@ -134,7 +134,7 @@ export class FacilityTypeComponent {
     let FacilityType = combinedData.FacilityType;
     let Description = combinedData.Description;
 
-    this.masterService
+    this.facilityMasterService
       .update_facilityTYPE_data(id, FacilityType, Description)
       .subscribe((data: any) => {
         if (data) {

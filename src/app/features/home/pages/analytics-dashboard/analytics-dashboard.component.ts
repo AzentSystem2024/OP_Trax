@@ -17,9 +17,9 @@ import {
   DxToolbarModule,
 } from 'devextreme-angular';
 import { ReportService } from 'src/app/services/Report-data.service';
-import { MasterReportService } from '../../../masters/services/master-report.service';
 import html2canvas from 'html2canvas';
 import jsPDF from 'jspdf';
+import { FacilityMasterService } from 'src/app/features/masters/services/facility-master.service';
 @Component({
   templateUrl: './analytics-dashboard.component.html',
   styleUrls: ['./analytics-dashboard.component.scss'],
@@ -62,7 +62,7 @@ export class AnalyticsDashboardComponent {
   constructor(
     private dataService: DataService,
     private service: ReportService,
-    private masterService: MasterReportService,
+    private facilityMasterService: FacilityMasterService,
     private router: Router,
     private activatedRoute: ActivatedRoute, private notificationService: NotificationService
   ) {
@@ -128,7 +128,7 @@ export class AnalyticsDashboardComponent {
   getUserFacilityData() {
     this.loadingMessage = 'Loading...';
     this.loadingVisible = true;
-    this.masterService
+    this.facilityMasterService
       .Get_User_Facility_List_Data(this.userID)
       .subscribe((res: any) => {
         this.facilityData = res.data;

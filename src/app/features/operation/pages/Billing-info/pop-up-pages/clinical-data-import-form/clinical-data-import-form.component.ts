@@ -30,13 +30,15 @@ import {
   DxDataGridComponent,
 } from 'devextreme-angular';
 import { FormTextboxModule, FormPhotoUploaderModule } from 'src/app/components';
-import { MasterReportService } from '../../../../../masters/services/master-report.service';
 import * as XLSX from 'xlsx';
 import { OperationReportService } from '../../../../../reports/services/operation-report.service';
 import { ReportService } from 'src/app/services/Report-data.service';
 import { firstValueFrom } from 'rxjs';
 import { InactivityService } from 'src/app/services/inactivity.service';
 import { NotificationService } from 'src/app/services/notification.service';
+import { MasterLookupService } from 'src/app/features/masters/services/master-lookup.service';
+import { FacilityMasterService } from 'src/app/features/masters/services/facility-master.service';
+import { MasterImportService } from 'src/app/features/masters/services/master-import.service';
 
 @Component({
   selector: 'app-clinical-data-import-form',
@@ -107,7 +109,7 @@ export class ClinicalDataImportFormComponent {
   newclinicianMajor = this.clinicianMajor;
 
   constructor(
-    private service: MasterReportService,
+    private masterLookupService: MasterLookupService, private facilityMasterService: FacilityMasterService, private masterImportService: MasterImportService,
     private operationservice: OperationReportService,
     private reportservice: ReportService,
     private inactivityService: InactivityService,
@@ -355,7 +357,7 @@ export class ClinicalDataImportFormComponent {
   async loadEncounterTypeList(): Promise<void> {
     try {
       const res: any = await firstValueFrom(
-        this.service.Get_GropDown('ENCOUNTER_TYPE'),
+        this.masterLookupService.Get_GropDown('ENCOUNTER_TYPE'),
       );
       this.encounterTypeList = Array.isArray(res)
         ? res
@@ -371,11 +373,11 @@ export class ClinicalDataImportFormComponent {
   async loadEncounterTypeIDList(): Promise<void> {
     try {
       let res: any = await firstValueFrom(
-        this.service.Get_GropDown('EncounterTypeID'),
+        this.masterLookupService.Get_GropDown('EncounterTypeID'),
       ).catch(() => null);
       if (!res || (Array.isArray(res) && res.length === 0)) {
         res = await firstValueFrom(
-          this.service.Get_GropDown('ENCOUNTER_TYPE_ID'),
+          this.masterLookupService.Get_GropDown('ENCOUNTER_TYPE_ID'),
         ).catch(() => null);
       }
       this.encounterTypeIDList = Array.isArray(res)
@@ -392,7 +394,7 @@ export class ClinicalDataImportFormComponent {
   async loadcptCodeList(): Promise<void> {
     try {
       const res: any = await firstValueFrom(
-        this.service.Get_GropDown('CPT_CODE'),
+        this.masterLookupService.Get_GropDown('CPT_CODE'),
       );
       this.cptCodeList = res ?? [];
     } catch (error) {
@@ -404,7 +406,7 @@ export class ClinicalDataImportFormComponent {
   async loadclinicianLicenseList(): Promise<void> {
     try {
       const res: any = await firstValueFrom(
-        this.service.Get_GropDown('CLINICIAN_LICENSE'),
+        this.masterLookupService.Get_GropDown('CLINICIAN_LICENSE'),
       );
       this.clinicianLicenseList = res ?? [];
     } catch (error) {
@@ -418,7 +420,7 @@ export class ClinicalDataImportFormComponent {
   }
 
   getUserFacilityData() {
-    this.service
+    this.facilityMasterService
       .Get_User_Facility_List_Data(this.userID)
       .subscribe((res: any) => {
         this.facilityData = res.data;
@@ -533,7 +535,7 @@ export class ClinicalDataImportFormComponent {
           this.selectedXmlFile.push(filePayload);
           this.isResponsePopupOpened = true;
 
-          this.service.ImportClinicalData(filePayload).subscribe({
+          this.masterImportService.ImportClinicalData(filePayload).subscribe({
             next: (res: any) => {
               this.uploadedCount++;
               if (res.message === 'Success') this.successCount++;

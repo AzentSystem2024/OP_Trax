@@ -1,7 +1,6 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { DxDataGridComponent } from 'devextreme-angular';
 import { ReportService } from 'src/app/services/Report-data.service';
-import { MasterReportService } from '../../services/master-report.service';
 import { NotificationService } from 'src/app/services/notification.service';
 import { DataService } from 'src/app/services';
 import { ClinicianNewFormComponent } from './pop-up-pages/clinician-new-form/clinician-new-form.component';
@@ -11,6 +10,8 @@ import { PopupStateService } from 'src/app/popupStateService.service';
 import {
   ClinicianEditFormComponent,
 } from '../clinician-category/pop-up-pages/clinician-edit-form/clinician-edit-form.component';
+import { ClinicianMasterService } from 'src/app/features/masters/services/clinician-master.service';
+import { MasterLookupService } from 'src/app/features/masters/services/master-lookup.service';
 @Component({
   selector: 'app-clinician',
   templateUrl: './clinician.component.html',
@@ -50,7 +51,7 @@ export class ClinicianComponent implements OnInit {
   dataSource = new DataSource<any>({
     load: () =>
       new Promise((resolve, reject) => {
-        this.masterService.get_Clinian_Table_Data().subscribe({
+        this.clinicianMasterService.get_Clinian_Table_Data().subscribe({
           next: (response: any) => resolve(response.data), // Resolve with the data
           error: (error) => reject(error.message), // Reject with the error message
         });
@@ -121,7 +122,7 @@ export class ClinicianComponent implements OnInit {
 
   constructor(
     private service: ReportService,
-    private masterService: MasterReportService,
+    private clinicianMasterService: ClinicianMasterService, private masterLookupService: MasterLookupService,
     private dataService: DataService,
     private router: Router,
     private popupStateService: PopupStateService,
@@ -151,7 +152,7 @@ export class ClinicianComponent implements OnInit {
 
     const ID = event.data.ID;
 
-    this.masterService.selectClinician(ID).subscribe((response: any) => {
+    this.clinicianMasterService.selectClinician(ID).subscribe((response: any) => {
       this.selectedClinician = response.data[0];
       this.isEditClinicianPopupOpened = true;
     });
@@ -171,29 +172,29 @@ export class ClinicianComponent implements OnInit {
   }
 
   get_DropDown_Data() {
-    this.masterService.Get_GropDown('SPECIALITY').subscribe((response: any) => {
+    this.masterLookupService.Get_GropDown('SPECIALITY').subscribe((response: any) => {
       this.specialityDatasource = response;
     });
 
-    this.masterService
+    this.masterLookupService
       .Get_GropDown('CLINICIANMAJOR')
       .subscribe((response: any) => {
         this.clinicianMajorDatasource = response;
       });
 
-    this.masterService
+    this.masterLookupService
       .Get_GropDown('CLINICIANPROFESSION')
       .subscribe((response: any) => {
         this.clinicianProfessionDatasource = response;
       });
 
-    this.masterService
+    this.masterLookupService
       .Get_GropDown('CLINICIANCATEGORY')
       .subscribe((response: any) => {
         this.clinicianCategoryDatasource = response;
       });
 
-    this.masterService.Get_GropDown('GENDER').subscribe((res: any) => {
+    this.masterLookupService.Get_GropDown('GENDER').subscribe((res: any) => {
       this.genderDatasource = res;
     });
   }
@@ -211,7 +212,7 @@ export class ClinicianComponent implements OnInit {
       PrivilegeSpecialtyID,
     } = this.clinicianComponent.getnewClinicianData() || {};
 
-    this.masterService
+    this.clinicianMasterService
       .Insert_Clinician_Data(
         ClinicianLicense,
         ClinicianName,
@@ -256,7 +257,7 @@ export class ClinicianComponent implements OnInit {
       PrivilegeSpecialtyID,
     } = this.clinicianEditComponent.getnewClinicianData() || {};
 
-    this.masterService
+    this.clinicianMasterService
       .update_Clinician_data(
         ID,
         ClinicianLicense,
@@ -289,7 +290,7 @@ export class ClinicianComponent implements OnInit {
   onRowRemoving(event: any) {
     event.cancel = true;
     let SelectedRow = event.key;
-    this.masterService
+    this.clinicianMasterService
       .Remove_Clinician_Row_Data(SelectedRow.ID)
       .subscribe(() => {
         try {

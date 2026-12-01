@@ -11,10 +11,10 @@ import {
   DxValidatorModule,
 } from 'devextreme-angular';
 import DataSource from 'devextreme/data/data_source';
-import { MasterReportService } from '../../services/master-report.service';
 import { NotificationService } from 'src/app/services/notification.service';
 import { DataService } from 'src/app/services';
 import { ActivatedRoute } from '@angular/router';
+import { IcdRulesService } from 'src/app/features/masters/services/icd-rules.service';
 
 @Component({
   selector: 'app-custom-rules',
@@ -29,7 +29,7 @@ import { ActivatedRoute } from '@angular/router';
     DxTextBoxModule,
     DxValidatorModule,
   ],
-  providers: [MasterReportService, DataService],
+  providers: [DataService],
   templateUrl: './custom-rules.component.html',
   styleUrl: './custom-rules.component.scss',
 })
@@ -65,7 +65,7 @@ export class CustomRulesComponent {
   dataSource = new DataSource<any>({
     load: () =>
       new Promise((resolve, reject) => {
-        this.masterService.get_CustomRules_List().subscribe({
+        this.icdRulesService.get_CustomRules_List().subscribe({
           next: (response: any) => {
             const dataWithSerialNo = (response.data || []).map(
               (item: any, index: number) => ({
@@ -82,7 +82,7 @@ export class CustomRulesComponent {
   });
 
   constructor(
-    private masterService: MasterReportService,
+    private icdRulesService: IcdRulesService,
     private dataService: DataService,
     private route: ActivatedRoute, private notificationService: NotificationService
   ) {
@@ -151,7 +151,7 @@ export class CustomRulesComponent {
       IsInactive: false,
     };
 
-    this.masterService
+    this.icdRulesService
       .Insert_CustomRules_Data(payload)
       .subscribe((response: any) => {
         if (response) {
@@ -194,7 +194,7 @@ export class CustomRulesComponent {
         combinedData.IsInactive === true || combinedData.IsInactive === 'true',
     };
 
-    this.masterService
+    this.icdRulesService
       .update_CustomRules_data(payload)
       .subscribe((data: any) => {
         if (data) {
@@ -217,7 +217,7 @@ export class CustomRulesComponent {
     // Check if ID exists, or use SelectedRow itself if ID is not the key
     const id = SelectedRow.ID ? SelectedRow.ID : SelectedRow;
 
-    this.masterService.Remove_CustomRules_Row_Data(id).subscribe(() => {
+    this.icdRulesService.Remove_CustomRules_Row_Data(id).subscribe(() => {
       try {
         this.notificationService.showNotification('Delete operation successful', 'success');
       } catch (error) {

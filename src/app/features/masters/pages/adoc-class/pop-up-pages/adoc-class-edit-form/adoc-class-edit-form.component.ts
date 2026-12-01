@@ -10,9 +10,9 @@ import {
   DxNumberBoxModule,
   DxFormComponent,
 } from 'devextreme-angular';
-import { MasterReportService } from '../../../../services/master-report.service';
 import validationEngine from 'devextreme/ui/validation_engine';
 import { NotificationService } from "src/app/services/notification.service";
+import { AdocMasterService } from 'src/app/features/masters/services/adoc-master.service';
 
 @Component({
   selector: 'app-adoc-class-edit-form',
@@ -32,7 +32,7 @@ export class AdocClassEditFormComponent implements OnChanges {
 
   editData: any = {};
 
-  constructor(private masterService: MasterReportService, private notificationService: NotificationService) {}
+  constructor(private adocMasterService: AdocMasterService, private notificationService: NotificationService) {}
 
   ngOnChanges(changes: SimpleChanges): void {
     if (changes['formData'] && changes['formData'].currentValue) {
@@ -62,7 +62,7 @@ export class AdocClassEditFormComponent implements OnChanges {
     let adocCategory = this.editData.GroupID;
     let IsInactive = this.editData.IsInactive;
 
-    this.masterService
+    this.adocMasterService
       .update_adocClass_data(id, Code, Name, adocCategory, IsInactive)
       .subscribe((data: any) => {
         if (data) {

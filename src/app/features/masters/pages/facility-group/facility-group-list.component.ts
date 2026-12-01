@@ -4,12 +4,13 @@ import { DxDataGridComponent } from 'devextreme-angular';
 import { NotificationService } from 'src/app/services/notification.service';
 import { DataService } from 'src/app/services';
 import { ReportService } from 'src/app/services/Report-data.service';
-import { MasterReportService } from '../../services/master-report.service';
 import {
   FacilityGroupNewFormComponent,
 } from './pop-up-pages/facility-group-new-form/facility-group-new-form.component';
 import DataSource from 'devextreme/data/data_source';
 import { ActivatedRoute, Router } from '@angular/router';
+import { FacilityMasterService } from 'src/app/features/masters/services/facility-master.service';
+import { MasterLookupService } from 'src/app/features/masters/services/master-lookup.service';
 
 @Component({
   selector: 'app-facility-group-list',
@@ -38,7 +39,7 @@ export class FacilityGroupListComponent {
   dataSource = new DataSource<any>({
     load: () =>
       new Promise((resolve, reject) => {
-        this.masterService.Get_Facility_Group_Data().subscribe({
+        this.facilityMasterService.Get_Facility_Group_Data().subscribe({
           next: (response: any) => resolve(response.data),
           error: (error) => reject(error.message),
         });
@@ -59,7 +60,7 @@ export class FacilityGroupListComponent {
 
   constructor(
     private service: ReportService,
-    private masterService: MasterReportService,
+    private facilityMasterService: FacilityMasterService, private masterLookupService: MasterLookupService,
     private dataservice: DataService,
     private route: ActivatedRoute, private notificationService: NotificationService
   ) {
@@ -90,7 +91,7 @@ export class FacilityGroupListComponent {
   }
   //====================get Facility group category dropdown ==============
   get_FacilityGroup_DropDown() {
-    this.masterService
+    this.masterLookupService
       .Get_GropDown('FACILITY_GROUP_CATEGORY')
       .subscribe((response: any) => {
         this.FacilityLevelDatasource = response;
@@ -106,7 +107,7 @@ export class FacilityGroupListComponent {
   onClickSaveNewFacilityGroup = () => {
     const { FacilityGroupValue, FacilityCategoryValue, DescriptionValue } =
       this.facilityGroupComponent.getNewFacilityGroupData();
-    this.masterService
+    this.facilityMasterService
       .Insert_FacilityGroup_Data(
         FacilityGroupValue,
         FacilityCategoryValue,
@@ -127,7 +128,7 @@ export class FacilityGroupListComponent {
   onRowRemoving(event: any) {
     event.cancel = true;
     let SelectedRow = event.key;
-    this.masterService
+    this.facilityMasterService
       .Remove_Facility_Group_Data(SelectedRow.ID)
       .subscribe(() => {
         try {
@@ -149,7 +150,7 @@ export class FacilityGroupListComponent {
     let FacilityCategoryValue = combinedData.FacilityCategoryValue;
     let Description = combinedData.Description;
 
-    this.masterService
+    this.facilityMasterService
       .update_facilityGroup_data(
         id,
         facilityGroup,

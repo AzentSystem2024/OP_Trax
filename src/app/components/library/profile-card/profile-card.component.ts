@@ -22,7 +22,7 @@ type CardData = Record<string, any>;
   styleUrls: ['profile-card.component.scss'],
 })
 export class ProfileCardComponent {
-  @ViewChild('form', { static: true }) form: DxFormComponent;
+  @ViewChild('form', { static: true }) form!: DxFormComponent;
 
   @Input() items: Record<string, any>[] = [];
 
@@ -32,7 +32,7 @@ export class ProfileCardComponent {
 
   @Output() dataChanged = new EventEmitter<any>();
 
-  @Input() cardData: CardData;
+  @Input() cardData: CardData = {};
 
   getSizeQualifier = getSizeQualifier;
 
@@ -40,7 +40,7 @@ export class ProfileCardComponent {
 
   constructor(public screen: ScreenService) {}
 
-  onFieldChange(fieldName?, value?) {
+  onFieldChange(fieldName?: any, value?: any) {
     const {isValid} = this.form.instance.validate();
 
     if (!isValid) {
@@ -54,7 +54,7 @@ export class ProfileCardComponent {
     this.dataChanged.emit(this.cardData);
   }
 
-  getFieldValue(cardData, fieldName) {
+  getFieldValue(cardData: any, fieldName: any) {
     return cardData[fieldName];
   }
 }

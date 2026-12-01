@@ -1,18 +1,18 @@
 import { Component, ViewChild } from '@angular/core';
 import { DxDataGridComponent } from 'devextreme-angular';
 import { UserLevelNewFormComponent } from '../Sub-department/pop-up-pages/user-level-new-form/user-level-new-form.component';
-import { MasterReportService } from '../../services/master-report.service';
 import { ReportService } from 'src/app/services/Report-data.service';
 import DataSource from 'devextreme/data/data_source';
 import { ActivatedRoute, Router } from '@angular/router';
 import { NotificationService } from 'src/app/services/notification.service';
 import { DataService } from 'src/app/services';
+import { UserMasterService } from 'src/app/features/masters/services/user-master.service';
 
 @Component({
   selector: 'app-user-role-master',
   templateUrl: './user-role-master.component.html',
   styleUrls: ['./user-role-master.component.scss'],
-  providers: [MasterReportService, ReportService, DataService],
+  providers: [ReportService, DataService],
 })
 export class UserLevelMasterComponent {
   @ViewChild(DxDataGridComponent, { static: true })
@@ -37,7 +37,7 @@ export class UserLevelMasterComponent {
   dataSource = new DataSource<any>({
     load: () =>
       new Promise((resolve, reject) => {
-        this.masterService.get_userLevel_List().subscribe({
+        this.userMasterService.get_userLevel_List().subscribe({
           next: (response: any) => {
             resolve(response.data);
           },
@@ -64,7 +64,7 @@ export class UserLevelMasterComponent {
 
   constructor(
     private service: ReportService,
-    private masterService: MasterReportService,
+    private userMasterService: UserMasterService,
     private router: Router,
     private dataService: DataService,
     private route: ActivatedRoute,
@@ -121,7 +121,7 @@ export class UserLevelMasterComponent {
   //=================OnClick save new data=======================
   onClickSaveNewData() {
     const menuData: any = this.userlevelNewForm.getNewUSerLevelData();
-    this.masterService
+    this.userMasterService
       .insert_userLevel_Data(menuData)
       .subscribe((response: any) => {
         if (response) {
@@ -149,7 +149,7 @@ export class UserLevelMasterComponent {
   //=======================row data update=======================
   onRowUpdating() {
     const editedData: any = this.userlevelNewForm.getNewUSerLevelData();
-    this.masterService
+    this.userMasterService
       .update_userLevel_Data(editedData)
       .subscribe((data: any) => {
         if (data) {
@@ -173,7 +173,7 @@ export class UserLevelMasterComponent {
   onRowRemoving(event: any) {
     event.cancel = true;
     let SelectedRow = event.key;
-    this.masterService
+    this.userMasterService
       .Remove_userLevel_Row_Data(SelectedRow.ID)
       .subscribe(() => {
         try {

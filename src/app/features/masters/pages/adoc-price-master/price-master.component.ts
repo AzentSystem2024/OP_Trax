@@ -6,8 +6,9 @@ import {
 import { NotificationService } from 'src/app/services/notification.service';
 import { DataService } from 'src/app/services';
 import { ReportService } from 'src/app/services/Report-data.service';
-import { MasterReportService } from '../../services/master-report.service';
 import { DataSource } from 'devextreme/common/data';
+import { MasterLookupService } from 'src/app/features/masters/services/master-lookup.service';
+import { AdocMasterService } from 'src/app/features/masters/services/adoc-master.service';
 
 @Component({
   selector: 'app-adoc-price-master',
@@ -64,7 +65,7 @@ export class AdocPriceMasterComponent implements AfterViewInit {
   isPopupFilterRowVisible: boolean = false;
 
   constructor(
-    private masterService: MasterReportService,
+    private masterLookupService: MasterLookupService, private adocMasterService: AdocMasterService,
     private service: ReportService,
     private route: ActivatedRoute,
     private dataService: DataService,
@@ -131,7 +132,7 @@ export class AdocPriceMasterComponent implements AfterViewInit {
 
   get_ADOC_VERSION_Dropdown(): void {
     this.showLoading('Loading ADOC Versions...');
-    this.masterService.Get_GropDown('ADOC_VERSION').subscribe({
+    this.masterLookupService.Get_GropDown('ADOC_VERSION').subscribe({
       next: (response: any) => {
         this.versionList = Array.isArray(response)
           ? response
@@ -288,7 +289,7 @@ export class AdocPriceMasterComponent implements AfterViewInit {
               : this.selectedVersion != null
                 ? String(this.selectedVersion)
                 : '';
-          this.masterService.get_ADOC_Price_List(versionParam).subscribe({
+          this.adocMasterService.get_ADOC_Price_List(versionParam).subscribe({
             next: (response: any) => {
               this.hideLoading();
               let rawData =
@@ -393,7 +394,7 @@ export class AdocPriceMasterComponent implements AfterViewInit {
   onHistoryClick(e: any) {
     const ID = e.row.data.ADOCClassID;
     this.showLoading('Loading History...');
-    this.masterService.get_Price_History_List(ID).subscribe({
+    this.adocMasterService.get_Price_History_List(ID).subscribe({
       next: (response: any) => {
         if (response.flag === '1') {
           this.PriceHistoryData = response.data;
@@ -627,7 +628,7 @@ export class AdocPriceMasterComponent implements AfterViewInit {
     });
 
     this.showLoading('Saving ADOC Class Price Master...');
-    this.masterService.Insert_PriceMaster_Data(payload).subscribe({
+    this.adocMasterService.Insert_PriceMaster_Data(payload).subscribe({
       next: (response: any) => {
         this.hideLoading();
         if (response.flag === '1') {

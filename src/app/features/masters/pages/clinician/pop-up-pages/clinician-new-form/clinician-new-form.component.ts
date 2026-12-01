@@ -10,8 +10,8 @@ import {
   DxValidatorComponent,
 } from 'devextreme-angular';
 import { FormTextboxModule, FormPhotoUploaderModule } from 'src/app/components';
-import { MasterReportService } from '../../../../services/master-report.service';
-
+import { MasterLookupService } from 'src/app/features/masters/services/master-lookup.service';
+import { ClinicianMasterService } from 'src/app/features/masters/services/clinician-master.service';
 @Component({
   selector: 'app-clinician-new-form',
   templateUrl: './clinician-new-form.component.html',
@@ -52,7 +52,7 @@ export class ClinicianNewFormComponent {
   departmentDatasource: any;
   cliniciansList: any;
 
-  constructor(private masterService: MasterReportService) {
+  constructor(private masterLookupService: MasterLookupService, private clinicianMasterService: ClinicianMasterService) {
     this.get_DropDown_Data();
     this.getCliniciansData();
   }
@@ -80,33 +80,33 @@ export class ClinicianNewFormComponent {
   }
 
   get_DropDown_Data() {
-    this.masterService.Get_GropDown('SPECIALITY').subscribe((response: any) => {
+    this.masterLookupService.Get_GropDown('SPECIALITY').subscribe((response: any) => {
       this.specialityDatasource = response;
     });
 
-    this.masterService
+    this.masterLookupService
       .Get_GropDown('CLINICIANMAJOR')
       .subscribe((response: any) => {
         this.clinicianMajorDatasource = response;
       });
 
-    this.masterService
+    this.masterLookupService
       .Get_GropDown('CLINICIANPROFESSION')
       .subscribe((response: any) => {
         this.clinicianProfessionDatasource = response;
       });
 
-    this.masterService
+    this.masterLookupService
       .Get_GropDown('CLINICIANCATEGORY')
       .subscribe((response: any) => {
         this.clinicianCategoryDatasource = response;
       });
 
-    this.masterService.Get_GropDown('GENDER').subscribe((response: any) => {
+    this.masterLookupService.Get_GropDown('GENDER').subscribe((response: any) => {
       this.genderDatasource = response;
     });
 
-    this.masterService.Get_GropDown('DEPARTMENT').subscribe((response: any) => {
+    this.masterLookupService.Get_GropDown('DEPARTMENT').subscribe((response: any) => {
       this.departmentDatasource = response;
     });
   }
@@ -152,7 +152,7 @@ export class ClinicianNewFormComponent {
   }
 
   getCliniciansData() {
-    this.masterService.get_Clinian_Table_Data().subscribe((res: any) => {
+    this.clinicianMasterService.get_Clinian_Table_Data().subscribe((res: any) => {
       this.cliniciansList = res.data;
       console.log('datasource', this.cliniciansList);
     });

@@ -1,12 +1,12 @@
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { DxDataGridComponent } from 'devextreme-angular';
 import { ReportService } from 'src/app/services/Report-data.service';
-import { MasterReportService } from '../../services/master-report.service';
 import { ClinicianProfessionNewFormComponent } from './pop-up-pages/clinician-profession-new-form/clinician-profession-new-form.component';
 import DataSource from 'devextreme/data/data_source';
 import { ActivatedRoute, Router } from '@angular/router';
 import { NotificationService } from 'src/app/services/notification.service';
 import { DataService } from 'src/app/services';
+import { ClinicianMasterService } from 'src/app/features/masters/services/clinician-master.service';
 
 @Component({
   selector: 'app-clinician-profession',
@@ -32,7 +32,7 @@ export class ClinicianProfessionComponent {
   dataSource = new DataSource<any>({
     load: () =>
       new Promise((resolve, reject) => {
-        this.masterService.Get_ClinicianProfession_Data().subscribe({
+        this.clinicianMasterService.Get_ClinicianProfession_Data().subscribe({
           next: (response: any) => resolve(response.data), // Resolve with the data
           error: (error) => reject(error.message), // Reject with the error message
         });
@@ -53,7 +53,7 @@ export class ClinicianProfessionComponent {
 
   constructor(
     private service: ReportService,
-    private masterService: MasterReportService,
+    private clinicianMasterService: ClinicianMasterService,
     private router: Router,
     private dataService: DataService,
     private route: ActivatedRoute, private notificationService: NotificationService
@@ -115,7 +115,7 @@ export class ClinicianProfessionComponent {
     return false;
   }
 
-    this.masterService
+    this.clinicianMasterService
       .Insert_ClinicianProfession_Data(ProfessionValue, DescriptionValue)
       .subscribe((response: any) => {
         if (response) {
@@ -132,7 +132,7 @@ export class ClinicianProfessionComponent {
   onRowRemoving(event: any) {
     event.cancel = true;
     let SelectedRow = event.key;
-    this.masterService
+    this.clinicianMasterService
       .remove_ClinicianProfession(SelectedRow.ID)
       .subscribe(() => {
         try {
@@ -169,7 +169,7 @@ export class ClinicianProfessionComponent {
   }
 
 
-    this.masterService
+    this.clinicianMasterService
       .update_ClinicianProfession_data(id, Profession, Description)
       .subscribe((data: any) => {
         if (data) {
