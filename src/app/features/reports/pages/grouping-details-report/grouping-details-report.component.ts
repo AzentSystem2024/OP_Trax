@@ -45,6 +45,7 @@ import { AuthService, DataService } from 'src/app/services';
 import { PopupStateService } from 'src/app/popupStateService.service';
 import validationEngine from 'devextreme/ui/validation_engine';
 import { OperationReportService } from '../../services/operation-report.service';
+import { GroupingDetailsReportService } from '../../services/grouping-details-report.service';
 import { DxoSummaryModule } from 'devextreme-angular/ui/nested';
 import {
   CptMasterEditFormComponent,
@@ -169,6 +170,7 @@ export class GroupingDetailsReportComponent implements OnInit {
     private popupStateService: PopupStateService,
     private cdr: ChangeDetectorRef,
     private operationService: OperationReportService,
+    private groupingReportService: GroupingDetailsReportService,
     private authService: AuthService,
     private dataService: DataService,
     private activatedRoute: ActivatedRoute, private notificationService: NotificationService
@@ -357,7 +359,7 @@ export class GroupingDetailsReportComponent implements OnInit {
     try {
       const response: any = await new Promise((resolve, reject) => {
         this.cancelLoad = reject;
-        this.filterSubscription = this.service
+        this.filterSubscription = this.groupingReportService
           .fetch_Grouping_Details_Data(formData)
           .subscribe({
             next: (res: any) => resolve(res),

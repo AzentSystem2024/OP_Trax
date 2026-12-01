@@ -14,7 +14,7 @@ import {
   DxTagBoxModule,
   DxTextBoxModule,
 } from 'devextreme-angular';
-import { ReportService } from 'src/app/services/Report-data.service';
+import { ReportParametersService } from 'src/app/features/reports/services/report-parameters.service';
 import DataSource from 'devextreme/data/data_source';
 import { NotificationService } from 'src/app/services/notification.service';
 import { DataService } from 'src/app/services';
@@ -28,7 +28,7 @@ import { MasterLookupService } from 'src/app/features/masters/services/master-lo
   selector: 'app-email-log-data',
   templateUrl: './email-log-data.component.html',
   styleUrls: ['./email-log-data.component.scss'],
-  providers: [DataService, ReportService],
+  providers: [DataService],
 })
 export class EmailLogDataComponent {
   @ViewChild(DxDataGridComponent, { static: true })
@@ -89,7 +89,7 @@ export class EmailLogDataComponent {
 
   constructor(
     private facilityMasterService: FacilityMasterService, private userMasterService: UserMasterService, private masterLookupService: MasterLookupService,
-    private service: ReportService,
+    private reportParametersService: ReportParametersService,
     private dataService: DataService, private notificationService: NotificationService
   ) {
     this.get_filter_dropdownValues();
@@ -214,7 +214,7 @@ export class EmailLogDataComponent {
         this.makeAsyncDataSourceFromJsonforUser(response);
     });
 
-    this.service.get_SearchParametrs_Data().subscribe((response: any) => {
+    this.reportParametersService.get_SearchParametrs_Data().subscribe((response: any) => {
       if (response.flag == '1') {
         this.SearchOn_DataSource = response.SearchOn;
         this.EncounterType_DataSource = response.EncounterType;
