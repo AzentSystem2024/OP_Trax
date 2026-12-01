@@ -68,7 +68,7 @@ export class AdvanceFilterPopupComponent {
       // Proceed to map the data if columns match
       const mappedData: any[] = [];
       // Loop through each row in the Excel data (skip the first row as it's the header)
-      data.slice(1).forEach((row: any[]) => {
+      data.slice(1).forEach((row: unknown) => {
         const rowData: any = {};
         // Loop through each DataGrid column
         dataGridColumns.forEach((column) => {
@@ -80,7 +80,7 @@ export class AdvanceFilterPopupComponent {
           const excelColumnIndex = excelColumnNames.indexOf(dataField);
           // Assign values if available
           if (excelColumnIndex !== -1) {
-            rowData[field] = row[excelColumnIndex];
+            rowData[field] = (row as any[])[excelColumnIndex];
           }
         });
         // Add the row data if all columns are present

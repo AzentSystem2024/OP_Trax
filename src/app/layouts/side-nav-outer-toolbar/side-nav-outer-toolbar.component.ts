@@ -50,7 +50,7 @@ export class SideNavOuterToolbarComponent implements OnInit, OnDestroy {
   minMenuSize = 0;
   shaderEnabled = false;
   routerSubscription: Subscription;
-  screenSubscription: Subscription;
+  screenSubscription!: Subscription;
   tabs: any[] = [];
   selectedIndex = 0;
 

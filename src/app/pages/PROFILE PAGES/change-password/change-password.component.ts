@@ -24,7 +24,7 @@ import { CustomReuseStrategy } from 'src/app/custom-reuse-strategy';
 })
 export class ChangePasswordComponent implements OnInit {
   @ViewChild('validationGroup', { static: true })
-  validationGroup: DxValidationGroupComponent;
+  validationGroup!: DxValidationGroupComponent;
 
   securityPolicyData: any;
   UserID: any;

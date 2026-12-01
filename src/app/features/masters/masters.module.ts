@@ -67,7 +67,7 @@ import { InsuranceNewFormModule } from './pages/insurance-master/pop-up-messages
 import { SpecialityComponent } from './pages/speciality/speciality.component';
 import { SpecialityNewFormModule } from './pages/speciality/pop-up-pages/speciality-new-form/speciality-new-form.component';
 import { SubDepartmentListComponent } from './pages/Sub-department/sub-department-list.component';
-import { SubDepartmentNewFormModule } from './pages/Sub-department/pop-up-pages/sub-department-new-form/sub-department-new-form.component';
+import { SubDepartmentNewFormModule } from '../../pages/POP-UP_PAGES/sub-department-new-form/sub-department-new-form.component';
 import { SubDepartmentEditFormModule } from './pages/Sub-department/pop-up-pages/sub-department-edit-form/sub-department-edit-form.component';
 import { UserComponent } from './pages/user/user.component';
 import { UserNewFormModule } from './pages/user/pop-up-pages/user-new-form/user-new-form.component';

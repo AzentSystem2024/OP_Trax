@@ -13,7 +13,7 @@ import { jsPDF } from 'jspdf';
 //   DenialNewFormComponent,
 //   DenialNewFormModule,
 // } from 'src/app/pages/POP-UP_PAGES/denial-new-form/denial-new-form.component';
-import { SubDepartmentNewFormComponent } from './pop-up-pages/sub-department-new-form/sub-department-new-form.component';
+import { SubDepartmentNewFormComponent } from '../../../../pages/POP-UP_PAGES/sub-department-new-form/sub-department-new-form.component';
 import { SubDepartmentEditFormComponent } from './pop-up-pages/sub-department-edit-form/sub-department-edit-form.component';
 import { Router, ActivatedRoute } from '@angular/router';
 import { ReportService } from 'src/app/services/Report-data.service';
