@@ -10,7 +10,7 @@ import { FormTextboxModule } from 'src/app/components/utils/form-textbox.compone
 import { FormPhotoModule } from 'src/app/components/utils/form-photo/form-photo.component';
 import { ApplyPipeModule } from 'src/app/pipes/apply.pipe';
 import { PicturedItemSelectBoxModule } from 'src/app/components/library/pictured-item-select-box/pictured-item-select-box.component';
-import { ScreenService } from 'src/app/services';
+import { ScreenService } from 'src/app/shared';
 import { StatusSelectBoxModule } from 'src/app/components/library/status-select-box/status-select-box.component';
 import { getSizeQualifier } from 'src/app/services/screen.service';
 

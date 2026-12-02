@@ -22,8 +22,8 @@ import {
 } from 'devextreme-angular';
 import { DxFormModule } from 'devextreme-angular/ui/form';
 import { DxLoadIndicatorModule } from 'devextreme-angular/ui/load-indicator';
-import { NotificationService } from 'src/app/services/notification.service';
-import { AuthService, IResponse } from 'src/app/services';
+import { NotificationService } from 'src/app/shared/notification.service';
+import { AuthService, IResponse } from 'src/app/shared';
 import { UserService } from 'src/app/services/user.service';
 import { UserMasterService } from 'src/app/features/masters/services/user-master.service';
 

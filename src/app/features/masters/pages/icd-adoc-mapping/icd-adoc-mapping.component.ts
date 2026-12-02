@@ -1,8 +1,8 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { DxDataGridComponent, DxFormComponent } from 'devextreme-angular';
-import { NotificationService } from 'src/app/services/notification.service';
-import { DataService } from 'src/app/services';
+import { NotificationService } from 'src/app/shared/notification.service';
+import { DataService } from 'src/app/shared';
 import { MasterReportService } from 'src/app/features/masters/services/master-report.service';
 import { DataSource } from 'devextreme/common/data';
 import validationEngine from 'devextreme/ui/validation_engine';

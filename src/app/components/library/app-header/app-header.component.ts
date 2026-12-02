@@ -13,12 +13,12 @@ import { DxButtonModule } from 'devextreme-angular/ui/button';
 import { DxToolbarModule } from 'devextreme-angular/ui/toolbar';
 
 import { UserPanelModule } from '../user-panel/user-panel.component';
-import { AuthService, DataService, IUser } from 'src/app/services';
+import { AuthService, DataService, IUser } from 'src/app/shared';
 import { ThemeSwitcherModule } from 'src/app/components/library/theme-switcher/theme-switcher.component';
 import { DxTooltipModule } from 'devextreme-angular';
 import { Router } from '@angular/router';
 import { CustomReuseStrategy } from 'src/app/custom-reuse-strategy';
-import { InactivityService } from 'src/app/services/inactivity.service';
+import { InactivityService } from 'src/app/shared/inactivity.service';
 import { alert as customAlert } from 'devextreme/ui/dialog';
 
 @Component({

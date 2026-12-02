@@ -20,11 +20,11 @@ import {
   DxNumberBoxModule,
   DxFormComponent,
 } from 'devextreme-angular';
-import { AuthService } from 'src/app/services/auth.service';
+import { AuthService } from 'src/app/shared/auth.service';
 import { MasterLookupService } from 'src/app/features/masters/services/master-lookup.service';
 import { OperationReportService } from 'src/app/features/reports/services/operation-report.service';
 import validationEngine from 'devextreme/ui/validation_engine';
-import { NotificationService } from 'src/app/services/notification.service';
+import { NotificationService } from 'src/app/shared/notification.service';
 import { AdocMasterService } from 'src/app/features/masters/services/adoc-master.service';
 
 @Component({

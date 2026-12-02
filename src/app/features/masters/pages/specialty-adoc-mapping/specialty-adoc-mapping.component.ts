@@ -8,7 +8,7 @@ import {
   DxCheckBoxModule,
   DxDataGridComponent,
 } from 'devextreme-angular';
-import { NotificationService } from 'src/app/services/notification.service';
+import { NotificationService } from 'src/app/shared/notification.service';
 import { MasterLookupService } from 'src/app/features/masters/services/master-lookup.service';
 import { AdocMasterService } from 'src/app/features/masters/services/adoc-master.service';
 

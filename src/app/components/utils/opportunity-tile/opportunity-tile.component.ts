@@ -3,7 +3,7 @@ import {
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Opportunity } from 'src/app/types/opportunities';
-import { NotificationService } from "src/app/services/notification.service";
+import { NotificationService } from "src/app/shared/notification.service";
 
 @Component({
   selector: 'opportunity-tile',

@@ -2,7 +2,7 @@ import { Component, ViewChild } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { DxDataGridComponent } from 'devextreme-angular';
 import { DataSource } from 'devextreme/common/data';
-import { DataService } from 'src/app/services';
+import { DataService } from 'src/app/shared';
 import { MasterReportService } from 'src/app/features/masters/services/master-report.service';
 import { AdocMasterService } from 'src/app/features/masters/services/adoc-master.service';
 @Component({

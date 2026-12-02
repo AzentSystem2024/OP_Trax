@@ -23,11 +23,11 @@ import { OperationReportService } from 'src/app/features/reports/services/operat
 import { Workbook } from 'exceljs';
 import { exportDataGrid } from 'devextreme/excel_exporter';
 import { saveAs } from 'file-saver';
-import { AuthService, DataService } from 'src/app/services';
+import { AuthService, DataService } from 'src/app/shared';
 import { MasterLookupService } from 'src/app/features/masters/services/master-lookup.service';
 import { firstValueFrom } from 'rxjs';
 import { AdocClassChangePopupModule } from '../adoc-class-change-popup/adoc-class-change-popup.component';
-import { NotificationService } from 'src/app/services/notification.service';
+import { NotificationService } from 'src/app/shared/notification.service';
 import { AdocMasterService } from 'src/app/features/masters/services/adoc-master.service';
 
 @Component({

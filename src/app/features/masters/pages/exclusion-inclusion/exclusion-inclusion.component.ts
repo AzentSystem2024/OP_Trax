@@ -13,9 +13,9 @@ import {
   DxDateBoxModule,
 } from 'devextreme-angular';
 import DataSource from 'devextreme/data/data_source';
-import { DataService } from 'src/app/services';
+import { DataService } from 'src/app/shared';
 import { ActivatedRoute } from '@angular/router';
-import { NotificationService } from 'src/app/services/notification.service';
+import { NotificationService } from 'src/app/shared/notification.service';
 import { IcdRulesService } from 'src/app/features/masters/services/icd-rules.service';
 import { ClinicianMasterService } from 'src/app/features/masters/services/clinician-master.service';
 import { MasterLookupService } from 'src/app/features/masters/services/master-lookup.service';

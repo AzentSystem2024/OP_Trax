@@ -6,8 +6,8 @@ import { LoginOauthModule } from 'src/app/components/library/login-oauth/login-o
 import { ValidationCallbackData } from 'devextreme-angular/common';
 import { DxFormModule } from 'devextreme-angular/ui/form';
 import { DxLoadIndicatorModule } from 'devextreme-angular/ui/load-indicator';
-import { NotificationService } from 'src/app/services/notification.service';
-import { AuthService, IResponse } from 'src/app/services';
+import { NotificationService } from 'src/app/shared/notification.service';
+import { AuthService, IResponse } from 'src/app/shared';
 
 @Component({
   selector: 'app-create-account-form',

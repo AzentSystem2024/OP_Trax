@@ -9,15 +9,15 @@ import { DxDataGridComponent } from 'devextreme-angular';
 import { ReportParametersService } from 'src/app/features/reports/services/report-parameters.service';
 import DataSource from 'devextreme/data/data_source';
 import { Router, ActivatedRoute } from '@angular/router';
-import { DataService } from 'src/app/services';
+import { DataService } from 'src/app/shared';
 import { OperationReportService } from '../../../reports/services/operation-report.service';
 import { DatePipe } from '@angular/common';
 import { firstValueFrom, Subscription } from 'rxjs';
 import {
   CptMasterEditFormComponent,
 } from '../../../masters/pages/cpt-master/pop-up-pages/cpt-master-edit-form/cpt-master-edit-form.component';
-import { NotificationService } from 'src/app/services/notification.service';
-import { InactivityService } from 'src/app/services/inactivity.service';
+import { NotificationService } from 'src/app/shared/notification.service';
+import { InactivityService } from 'src/app/shared/inactivity.service';
 import { CptMasterService } from 'src/app/features/masters/services/cpt-master.service';
 import { FacilityMasterService } from 'src/app/features/masters/services/facility-master.service';
 import { MasterLookupService } from 'src/app/features/masters/services/master-lookup.service';

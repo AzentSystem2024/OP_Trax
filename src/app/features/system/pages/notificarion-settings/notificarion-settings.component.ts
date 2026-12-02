@@ -32,8 +32,8 @@ import { DxTabPanelModule } from 'devextreme-angular';
 import { SystemServicesService } from '../../../../pages/SYSTEM PAGES/system-services.service';
 import { DxTextBoxTypes } from 'devextreme-angular/ui/text-box';
 import { ActivatedRoute, Router } from '@angular/router';
-import { NotificationService } from 'src/app/services/notification.service';
-import { DataService } from 'src/app/services';
+import { NotificationService } from 'src/app/shared/notification.service';
+import { DataService } from 'src/app/shared';
 type EditorOptions = DxTextBoxTypes.Properties;
 @Component({
   selector: 'app-notificarion-settings',

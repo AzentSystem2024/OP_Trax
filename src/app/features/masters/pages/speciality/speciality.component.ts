@@ -4,8 +4,8 @@ import { MasterReportService } from 'src/app/features/masters/services/master-re
 import { SpecialityNewFormComponent } from './pop-up-pages/speciality-new-form/speciality-new-form.component';
 import DataSource from 'devextreme/data/data_source';
 import { ActivatedRoute, Router } from '@angular/router';
-import { NotificationService } from 'src/app/services/notification.service';
-import { DataService } from 'src/app/services';
+import { NotificationService } from 'src/app/shared/notification.service';
+import { DataService } from 'src/app/shared';
 import { InsuranceMasterService } from 'src/app/features/masters/services/insurance-master.service';
 @Component({
   selector: 'app-speciality',

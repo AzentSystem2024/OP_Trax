@@ -7,8 +7,8 @@ import {
   ViewImportedMasterDataFormComponent,
 } from '../../../../pages/POP-UP_PAGES/view-imported-master-data-form/view-imported-master-data-form.component';
 import { ActivatedRoute, Router } from '@angular/router';
-import { NotificationService } from 'src/app/services/notification.service';
-import { DataService } from 'src/app/services';
+import { NotificationService } from 'src/app/shared/notification.service';
+import { DataService } from 'src/app/shared';
 import { DataSource } from 'devextreme/common/data';
 import { MasterImportService } from 'src/app/features/masters/services/master-import.service';
 

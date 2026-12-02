@@ -3,7 +3,7 @@ import { Component, NgModule, Input, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { DxButtonModule } from 'devextreme-angular';
 import { DxLoadIndicatorModule } from 'devextreme-angular/ui/load-indicator';
-import { DataService } from 'src/app/services';
+import { DataService } from 'src/app/shared';
 
 @Component({
   selector: 'app-card-auth',

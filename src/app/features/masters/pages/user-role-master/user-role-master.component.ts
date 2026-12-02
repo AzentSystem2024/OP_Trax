@@ -4,8 +4,8 @@ import { UserLevelNewFormComponent } from '../Sub-department/pop-up-pages/user-l
 import { MasterReportService } from 'src/app/features/masters/services/master-report.service';
 import DataSource from 'devextreme/data/data_source';
 import { ActivatedRoute, Router } from '@angular/router';
-import { NotificationService } from 'src/app/services/notification.service';
-import { DataService } from 'src/app/services';
+import { NotificationService } from 'src/app/shared/notification.service';
+import { DataService } from 'src/app/shared';
 import { UserMasterService } from 'src/app/features/masters/services/user-master.service';
 
 @Component({

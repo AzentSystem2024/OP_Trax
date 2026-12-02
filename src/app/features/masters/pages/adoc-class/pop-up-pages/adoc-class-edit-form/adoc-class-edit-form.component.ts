@@ -11,7 +11,7 @@ import {
   DxFormComponent,
 } from 'devextreme-angular';
 import validationEngine from 'devextreme/ui/validation_engine';
-import { NotificationService } from "src/app/services/notification.service";
+import { NotificationService } from "src/app/shared/notification.service";
 import { AdocMasterService } from 'src/app/features/masters/services/adoc-master.service';
 
 @Component({

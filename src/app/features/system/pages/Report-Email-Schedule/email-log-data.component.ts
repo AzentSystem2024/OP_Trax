@@ -1,22 +1,8 @@
-import { CommonModule } from '@angular/common';
-import { Component, NgModule, ViewChild } from '@angular/core';
-import {
-  DxButtonModule,
-  DxDataGridComponent,
-  DxDataGridModule,
-  DxDateBoxModule,
-  DxDropDownBoxModule,
-  DxDropDownButtonModule,
-  DxFormModule,
-  DxLookupModule,
-  DxPopupModule,
-  DxSelectBoxModule,
-  DxTagBoxModule,
-  DxTextBoxModule,
-} from 'devextreme-angular';
+import { Component, ViewChild } from '@angular/core';
+import { DxDataGridComponent } from 'devextreme-angular';
 import { ReportParametersService } from 'src/app/features/reports/services/report-parameters.service';
 import DataSource from 'devextreme/data/data_source';
-import { NotificationService } from 'src/app/services/notification.service';
+import { NotificationService } from 'src/app/shared/notification.service';
 import CustomStore from 'devextreme/data/custom_store';
 import { DxDataGridTypes } from 'devextreme-angular/ui/data-grid';
 import { FacilityMasterService } from 'src/app/features/masters/services/facility-master.service';
@@ -302,23 +288,3 @@ export class EmailLogDataComponent {
     this.isFilterRowVisible = !this.isFilterRowVisible;
   };
 }
-
-@NgModule({
-  imports: [
-    CommonModule,
-    DxDataGridModule,
-    DxButtonModule,
-    DxDropDownButtonModule,
-    DxSelectBoxModule,
-    DxTextBoxModule,
-    DxLookupModule,
-    DxDateBoxModule,
-    DxTagBoxModule,
-    DxPopupModule,
-    DxFormModule,
-    DxDropDownBoxModule,
-  ],
-  declarations: [EmailLogDataComponent],
-  exports: [EmailLogDataComponent],
-})
-export class EmailLogDataModule {}

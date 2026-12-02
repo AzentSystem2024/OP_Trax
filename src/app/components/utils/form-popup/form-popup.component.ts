@@ -15,7 +15,7 @@ import {
   DxValidationGroupComponent,
   DxFormComponent,
 } from 'devextreme-angular';
-import { ScreenService } from 'src/app/services';
+import { ScreenService } from 'src/app/shared';
 import { ApplyPipeModule } from 'src/app/pipes/apply.pipe';
 
 @Component({

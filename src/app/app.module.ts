@@ -11,10 +11,10 @@ import {
   LoginFormModule,
 } from './components';
 import { HTTP_INTERCEPTORS, HttpClientModule } from '@angular/common/http';
-import { AuthService, ScreenService, AppInfoService } from './services';
+import { AuthService, ScreenService, AppInfoService } from './shared';
 import { UnauthenticatedContentModule } from './layouts/unauthenticated-content/unauthenticated-content';
 import { AppRoutingModule } from './app-routing.module';
-import { ThemeService } from './services';
+import { ThemeService } from './shared';
 import { DxFormModule } from 'devextreme-angular';
 import { ReactiveFormsModule } from '@angular/forms';
 import { TaskListModule } from 'src/app/components/library/task-list-grid/task-list-grid.component';

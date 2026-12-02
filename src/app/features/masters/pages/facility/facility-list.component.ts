@@ -1,7 +1,7 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { DxDataGridComponent } from 'devextreme-angular';
-import { NotificationService } from 'src/app/services/notification.service';
-import { DataService } from 'src/app/services';
+import { NotificationService } from 'src/app/shared/notification.service';
+import { DataService } from 'src/app/shared';
 import { MasterReportService } from 'src/app/features/masters/services/master-report.service';
 import DataSource from 'devextreme/data/data_source';
 import { ActivatedRoute } from '@angular/router';

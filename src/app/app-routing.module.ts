@@ -6,7 +6,7 @@ import {
   CreateAccountFormComponent,
   ChangePasswordFormComponent,
 } from './components';
-import { AuthGuardService } from './services';
+import { AuthGuardService } from './shared';
 import { UnauthenticatedContentComponent } from './layouts';
 import { TwoStepVerificationComponent } from './components/library/two-step-verification/two-step-verification.component';
 

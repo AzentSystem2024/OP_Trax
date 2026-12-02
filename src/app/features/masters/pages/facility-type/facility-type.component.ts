@@ -1,8 +1,8 @@
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { DxDataGridComponent } from 'devextreme-angular';
 import { MasterReportService } from 'src/app/features/masters/services/master-report.service';
-import { NotificationService } from 'src/app/services/notification.service';
-import { DataService } from 'src/app/services';
+import { NotificationService } from 'src/app/shared/notification.service';
+import { DataService } from 'src/app/shared';
 import {
   FacilityTypeNewFormComponent,
 } from '../facility/pop-up-pages/facility-type-new-form/facility-type-new-form.component';

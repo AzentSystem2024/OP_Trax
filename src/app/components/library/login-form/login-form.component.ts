@@ -14,16 +14,16 @@ import { LoginOauthModule } from 'src/app/components/library/login-oauth/login-o
 import { DxFormModule } from 'devextreme-angular/ui/form';
 import { DxLoadIndicatorModule } from 'devextreme-angular/ui/load-indicator';
 import { DxButtonModule, DxButtonTypes } from 'devextreme-angular/ui/button';
-import { NotificationService } from 'src/app/services/notification.service';
+import { NotificationService } from 'src/app/shared/notification.service';
 import {
   AuthService,
   DataService,
   IResponse,
   ThemeService,
-} from 'src/app/services';
+} from 'src/app/shared';
 import { SharedServiceService } from 'src/app/services/shared-service.service';
 import { confirm, alert as customAlert } from 'devextreme/ui/dialog';
-import { InactivityService } from 'src/app/services/inactivity.service';
+import { InactivityService } from 'src/app/shared/inactivity.service';
 import {
   DxLoadPanelModule,
   DxPopupModule,

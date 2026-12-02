@@ -1,6 +1,6 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
-import { AuthGuardService } from 'src/app/services';
+import { AuthGuardService } from 'src/app/shared';
 import { SideNavOuterToolbarComponent } from 'src/app/layouts';
 import { SecurityPolicyComponent } from './pages/security-policy/security-policy.component';
 import { PostOfficeCredentialsComponent } from './pages/post-office-credentials/post-office-credentials.component';

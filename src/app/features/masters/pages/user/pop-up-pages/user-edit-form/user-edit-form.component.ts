@@ -53,7 +53,7 @@ import {
   ResetPasswordComponent,
   ResetPasswordModule,
 } from '../../../../../system/pages/security-policy/pop-up-pages/reset-password/reset-password.component';
-import { NotificationService } from 'src/app/services/notification.service';
+import { NotificationService } from 'src/app/shared/notification.service';
 import { UserMasterService } from 'src/app/features/masters/services/user-master.service';
 import { MasterLookupService } from 'src/app/features/masters/services/master-lookup.service';
 import { FacilityMasterService } from 'src/app/features/masters/services/facility-master.service';

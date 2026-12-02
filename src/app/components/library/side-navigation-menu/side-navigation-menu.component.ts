@@ -1,4 +1,4 @@
-import { AuthService, DataService } from 'src/app/services';
+import { AuthService, DataService } from 'src/app/shared';
 import {
   Component,
   NgModule,

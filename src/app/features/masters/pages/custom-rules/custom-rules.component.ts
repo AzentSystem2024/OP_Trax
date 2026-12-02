@@ -11,8 +11,8 @@ import {
   DxValidatorModule,
 } from 'devextreme-angular';
 import DataSource from 'devextreme/data/data_source';
-import { NotificationService } from 'src/app/services/notification.service';
-import { DataService } from 'src/app/services';
+import { NotificationService } from 'src/app/shared/notification.service';
+import { DataService } from 'src/app/shared';
 import { ActivatedRoute } from '@angular/router';
 import { IcdRulesService } from 'src/app/features/masters/services/icd-rules.service';
 import { MasterLookupService } from 'src/app/features/masters/services/master-lookup.service';

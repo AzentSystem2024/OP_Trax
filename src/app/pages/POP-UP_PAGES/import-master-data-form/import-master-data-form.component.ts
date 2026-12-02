@@ -25,9 +25,11 @@ import {
 import { ChangeDetectorRef } from '@angular/core';
 import * as XLSX from 'xlsx';
 import { Router } from '@angular/router';
+// @ts-ignore
 import * as pako from 'pako';
+// @ts-ignore
 import { debounce } from 'lodash';
-import { NotificationService } from "src/app/services/notification.service";
+import { NotificationService } from "src/app/shared/notification.service";
 import { MasterLookupService } from 'src/app/features/masters/services/master-lookup.service';
 import { DepartmentMasterService } from 'src/app/features/masters/services/department-master.service';
 import { MasterImportService } from 'src/app/features/masters/services/master-import.service';
@@ -38,9 +40,9 @@ import { MasterImportService } from 'src/app/features/masters/services/master-im
   styleUrls: ['./import-master-data-form.component.scss'],
 })
 export class ImportMasterDataFormComponent implements OnInit {
-  @ViewChild('fileInput', { static: false }) fileInput: ElementRef;
+  @ViewChild('fileInput', { static: false }) fileInput!: ElementRef;
   @ViewChild(DxDataGridComponent, { static: true })
-  dataGrid: DxDataGridComponent;
+  dataGrid!: DxDataGridComponent;
   @Output() closeForm = new EventEmitter();
   readonly allowedPageSizes: any = [50, 100, 1000];
   displayMode: any = 'full';
@@ -59,15 +61,15 @@ export class ImportMasterDataFormComponent implements OnInit {
   selectedImportOption: boolean = true; // Default selection
   masterList = [];
 
-  clinicianColumns = []; // Clinician columns
-  denialColumns = []; // Denial columns
-  insuranceColumns = []; // Insurance columns
-  cptColumns = []; // CPT columns
-  departmentColumns = [];
-  chartOfAccountsColumns = [];
-  gridColumns = []; // DataGrid columns
-  gridData = []; // DataGrid DataSource
-  columns: any[];
+  clinicianColumns: any[] = []; // Clinician columns
+  denialColumns: any[] = []; // Denial columns
+  insuranceColumns: any[] = []; // Insurance columns
+  cptColumns: any[] = []; // CPT columns
+  departmentColumns: any[] = [];
+  chartOfAccountsColumns: any[] = [];
+  gridColumns: any[] = []; // DataGrid columns
+  gridData: any[] = []; // DataGrid DataSource
+  columns: any[] = [];
   isColumnsLoaded: boolean = false;
   hasError: boolean = false;
   UserID: any;
@@ -224,7 +226,7 @@ export class ImportMasterDataFormComponent implements OnInit {
         value
       ) {
         const departmentExists = this.departmentList.some(
-          (d) =>
+          (d: any) =>
             d.DEPARTMENT?.toLowerCase().trim() === value.toLowerCase().trim()
         );
 
@@ -248,7 +250,7 @@ export class ImportMasterDataFormComponent implements OnInit {
         value
       ) {
         const departmentExists = this.departmentList.some(
-          (d) =>
+          (d: any) =>
             d.DEPARTMENT?.toLowerCase().trim() === value.toLowerCase().trim()
         );
 
@@ -285,7 +287,7 @@ export class ImportMasterDataFormComponent implements OnInit {
 
       if (column.dataField === 'CostingDepartment' && value) {
         const CostDepartmentExists = this.costDepartmentList.some(
-          (d) =>
+          (d: any) =>
             d.DESCRIPTION?.toLowerCase().trim() === value.toLowerCase().trim()
         );
 
@@ -303,7 +305,7 @@ export class ImportMasterDataFormComponent implements OnInit {
 
       if (column.dataField === 'CostBucket' && value) {
         const CostBucketExists = this.CostBucketList.some(
-          (d) =>
+          (d: any) =>
             d.DESCRIPTION?.toLowerCase().trim() === value.toLowerCase().trim()
         );
 
@@ -318,7 +320,7 @@ export class ImportMasterDataFormComponent implements OnInit {
 
       if (column.dataField === 'MainGroup' && value) {
         const MainGroupExists = this.MainGroupList.some(
-          (d) =>
+          (d: any) =>
             d.DESCRIPTION?.toLowerCase().trim() === value.toLowerCase().trim()
         );
 
@@ -333,7 +335,7 @@ export class ImportMasterDataFormComponent implements OnInit {
 
       if (column.dataField === 'CostType' && value) {
         const CostTypeExists = this.CostTypeList.some(
-          (d) =>
+          (d: any) =>
             d.DESCRIPTION?.toLowerCase().trim() === value.toLowerCase().trim()
         );
 
@@ -403,7 +405,7 @@ export class ImportMasterDataFormComponent implements OnInit {
         // Get the headers from the uploaded sheet (first row as headers)
         const uploadedHeaders = XLSX.utils.sheet_to_json(sheet, {
           header: 1,
-        })[0];
+        })[0] as any[];
 
         // Get the captions of the grid's columns
         const gridColumnsCaptions = this.gridColumns.map((col) => col.caption); // Ensure gridColumns is available
@@ -438,7 +440,7 @@ export class ImportMasterDataFormComponent implements OnInit {
           this.resetFileInput();
         } else {
           // Map the data to match the grid's dataField structure
-          const mappedData = data.map((row) => {
+          const mappedData = (data as any[]).map((row: any) => {
             const mappedRow: any = {};
             gridColumnsFields.forEach((field, index) => {
               // Use the grid column captions to get the corresponding values from the row

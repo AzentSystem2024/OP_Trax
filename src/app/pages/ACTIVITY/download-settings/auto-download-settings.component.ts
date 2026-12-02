@@ -21,8 +21,8 @@ import {
 } from 'devextreme-angular';
 import { CommonModule } from '@angular/common';
 import { Component, NgModule, ViewChild } from '@angular/core';
-import { NotificationService } from 'src/app/services/notification.service';
-import { DataService } from 'src/app/services';
+import { NotificationService } from 'src/app/shared/notification.service';
+import { DataService } from 'src/app/shared';
 import { DxTreeListTypes } from 'devextreme-angular/ui/tree-list';
 import { ActivatedRoute } from '@angular/router';
 import { FacilityMasterService } from 'src/app/features/masters/services/facility-master.service';

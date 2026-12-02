@@ -11,7 +11,7 @@ import { DxScrollViewComponent } from 'devextreme-angular/ui/scroll-view';
 import { CommonModule } from '@angular/common';
 
 import { Router, RouterModule, NavigationEnd, Event } from '@angular/router';
-import { ScreenService, AppInfoService, ActivityService } from '../../services';
+import { ScreenService, AppInfoService, ActivityService } from '../../shared';
 import {
   SideNavigationMenuModule,
   AppHeaderModule,
@@ -26,7 +26,7 @@ import {
 } from 'devextreme-angular';
 import { Subscription } from 'rxjs';
 import { DxSortableTypes } from 'devextreme-angular/ui/sortable';
-import { InactivityService } from 'src/app/services/inactivity.service';
+import { InactivityService } from 'src/app/shared/inactivity.service';
 import { CustomReuseStrategy } from 'src/app/custom-reuse-strategy';
 import { ReuseStrategyService } from 'src/app/reuse-strategy.service';
 

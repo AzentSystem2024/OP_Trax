@@ -19,10 +19,10 @@ import {
   DxProgressBarModule,
 } from 'devextreme-angular';
 import { ReportParametersService } from 'src/app/features/reports/services/report-parameters.service';
-import { DataService } from 'src/app/services';
+import { DataService } from 'src/app/shared';
 import { OperationReportService } from '../../../reports/services/operation-report.service';
-import { NotificationService } from 'src/app/services/notification.service';
-import { InactivityService } from 'src/app/services/inactivity.service';
+import { NotificationService } from 'src/app/shared/notification.service';
+import { InactivityService } from 'src/app/shared/inactivity.service';
 import { FacilityMasterService } from 'src/app/features/masters/services/facility-master.service';
 import { MasterLookupService } from 'src/app/features/masters/services/master-lookup.service';
 

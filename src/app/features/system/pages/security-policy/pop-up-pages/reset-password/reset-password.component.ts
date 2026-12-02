@@ -17,7 +17,7 @@ import {
   DxTooltipModule,
   DxValidatorModule,
 } from 'devextreme-angular';
-import { NotificationService } from "src/app/services/notification.service";
+import { NotificationService } from "src/app/shared/notification.service";
 import { UserMasterService } from 'src/app/features/masters/services/user-master.service';
 
 @Component({

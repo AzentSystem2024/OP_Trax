@@ -5,7 +5,7 @@ import { exportDataGrid as exportDataGridFile } from 'src/app/services/report-ex
 
 
 
-const Token = JSON.parse(localStorage.getItem('Token'));
+const Token = JSON.parse(localStorage.getItem('Token') || '{}');
 @Injectable({
   providedIn: 'root',
 })

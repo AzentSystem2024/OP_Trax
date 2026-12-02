@@ -6,7 +6,7 @@ import { CanActivate, Router, ActivatedRouteSnapshot } from '@angular/router';
 import { BehaviorSubject } from 'rxjs';
 import { map } from 'rxjs/operators';
 
-import { ConfigService } from './config.service';
+import { ConfigService } from '../services/config.service';
 
 export interface IUser {
   email: string;

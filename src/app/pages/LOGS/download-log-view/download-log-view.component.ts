@@ -12,7 +12,7 @@ import {
 } from 'devextreme-angular';
 import { DxDropDownButtonModule } from 'devextreme-angular/ui/drop-down-button';
 import DataSource from 'devextreme/data/data_source';
-import { DataService } from 'src/app/services';
+import { DataService } from 'src/app/shared';
 import { DownloadSettingsService } from 'src/app/services/download-settings.service';
 
 @Component({

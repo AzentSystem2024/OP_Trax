@@ -3,9 +3,9 @@ import { Router } from '@angular/router';
 import { AuthService } from './auth.service';
 import { confirm, custom } from 'devextreme/ui/dialog';
 import { SystemServicesService } from '../pages/SYSTEM PAGES/system-services.service';
-import { SharedServiceService } from './shared-service.service';
+import { SharedServiceService } from '../services/shared-service.service';
 import { ReuseStrategyService } from '../reuse-strategy.service';
-import { NotificationService } from "src/app/services/notification.service";
+import { NotificationService } from "src/app/shared/notification.service";
 
 @Injectable({
   providedIn: 'root',

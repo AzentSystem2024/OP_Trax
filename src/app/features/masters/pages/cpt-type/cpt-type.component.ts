@@ -4,8 +4,8 @@ import { MasterReportService } from 'src/app/features/masters/services/master-re
 import { CptTypeNewFormComponent } from '../cpt-master/pop-up-pages/cpt-type-new-form/cpt-type-new-form.component';
 import DataSource from 'devextreme/data/data_source';
 import { ActivatedRoute, Router } from '@angular/router';
-import { NotificationService } from 'src/app/services/notification.service';
-import { DataService } from 'src/app/services';
+import { NotificationService } from 'src/app/shared/notification.service';
+import { DataService } from 'src/app/shared';
 import { CptMasterService } from 'src/app/features/masters/services/cpt-master.service';
 @Component({
   selector: 'app-cpt-type',

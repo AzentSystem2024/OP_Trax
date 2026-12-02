@@ -19,9 +19,9 @@ import { CardAuthModule } from '../card-auth/card-auth.component';
 import { ResetPasswordFormModule } from '../reset-password-form/reset-password-form.component';
 import { SingleCardModule } from 'src/app/layouts';
 import { confirm } from 'devextreme/ui/dialog';
-import { InactivityService } from 'src/app/services/inactivity.service';
-import { AuthService } from 'src/app/services/auth.service';
-import { NotificationService } from "src/app/services/notification.service";
+import { InactivityService } from 'src/app/shared/inactivity.service';
+import { AuthService } from 'src/app/shared/auth.service';
+import { NotificationService } from "src/app/shared/notification.service";
 
 @Component({
   selector: 'app-two-step-verification',

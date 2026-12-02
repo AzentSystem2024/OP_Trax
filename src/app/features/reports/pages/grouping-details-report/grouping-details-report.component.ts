@@ -40,8 +40,8 @@ import { ReportParametersService } from 'src/app/features/reports/services/repor
 import { ReportEngineService } from '../../../system/pages/Report-Email-Schedule/pop-up-pages/REPORT PAGES/report-engine.service';
 import DataSource from 'devextreme/data/data_source';
 import { Router, ActivatedRoute } from '@angular/router';
-import { NotificationService } from 'src/app/services/notification.service';
-import { AuthService, DataService } from 'src/app/services';
+import { NotificationService } from 'src/app/shared/notification.service';
+import { AuthService, DataService } from 'src/app/shared';
 import { PopupStateService } from 'src/app/popupStateService.service';
 import validationEngine from 'devextreme/ui/validation_engine';
 import { OperationReportService } from '../../services/operation-report.service';

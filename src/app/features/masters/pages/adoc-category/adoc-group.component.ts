@@ -6,8 +6,8 @@ import {
 import DataSource from 'devextreme/data/data_source';
 import { MasterReportService } from 'src/app/features/masters/services/master-report.service';
 import { ActivatedRoute } from '@angular/router';
-import { NotificationService } from 'src/app/services/notification.service';
-import { DataService } from 'src/app/services';
+import { NotificationService } from 'src/app/shared/notification.service';
+import { DataService } from 'src/app/shared';
 import validationEngine from 'devextreme/ui/validation_engine';
 import { AdocMasterService } from 'src/app/features/masters/services/adoc-master.service';
 

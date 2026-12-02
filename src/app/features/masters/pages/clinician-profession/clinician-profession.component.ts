@@ -4,8 +4,8 @@ import { MasterReportService } from 'src/app/features/masters/services/master-re
 import { ClinicianProfessionNewFormComponent } from './pop-up-pages/clinician-profession-new-form/clinician-profession-new-form.component';
 import DataSource from 'devextreme/data/data_source';
 import { ActivatedRoute, Router } from '@angular/router';
-import { NotificationService } from 'src/app/services/notification.service';
-import { DataService } from 'src/app/services';
+import { NotificationService } from 'src/app/shared/notification.service';
+import { DataService } from 'src/app/shared';
 import { ClinicianMasterService } from 'src/app/features/masters/services/clinician-master.service';
 
 @Component({

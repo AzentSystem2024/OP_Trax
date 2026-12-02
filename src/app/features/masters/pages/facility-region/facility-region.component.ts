@@ -4,8 +4,8 @@ import { FacilityRegionNewFormComponent } from './pop-up-pages/facility-region-n
 import { MasterReportService } from 'src/app/features/masters/services/master-report.service';
 import DataSource from 'devextreme/data/data_source';
 import { ActivatedRoute, Router } from '@angular/router';
-import { NotificationService } from 'src/app/services/notification.service';
-import { DataService } from 'src/app/services';
+import { NotificationService } from 'src/app/shared/notification.service';
+import { DataService } from 'src/app/shared';
 import { FacilityMasterService } from 'src/app/features/masters/services/facility-master.service';
 
 @Component({

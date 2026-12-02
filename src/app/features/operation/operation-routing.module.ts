@@ -1,6 +1,6 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
-import { AuthGuardService } from 'src/app/services';
+import { AuthGuardService } from 'src/app/shared';
 import { SideNavOuterToolbarComponent } from 'src/app/layouts';
 import { ClinicalDataComponent } from './pages/Billing-info/clinical-data.component';
 import { DownloadFromFacilityComponent } from './pages/download-from-facility/download-from-facility.component';

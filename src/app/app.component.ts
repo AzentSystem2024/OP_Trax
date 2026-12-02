@@ -5,7 +5,7 @@ import {
   AuthService,
   ScreenService,
   ThemeService,
-} from './services';
+} from './shared';
 
 @Component({
   selector: 'app-root',
