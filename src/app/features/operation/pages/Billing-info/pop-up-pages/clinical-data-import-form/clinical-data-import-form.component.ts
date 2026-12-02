@@ -1,35 +1,15 @@
-import { CommonModule } from '@angular/common';
 import {
   Component,
   ElementRef,
   EventEmitter,
   Input,
-  NgModule,
   Output,
   ViewChild,
 } from '@angular/core';
-import { ReactiveFormsModule } from '@angular/forms';
 import {
-  DxTextBoxModule,
-  DxFormModule,
-  DxValidatorModule,
-  DxTextAreaModule,
-  DxSelectBoxModule,
-  DxRadioGroupModule,
-  DxFileUploaderModule,
-  DxButtonModule,
-  DxPopupModule,
-  DxDataGridModule,
-  DxProgressBarModule,
-  DxTagBoxModule,
-  DxTabPanelModule,
-  DxTabsModule,
   DxValidationGroupComponent,
-  DxLoadPanelModule,
-  DxCheckBoxModule,
   DxDataGridComponent,
 } from 'devextreme-angular';
-import { FormTextboxModule, FormPhotoUploaderModule } from 'src/app/components';
 import * as XLSX from 'xlsx';
 import { OperationReportService } from '../../../../../reports/services/operation-report.service';
 import { firstValueFrom } from 'rxjs';
@@ -1630,31 +1610,3 @@ export class ClinicalDataImportFormComponent {
     this.operationservice.exportDataGrid(event, fileName);
   }
 }
-@NgModule({
-  imports: [
-    DxTextBoxModule,
-    DxFormModule,
-    DxValidatorModule,
-    FormTextboxModule,
-    DxTextAreaModule,
-    FormPhotoUploaderModule,
-    CommonModule,
-    ReactiveFormsModule,
-    DxSelectBoxModule,
-    DxFormModule,
-    DxRadioGroupModule,
-    DxFileUploaderModule,
-    DxButtonModule,
-    DxPopupModule,
-    DxDataGridModule,
-    DxProgressBarModule,
-    DxTagBoxModule,
-    DxTabPanelModule,
-    DxTabsModule,
-    DxLoadPanelModule,
-    DxCheckBoxModule,
-  ],
-  declarations: [ClinicalDataImportFormComponent],
-  exports: [ClinicalDataImportFormComponent],
-})
-export class ClinicalDataImportFormModule {}
