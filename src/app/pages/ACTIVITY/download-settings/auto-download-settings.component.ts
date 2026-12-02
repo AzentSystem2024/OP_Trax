@@ -1,26 +1,10 @@
 import {
-  DxButtonModule,
-  DxCheckBoxModule,
   DxDataGridComponent,
-  DxDataGridModule,
-  DxDateBoxModule,
-  DxDropDownBoxModule,
   DxFormComponent,
-  DxFormModule,
-  DxNumberBoxModule,
-  DxPopupModule,
-  DxSelectBoxModule,
-  DxTagBoxModule,
-  DxTextAreaModule,
-  DxTextBoxModule,
-  DxToolbarModule,
   DxTreeListComponent,
-  DxTreeListModule,
   DxValidatorComponent,
-  DxValidatorModule,
 } from 'devextreme-angular';
-import { CommonModule } from '@angular/common';
-import { Component, NgModule, ViewChild } from '@angular/core';
+import { Component, ViewChild } from '@angular/core';
 import { NotificationService } from 'src/app/shared/notification.service';
 import { DataService } from 'src/app/shared';
 import { DxTreeListTypes } from 'devextreme-angular/ui/tree-list';
@@ -431,27 +415,3 @@ export class AutoDownloadSettingsComponent {
     this.ServiceInterval = '';
   };
 }
-@NgModule({
-  imports: [
-    CommonModule,
-    DxToolbarModule,
-    DxSelectBoxModule,
-    DxTextAreaModule,
-    DxFormModule,
-    DxCheckBoxModule,
-    DxButtonModule,
-    DxTagBoxModule,
-    DxDateBoxModule,
-    DxTextBoxModule,
-    DxDataGridModule,
-    DxTreeListModule,
-    DxPopupModule,
-    DxDropDownBoxModule,
-    DxNumberBoxModule,
-    DxValidatorModule,
-  ],
-  providers: [],
-  exports: [],
-  declarations: [AutoDownloadSettingsComponent],
-})
-export class AutoDownloadSettingsModule {}

@@ -1,14 +1,7 @@
-import { CommonModule } from '@angular/common';
-import { Component, NgModule, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import {
-  DxButtonModule,
-  DxDataGridModule,
-  DxTextBoxModule,
   DxValidationGroupComponent,
-  DxValidationGroupModule,
-  DxValidatorModule,
 } from 'devextreme-angular';
-import { FormPopupModule } from 'src/app/components';
 import { UserService } from 'src/app/services/user.service';
 import { NotificationService } from 'src/app/shared/notification.service';
 import { AuthService } from 'src/app/shared';
@@ -262,19 +255,3 @@ export class ChangePasswordComponent implements OnInit {
       : true;
   }
 }
-
-@NgModule({
-  imports: [
-    CommonModule,
-    DxDataGridModule,
-    DxButtonModule,
-    DxTextBoxModule,
-    FormPopupModule,
-    DxValidatorModule,
-    DxValidationGroupModule,
-  ],
-  providers: [],
-  exports: [],
-  declarations: [ChangePasswordComponent],
-})
-export class ChangePasswordModule {}

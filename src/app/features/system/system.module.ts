@@ -27,12 +27,7 @@ import {
 import { DxTabsModule } from 'devextreme-angular/ui/tabs';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { AboutPageComponent } from 'src/app/pages/about-page/about-page.component';
-import { AppSignInModule } from 'src/app/pages/sign-in-form/sign-in-form.component';
-import { AppSignUpComponentModule } from 'src/app/pages/sign-up-form/sign-up-form.component';
-import { AppResetPasswordModule } from 'src/app/pages/reset-password-form/reset-password-form.component';
-import { ChangePasswordModule } from 'src/app/pages/PROFILE PAGES/change-password/change-password.component';
-import { AutoDownloadSettingsModule } from 'src/app/pages/ACTIVITY/download-settings/auto-download-settings.component';
-import { DownloadLogViewModule } from 'src/app/pages/LOGS/download-log-view/download-log-view.component';
+import { PagesModule } from 'src/app/pages/pages.module';
 import { EmailLogDataComponent } from './pages/Report-Email-Schedule/email-log-data.component';
 import { LicenseInfoComponent } from './pages/license-info/license-info.component';
 import { PostOfficeCredentialsComponent } from './pages/post-office-credentials/post-office-credentials.component';
@@ -52,12 +47,7 @@ import { NotificationSettingsComponent } from './pages/notificarion-settings/not
     CommonModule,
     SystemRoutingModule,
     AboutPageComponent,
-    AppSignInModule,
-    AppSignUpComponentModule,
-    AppResetPasswordModule,
-    ChangePasswordModule,
-    AutoDownloadSettingsModule,
-    DownloadLogViewModule,
+    PagesModule,
     DxDataGridModule,
     DxButtonModule,
     DxDropDownButtonModule,

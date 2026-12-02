@@ -1,16 +1,7 @@
-import { CommonModule, formatDate } from '@angular/common';
-import { Component, NgModule, ViewChild } from '@angular/core';
+import { formatDate } from '@angular/common';
+import { Component, ViewChild } from '@angular/core';
 
-import {
-  DxDataGridModule,
-  DxButtonModule,
-  DxSelectBoxModule,
-  DxTextBoxModule,
-  DxLookupModule,
-  DxDataGridComponent,
-  DxDateBoxModule,
-} from 'devextreme-angular';
-import { DxDropDownButtonModule } from 'devextreme-angular/ui/drop-down-button';
+import { DxDataGridComponent } from 'devextreme-angular';
 import DataSource from 'devextreme/data/data_source';
 import { DataService } from 'src/app/shared';
 import { DownloadSettingsService } from 'src/app/services/download-settings.service';
@@ -182,19 +173,3 @@ export class DownloadLogViewComponent {
     this.dataGrid.instance.refresh();
   };
 }
-@NgModule({
-  imports: [
-    CommonModule,
-    DxDataGridModule,
-    DxButtonModule,
-    DxDropDownButtonModule,
-    DxSelectBoxModule,
-    DxTextBoxModule,
-    DxLookupModule,
-    DxDateBoxModule,
-  ],
-  providers: [],
-  exports: [],
-  declarations: [DownloadLogViewComponent],
-})
-export class DownloadLogViewModule {}

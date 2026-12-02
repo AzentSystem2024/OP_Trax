@@ -82,7 +82,7 @@ checkDuplicateSubDepartment = (params: any): Promise<boolean> => {
   const result = validationGroup.instance.validate();
 
   if (result.status === 'pending') {
-    result.complete.then((res: any) => {
+    result.complete?.then((res: any) => {
       if (res.isValid) {
         this.proceedToUpdate();
       }
