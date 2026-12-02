@@ -4,6 +4,7 @@ import { CommonModule } from '@angular/common';
 import { HomeRoutingModule } from './home-routing.module';
 
 import { AnalyticsDashboardComponent } from './pages/analytics-dashboard/analytics-dashboard.component';
+import { HomeComponent } from './pages/home/home.component';
 
 import {
   DxButtonModule,
@@ -20,7 +21,8 @@ import {
 
 @NgModule({
   declarations: [
-    AnalyticsDashboardComponent
+    AnalyticsDashboardComponent,
+    HomeComponent,
   ],
 
   imports: [

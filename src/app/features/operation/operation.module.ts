@@ -27,12 +27,14 @@ import { ClinicalDataImportFormModule } from './pages/Billing-info/pop-up-pages/
 import { CptMasterEditFormModule } from '../masters/pages/cpt-master/pop-up-pages/cpt-master-edit-form/cpt-master-edit-form.component';
 import { ClinicalDataComponent } from './pages/Billing-info/clinical-data.component';
 import { DownloadFromFacilityComponent } from './pages/download-from-facility/download-from-facility.component';
+import { XmlUploadComponent } from './pages/xml-batch-upload/xml-upload.component';
 
 @NgModule({
   declarations: [ClinicalDataComponent, DownloadFromFacilityComponent],
   imports: [
     CommonModule,
     OperationRoutingModule,
+    XmlUploadComponent,
     DxButtonModule,
     DxDataGridModule,
     DxDateBoxModule,

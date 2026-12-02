@@ -22,7 +22,6 @@ import { MastersModule } from './features/masters/masters.module';
 import { UserNewFormModule } from './features/masters/pages/user/pop-up-pages/user-new-form/user-new-form.component';
 import { UserEditFormModule } from './features/masters/pages/user/pop-up-pages/user-edit-form/user-edit-form.component';
 import { ResetPasswordModule } from './features/system/pages/security-policy/pop-up-pages/reset-password/reset-password.component';
-import { ChangePasswordModule } from './pages/PROFILE PAGES/change-password/change-password.component';
 import { ImportMasterDataFormModule } from './pages/POP-UP_PAGES/import-master-data-form/import-master-data-form.component';
 import { ViewImportedMasterDataFormModule } from './pages/POP-UP_PAGES/view-imported-master-data-form/view-imported-master-data-form.component';
 import { RouteReuseStrategy } from '@angular/router';
@@ -34,7 +33,6 @@ import { HomeModule } from './features/home/home.module';
 import { OperationModule } from './features/operation/operation.module';
 import{ ReportsModule } from './features/reports/reports.module';
 import { SystemModule } from './features/system/system.module';
-import { EmailLogDataModule } from './features/system/pages/Report-Email-Schedule/email-log-data.component';
 
 
 export function initializeApp(configService: ConfigService) {
@@ -53,22 +51,20 @@ export function initializeApp(configService: ConfigService) {
     ChangePasswordFormModule,
     LoginFormModule,
     UnauthenticatedContentModule,
+    AppRoutingModule,
     DxSelectBoxModule,
     HomeModule,
     OperationModule,
     DxFormModule,
     ReactiveFormsModule,
-    AppRoutingModule,
     MastersModule,
     UserNewFormModule,
     UserEditFormModule,
     ResetPasswordModule,
-    ChangePasswordModule,
     ImportMasterDataFormModule,
     ViewImportedMasterDataFormModule,
     ReportsModule,
     SystemModule,
-    EmailLogDataModule,
   ],
   providers: [
     AuthService,
