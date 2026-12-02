@@ -2,7 +2,7 @@ import { Component, OnInit, ViewChild } from '@angular/core';
 import { DxDataGridComponent } from 'devextreme-angular';
 import { NotificationService } from 'src/app/services/notification.service';
 import { DataService } from 'src/app/services';
-import { ReportService } from 'src/app/services/Report-data.service';
+import { MasterReportService } from 'src/app/features/masters/services/master-report.service';
 import DataSource from 'devextreme/data/data_source';
 import { ActivatedRoute } from '@angular/router';
 import { FacilityMasterService } from 'src/app/features/masters/services/facility-master.service';
@@ -12,7 +12,7 @@ import { MasterLookupService } from 'src/app/features/masters/services/master-lo
   selector: 'app-facility-list',
   templateUrl: './facility-list.component.html',
   styleUrls: ['./facility-list.component.scss'],
-  providers: [ReportService, DataService],
+  providers: [MasterReportService, DataService],
 })
 export class FacilityListComponent implements OnInit {
   @ViewChild(DxDataGridComponent, { static: true })
@@ -50,7 +50,7 @@ export class FacilityListComponent implements OnInit {
   menuPrevilage:any;
 
   constructor(
-    private service: ReportService,
+    private service: MasterReportService,
     private facilityMasterService: FacilityMasterService, private masterLookupService: MasterLookupService,
     private dataservice: DataService,
     private route: ActivatedRoute, private notificationService: NotificationService

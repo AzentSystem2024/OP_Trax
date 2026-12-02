@@ -4,7 +4,7 @@ import {
   DxFormComponent,
 } from 'devextreme-angular';
 import DataSource from 'devextreme/data/data_source';
-import { ReportService } from 'src/app/services/Report-data.service';
+import { MasterReportService } from 'src/app/features/masters/services/master-report.service';
 import { ActivatedRoute } from '@angular/router';
 import { NotificationService } from 'src/app/services/notification.service';
 import { DataService } from 'src/app/services';
@@ -15,7 +15,7 @@ import { AdocMasterService } from 'src/app/features/masters/services/adoc-master
   selector: 'app-adoc-group',
   templateUrl: './adoc-group.component.html',
   styleUrl: './adoc-group.component.scss',
-  providers: [ReportService, DataService],
+  providers: [MasterReportService, DataService],
 })
 export class ADOCGroupComponent {
   @ViewChild(DxDataGridComponent, { static: true })
@@ -61,7 +61,7 @@ export class ADOCGroupComponent {
   isFilterApplied: boolean = false;
 
   constructor(
-    private service: ReportService,
+    private service: MasterReportService,
     private adocMasterService: AdocMasterService,
     private route: ActivatedRoute,
     private dataService: DataService,

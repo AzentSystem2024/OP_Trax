@@ -3,7 +3,7 @@ import { ActivatedRoute } from '@angular/router';
 import { DxDataGridComponent } from 'devextreme-angular';
 import { NotificationService } from 'src/app/services/notification.service';
 import { DataService } from 'src/app/services';
-import { ReportService } from 'src/app/services/Report-data.service';
+import { MasterReportService } from 'src/app/features/masters/services/master-report.service';
 import { DataSource } from 'devextreme/common/data';
 import { CptMasterService } from 'src/app/features/masters/services/cpt-master.service';
 import { FacilityMasterService } from 'src/app/features/masters/services/facility-master.service';
@@ -12,7 +12,7 @@ import { FacilityMasterService } from 'src/app/features/masters/services/facilit
   selector: 'app-cpt-weightage',
   templateUrl: './cpt-weightage.component.html',
   styleUrl: './cpt-weightage.component.scss',
-  providers: [ReportService, DataService],
+  providers: [MasterReportService, DataService],
 })
 export class CPTWeightageComponent {
   @ViewChild('cptWeightageGrid', { static: false })
@@ -52,7 +52,7 @@ export class CPTWeightageComponent {
 
   constructor(
     private cptMasterService: CptMasterService,
-    private service: ReportService,
+    private service: MasterReportService,
     private route: ActivatedRoute,
     private dataService: DataService,
     private facilityMasterService: FacilityMasterService,

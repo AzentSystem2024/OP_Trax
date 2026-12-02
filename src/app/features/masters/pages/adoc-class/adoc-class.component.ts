@@ -4,7 +4,7 @@ import { DxDataGridComponent, DxFormComponent } from 'devextreme-angular';
 import { DataSource } from 'devextreme/common/data';
 import { NotificationService } from 'src/app/services/notification.service';
 import { DataService } from 'src/app/services';
-import { ReportService } from 'src/app/services/Report-data.service';
+import { MasterReportService } from 'src/app/features/masters/services/master-report.service';
 import { firstValueFrom } from 'rxjs';
 import validationEngine from 'devextreme/ui/validation_engine';
 import { AdocMasterService } from 'src/app/features/masters/services/adoc-master.service';
@@ -13,7 +13,7 @@ import { MasterLookupService } from 'src/app/features/masters/services/master-lo
   selector: 'app-adoc-class',
   templateUrl: './adoc-class.component.html',
   styleUrl: './adoc-class.component.scss',
-  providers: [ReportService, DataService],
+  providers: [MasterReportService, DataService],
 })
 export class ADOCClassComponent {
   @ViewChild(DxDataGridComponent, { static: true })
@@ -67,7 +67,7 @@ export class ADOCClassComponent {
   isFilterApplied: boolean = false;
 
   constructor(
-    private service: ReportService,
+    private service: MasterReportService,
     private adocMasterService: AdocMasterService,
     private route: ActivatedRoute,
     private dataService: DataService,

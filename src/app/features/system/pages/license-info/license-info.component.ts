@@ -9,7 +9,6 @@ import {
   DxLookupModule,
   DxDataGridComponent,
 } from 'devextreme-angular';
-import { ReportService } from 'src/app/services/Report-data.service';
 import { SystemServicesService } from '../../../../pages/SYSTEM PAGES/system-services.service';
 import DataSource from 'devextreme/data/data_source';
 import { NotificationService } from 'src/app/services/notification.service';
@@ -20,7 +19,7 @@ import { Router, ActivatedRoute } from '@angular/router';
   selector: 'app-license-info',
   templateUrl: './license-info.component.html',
   styleUrls: ['./license-info.component.scss'],
-  providers: [ReportService, DataService],
+  providers: [DataService],
 })
 export class LicenseInfoComponent implements OnInit {
   @ViewChild(DxDataGridComponent, { static: true })
@@ -75,7 +74,6 @@ export class LicenseInfoComponent implements OnInit {
   menuPrevilage: any;
 
   constructor(
-    private service: ReportService,
     private systemService: SystemServicesService,
     private dataService: DataService,
     private activatedRoute: ActivatedRoute, private notificationService: NotificationService
@@ -157,7 +155,7 @@ export class LicenseInfoComponent implements OnInit {
   //========================Export data ==========================
   onExporting(event: any) {
     const fileName = 'licence-info';
-    this.service.exportDataGrid(event, fileName);
+    this.systemService.exportDataGrid(event, fileName);
   }
   
   //=================== Page refreshing===========================

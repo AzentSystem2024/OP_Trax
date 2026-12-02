@@ -1,6 +1,6 @@
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { DxDataGridComponent } from 'devextreme-angular';
-import { ReportService } from 'src/app/services/Report-data.service';
+import { MasterReportService } from 'src/app/features/masters/services/master-report.service';
 import { ClinicianCategoryNewFormComponent } from './pop-up-pages/clinician-category-new-form/clinician-category-new-form.component';
 import DataSource from 'devextreme/data/data_source';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -11,7 +11,7 @@ import { ClinicianMasterService } from 'src/app/features/masters/services/clinic
   selector: 'app-clinician-category',
   templateUrl: './clinician-category.component.html',
   styleUrls: ['./clinician-category.component.scss'],
-  providers: [ReportService, DataService],
+  providers: [MasterReportService, DataService],
 })
 export class ClinicianCategoryComponent {
   @ViewChild(DxDataGridComponent, { static: true })
@@ -51,7 +51,7 @@ export class ClinicianCategoryComponent {
   };
 
   constructor(
-    private service: ReportService,
+    private service: MasterReportService,
     private clinicianMasterService: ClinicianMasterService,
     private router: Router,
     private dataService: DataService,

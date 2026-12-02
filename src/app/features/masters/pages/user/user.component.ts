@@ -1,6 +1,6 @@
 import { ChangeDetectorRef, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { DxDataGridComponent } from 'devextreme-angular';
-import { ReportService } from 'src/app/services/Report-data.service';
+import { MasterReportService } from 'src/app/features/masters/services/master-report.service';
 import {
   UserNewFormComponent,
 } from './pop-up-pages/user-new-form/user-new-form.component';
@@ -17,7 +17,7 @@ import { UserMasterService } from 'src/app/features/masters/services/user-master
   selector: 'app-user',
   templateUrl: './user.component.html',
   styleUrls: ['./user.component.scss'],
-  providers: [ReportService, DataService],
+  providers: [MasterReportService, DataService],
 })
 export class UserComponent {
   @ViewChild(DxDataGridComponent, { static: true })
@@ -62,7 +62,7 @@ export class UserComponent {
 
   constructor(
     private userMasterService: UserMasterService,
-    private reportService: ReportService,
+    private reportService: MasterReportService,
     private cdr: ChangeDetectorRef,
     private router: Router,
     private dataService: DataService,

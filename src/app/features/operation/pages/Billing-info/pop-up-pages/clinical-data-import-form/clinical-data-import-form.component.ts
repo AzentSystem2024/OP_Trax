@@ -32,7 +32,6 @@ import {
 import { FormTextboxModule, FormPhotoUploaderModule } from 'src/app/components';
 import * as XLSX from 'xlsx';
 import { OperationReportService } from '../../../../../reports/services/operation-report.service';
-import { ReportService } from 'src/app/services/Report-data.service';
 import { firstValueFrom } from 'rxjs';
 import { InactivityService } from 'src/app/services/inactivity.service';
 import { NotificationService } from 'src/app/services/notification.service';
@@ -111,7 +110,6 @@ export class ClinicalDataImportFormComponent {
   constructor(
     private masterLookupService: MasterLookupService, private facilityMasterService: FacilityMasterService, private masterImportService: MasterImportService,
     private operationservice: OperationReportService,
-    private reportservice: ReportService,
     private inactivityService: InactivityService,
     private notificationService: NotificationService,
   ) {
@@ -1629,7 +1627,7 @@ export class ClinicalDataImportFormComponent {
   //export
   onExporting(event: any) {
     const fileName = 'Imported_xml_status';
-    this.reportservice.exportDataGrid(event, fileName);
+    this.operationservice.exportDataGrid(event, fileName);
   }
 }
 @NgModule({

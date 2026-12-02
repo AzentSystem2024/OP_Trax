@@ -16,7 +16,7 @@ import {
   DxTagBoxModule,
   DxToolbarModule,
 } from 'devextreme-angular';
-import { ReportService } from 'src/app/services/Report-data.service';
+import { ReportParametersService } from 'src/app/features/reports/services/report-parameters.service';
 import html2canvas from 'html2canvas';
 import jsPDF from 'jspdf';
 import { FacilityMasterService } from 'src/app/features/masters/services/facility-master.service';
@@ -25,7 +25,7 @@ import { MasterLookupService } from 'src/app/features/masters/services/master-lo
 @Component({
   templateUrl: './analytics-dashboard.component.html',
   styleUrls: ['./analytics-dashboard.component.scss'],
-  providers: [DataService, ReportService],
+  providers: [DataService],
 })
 export class AnalyticsDashboardComponent {
   @ViewChild('topCPTGrid') topCPTGrid!: DxDataGridComponent;
@@ -63,7 +63,7 @@ export class AnalyticsDashboardComponent {
 
   constructor(
     private dataService: DataService,
-    private service: ReportService,
+    private reportParametersService: ReportParametersService,
     private facilityMasterService: FacilityMasterService,
     private homeService: HomeService,
     private masterLookupService: MasterLookupService,
@@ -101,7 +101,7 @@ export class AnalyticsDashboardComponent {
       this.years.push(year);
     }
     //=============month field datasource============
-    this.monthDataSource = this.service.getMonths();
+    this.monthDataSource = this.reportParametersService.getMonths();
     this.getPayerDropdown();
     this.getReceiverDropdown();
     this.getUserFacilityData();

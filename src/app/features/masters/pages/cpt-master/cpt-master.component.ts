@@ -1,7 +1,7 @@
 import { Component, ViewChild } from '@angular/core';
 import { DxDataGridComponent } from 'devextreme-angular';
 import { CptMasterNewFormComponent } from './pop-up-pages/cpt-master-new-form/cpt-master-new-form.component';
-import { ReportService } from 'src/app/services/Report-data.service';
+import { MasterReportService } from 'src/app/features/masters/services/master-report.service';
 import DataSource from 'devextreme/data/data_source';
 import { ActivatedRoute, Router } from '@angular/router';
 import { NotificationService } from 'src/app/services/notification.service';
@@ -15,7 +15,7 @@ import { CptMasterService } from 'src/app/features/masters/services/cpt-master.s
   selector: 'app-cpt-master',
   templateUrl: './cpt-master.component.html',
   styleUrls: ['./cpt-master.component.scss'],
-  providers: [ReportService, DataService],
+  providers: [MasterReportService, DataService],
 })
 export class CPTMasterComponent {
   @ViewChild(DxDataGridComponent, { static: true })
@@ -58,7 +58,7 @@ export class CPTMasterComponent {
   isFilterApplied: boolean = false;
 
   constructor(
-    private service: ReportService,
+    private service: MasterReportService,
     private cptMasterService: CptMasterService,
     private router: Router,
     private dataService: DataService,

@@ -3,7 +3,7 @@ import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { DxDataGridComponent } from 'devextreme-angular';
 import { NotificationService } from 'src/app/services/notification.service';
 import { DataService } from 'src/app/services';
-import { ReportService } from 'src/app/services/Report-data.service';
+import { MasterReportService } from 'src/app/features/masters/services/master-report.service';
 import {
   FacilityGroupNewFormComponent,
 } from './pop-up-pages/facility-group-new-form/facility-group-new-form.component';
@@ -16,7 +16,7 @@ import { MasterLookupService } from 'src/app/features/masters/services/master-lo
   selector: 'app-facility-group-list',
   templateUrl: './facility-group-list.component.html',
   styleUrls: ['./facility-group-list.component.scss'],
-  providers: [DataService, ReportService],
+  providers: [DataService, MasterReportService],
 })
 export class FacilityGroupListComponent {
   @ViewChild(DxDataGridComponent, { static: true })
@@ -59,7 +59,7 @@ export class FacilityGroupListComponent {
   GroupNameCaption = '';
 
   constructor(
-    private service: ReportService,
+    private service: MasterReportService,
     private facilityMasterService: FacilityMasterService, private masterLookupService: MasterLookupService,
     private dataservice: DataService,
     private route: ActivatedRoute, private notificationService: NotificationService

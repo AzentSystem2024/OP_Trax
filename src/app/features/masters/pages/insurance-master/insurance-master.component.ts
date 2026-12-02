@@ -5,7 +5,7 @@ import DataSource from 'devextreme/data/data_source';
 import { Router, ActivatedRoute } from '@angular/router';
 import { NotificationService } from 'src/app/services/notification.service';
 import { DataService } from 'src/app/services';
-import { ReportService } from 'src/app/services/Report-data.service';
+import { MasterReportService } from 'src/app/features/masters/services/master-report.service';
 import { InsuranceMasterService } from 'src/app/features/masters/services/insurance-master.service';
 import { MasterLookupService } from 'src/app/features/masters/services/master-lookup.service';
 @Component({
@@ -63,7 +63,7 @@ export class InsuranceMasterComponent {
 
   constructor(
     private insuranceMasterService: InsuranceMasterService, private masterLookupService: MasterLookupService,
-    private service: ReportService,
+    private service: MasterReportService,
     private dataService: DataService,
     private activatedRoute: ActivatedRoute, private notificationService: NotificationService
   ) {

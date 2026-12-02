@@ -23,6 +23,7 @@ import { DxProgressBarModule } from 'devextreme-angular';
 import { FacilityMasterService } from 'src/app/features/masters/services/facility-master.service';
 import { DownloadSettingsService } from 'src/app/services/download-settings.service';
 import { OperationService } from '../../services/operation.service';
+import { ReportParametersService } from 'src/app/features/reports/services/report-parameters.service';
 import { DxToastModule } from 'devextreme-angular';
 import { Subscription, forkJoin } from 'rxjs';
 import { NavigationEnd, NavigationStart, Router } from '@angular/router';
@@ -30,13 +31,11 @@ import { SystemServicesService } from '../../../../pages/SYSTEM PAGES/system-ser
 import { FormPopupModule } from 'src/app/components';
 import { InactivityService } from 'src/app/services/inactivity.service';
 import { NotificationService } from 'src/app/services/notification.service';
-import { ReportService } from 'src/app/services/Report-data.service';
 
 @Component({
   selector: 'app-download-from-facility',
   templateUrl: './download-from-facility.component.html',
   styleUrl: './download-from-facility.component.scss',
-  providers: [ReportService],
 })
 export class DownloadFromFacilityComponent implements OnInit, OnDestroy {
   @ViewChild('facilityValidator', { static: false })
@@ -87,7 +86,7 @@ export class DownloadFromFacilityComponent implements OnInit, OnDestroy {
     private facilityMasterService: FacilityMasterService,
     private downloadSettingsService: DownloadSettingsService,
     private operationService: OperationService,
-    private service: ReportService,
+    private reportParametersService: ReportParametersService,
     private router: Router,
     private systemservice: SystemServicesService,
     private inactivityService: InactivityService,
@@ -99,7 +98,7 @@ export class DownloadFromFacilityComponent implements OnInit, OnDestroy {
       this.years.push(year);
     }
     //=============month field datasource============
-    this.monthDataSource = this.service.getMonths();
+    this.monthDataSource = this.reportParametersService.getMonths();
   }
 
   ngOnInit() {

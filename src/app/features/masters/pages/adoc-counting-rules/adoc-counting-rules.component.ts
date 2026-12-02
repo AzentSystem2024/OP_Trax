@@ -3,13 +3,13 @@ import { ActivatedRoute } from '@angular/router';
 import { DxDataGridComponent } from 'devextreme-angular';
 import { DataSource } from 'devextreme/common/data';
 import { DataService } from 'src/app/services';
-import { ReportService } from 'src/app/services/Report-data.service';
+import { MasterReportService } from 'src/app/features/masters/services/master-report.service';
 import { AdocMasterService } from 'src/app/features/masters/services/adoc-master.service';
 @Component({
   selector: 'app-adoc-counting-rules',
   templateUrl: './adoc-counting-rules.component.html',
   styleUrl: './adoc-counting-rules.component.scss',
-  providers: [ReportService, DataService],
+  providers: [MasterReportService, DataService],
 })
 export class AdocCountingRulesComponent {
   @ViewChild(DxDataGridComponent, { static: false })
@@ -36,7 +36,7 @@ export class AdocCountingRulesComponent {
   });
 
   constructor(
-    private service: ReportService,
+    private service: MasterReportService,
     private adocMasterService: AdocMasterService,
     private route: ActivatedRoute,
     private dataService: DataService,

@@ -1,6 +1,6 @@
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { DxDataGridComponent } from 'devextreme-angular';
-import { ReportService } from 'src/app/services/Report-data.service';
+import { MasterReportService } from 'src/app/features/masters/services/master-report.service';
 import { SpecialityNewFormComponent } from './pop-up-pages/speciality-new-form/speciality-new-form.component';
 import DataSource from 'devextreme/data/data_source';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -11,7 +11,7 @@ import { InsuranceMasterService } from 'src/app/features/masters/services/insura
   selector: 'app-speciality',
   templateUrl: './speciality.component.html',
   styleUrls: ['./speciality.component.scss'],
-  providers: [ReportService, DataService],
+  providers: [MasterReportService, DataService],
 })
 export class SpecialityComponent {
   @ViewChild(DxDataGridComponent, { static: true })
@@ -45,7 +45,7 @@ export class SpecialityComponent {
   isFilterRowVisible: boolean = false;
   menuPrevilage: any;
   constructor(
-    private service: ReportService,
+    private service: MasterReportService,
     private insuranceMasterService: InsuranceMasterService,
     private router: Router,
     private dataService: DataService,

@@ -18,7 +18,6 @@ import {
   DxFormModule,
 } from 'devextreme-angular';
 import { SystemServicesService } from '../../../../pages/SYSTEM PAGES/system-services.service';
-import { ReportService } from 'src/app/services/Report-data.service';
 import DataSource from 'devextreme/data/data_source';
 import { ActivatedRoute, Router } from '@angular/router';
 import { NotificationService } from 'src/app/services/notification.service';
@@ -30,7 +29,7 @@ import { delay } from 'rxjs/operators';
   selector: 'app-post-office-credentials',
   templateUrl: './post-office-credentials.component.html',
   styleUrls: ['./post-office-credentials.component.scss'],
-  providers: [ReportService, DataService],
+  providers: [DataService],
 })
 export class PostOfficeCredentialsComponent implements OnInit {
   @ViewChild(DxDataGridComponent, { static: true })
@@ -92,7 +91,6 @@ export class PostOfficeCredentialsComponent implements OnInit {
 
   constructor(
     private systemService: SystemServicesService,
-    private service: ReportService,
     private router: Router,
     private dataService: DataService,
     private route: ActivatedRoute, private notificationService: NotificationService
@@ -357,7 +355,7 @@ export class PostOfficeCredentialsComponent implements OnInit {
   //========================Export data ==========================
   onExporting(event: any) {
     const fileName = 'Post-office-credentials';
-    this.service.exportDataGrid(event, fileName);
+    this.systemService.exportDataGrid(event, fileName);
   }
 }
 

@@ -10,7 +10,7 @@ import {
   DxDataGridComponent,
 } from 'devextreme-angular';
 import DataSource from 'devextreme/data/data_source';
-import { ReportService } from 'src/app/services/Report-data.service';
+import { MasterReportService } from 'src/app/features/masters/services/master-report.service';
 import { NotificationService } from 'src/app/services/notification.service';
 import { DataService } from 'src/app/services';
 import { IcdRulesService } from 'src/app/features/masters/services/icd-rules.service';
@@ -28,7 +28,7 @@ import { MasterLookupService } from 'src/app/features/masters/services/master-lo
   ],
   templateUrl: './icd-master.component.html',
   styleUrls: ['./icd-master.component.scss'],
-  providers: [ReportService, DataService]
+  providers: [MasterReportService, DataService]
 })
 export class IcdMasterComponent implements OnInit {
   @ViewChild(DxDataGridComponent, { static: false }) dataGrid!: DxDataGridComponent;
@@ -67,7 +67,7 @@ export class IcdMasterComponent implements OnInit {
   });
 
   constructor(
-    private service: ReportService,
+    private service: MasterReportService,
     private icdRulesService: IcdRulesService, private masterLookupService: MasterLookupService,
     private router: Router,
     private dataService: DataService,

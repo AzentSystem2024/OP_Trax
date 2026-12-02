@@ -18,7 +18,7 @@ import {
   DxTextAreaModule,
   DxProgressBarModule,
 } from 'devextreme-angular';
-import { ReportService } from 'src/app/services/Report-data.service';
+import { ReportParametersService } from 'src/app/features/reports/services/report-parameters.service';
 import { DataService } from 'src/app/services';
 import { OperationReportService } from '../../../reports/services/operation-report.service';
 import { NotificationService } from 'src/app/services/notification.service';
@@ -43,7 +43,7 @@ import { MasterLookupService } from 'src/app/features/masters/services/master-lo
     DxTextAreaModule,
     DxProgressBarModule,
   ],
-  providers: [ReportService, DataService, OperationReportService, DatePipe],
+  providers: [DataService, OperationReportService, DatePipe],
   templateUrl: './xml-upload.component.html',
   styleUrl: './xml-upload.component.scss',
 })
@@ -152,7 +152,7 @@ export class XmlUploadComponent implements OnInit {
   isFilterApplied: boolean = false;
 
   constructor(
-    private service: ReportService,
+    private reportParametersService: ReportParametersService,
     private dataService: DataService,
     private operationService: OperationReportService,
     private datePipe: DatePipe,
@@ -174,7 +174,7 @@ export class XmlUploadComponent implements OnInit {
       this.years.push(year);
     }
     //=============month field datasource============
-    this.monthDataSource = this.service.getMonths();
+    this.monthDataSource = this.reportParametersService.getMonths();
   }
 
   async ngOnInit() {
@@ -878,7 +878,7 @@ export class XmlUploadComponent implements OnInit {
 
   onExporting(event: any) {
     const fileName = 'xml_upload_data';
-    this.service.exportDataGrid(event, fileName);
+    this.operationService.exportDataGrid(event, fileName);
   }
 
   displayFacility = (item: any) => {

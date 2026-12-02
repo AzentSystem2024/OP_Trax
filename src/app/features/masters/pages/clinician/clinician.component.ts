@@ -1,6 +1,6 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { DxDataGridComponent } from 'devextreme-angular';
-import { ReportService } from 'src/app/services/Report-data.service';
+import { MasterReportService } from 'src/app/features/masters/services/master-report.service';
 import { NotificationService } from 'src/app/services/notification.service';
 import { DataService } from 'src/app/services';
 import { ClinicianNewFormComponent } from './pop-up-pages/clinician-new-form/clinician-new-form.component';
@@ -16,7 +16,7 @@ import { MasterLookupService } from 'src/app/features/masters/services/master-lo
   selector: 'app-clinician',
   templateUrl: './clinician.component.html',
   styleUrls: ['./clinician.component.scss'],
-  providers: [DataService, ReportService],
+  providers: [DataService, MasterReportService],
 })
 export class ClinicianComponent implements OnInit {
   @ViewChild(DxDataGridComponent, { static: true })
@@ -121,7 +121,7 @@ export class ClinicianComponent implements OnInit {
   menuPrevilage: any;
 
   constructor(
-    private service: ReportService,
+    private service: MasterReportService,
     private clinicianMasterService: ClinicianMasterService, private masterLookupService: MasterLookupService,
     private dataService: DataService,
     private router: Router,

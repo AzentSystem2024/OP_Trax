@@ -5,7 +5,7 @@ import {
 } from 'devextreme-angular';
 import { NotificationService } from 'src/app/services/notification.service';
 import { DataService } from 'src/app/services';
-import { ReportService } from 'src/app/services/Report-data.service';
+import { MasterReportService } from 'src/app/features/masters/services/master-report.service';
 import { DataSource } from 'devextreme/common/data';
 import { MasterLookupService } from 'src/app/features/masters/services/master-lookup.service';
 import { AdocMasterService } from 'src/app/features/masters/services/adoc-master.service';
@@ -15,7 +15,7 @@ import { FacilityMasterService } from 'src/app/features/masters/services/facilit
   selector: 'app-adoc-price-master',
   templateUrl: './price-master.component.html',
   styleUrl: './price-master.component.scss',
-  providers: [ReportService, DataService],
+  providers: [MasterReportService, DataService],
 })
 export class AdocPriceMasterComponent implements AfterViewInit {
   @ViewChild('cptPriceGrid', { static: false })
@@ -69,7 +69,7 @@ export class AdocPriceMasterComponent implements AfterViewInit {
     private masterLookupService: MasterLookupService,
     private adocMasterService: AdocMasterService,
     private facilityMasterService: FacilityMasterService,
-    private service: ReportService,
+    private service: MasterReportService,
     private route: ActivatedRoute,
     private dataService: DataService,
     private notificationService: NotificationService,

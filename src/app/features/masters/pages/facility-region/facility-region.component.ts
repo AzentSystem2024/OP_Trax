@@ -1,7 +1,7 @@
 import { Component, ViewChild } from '@angular/core';
 import { DxDataGridComponent } from 'devextreme-angular';
 import { FacilityRegionNewFormComponent } from './pop-up-pages/facility-region-new-form/facility-region-new-form.component';
-import { ReportService } from 'src/app/services/Report-data.service';
+import { MasterReportService } from 'src/app/features/masters/services/master-report.service';
 import DataSource from 'devextreme/data/data_source';
 import { ActivatedRoute, Router } from '@angular/router';
 import { NotificationService } from 'src/app/services/notification.service';
@@ -12,7 +12,7 @@ import { FacilityMasterService } from 'src/app/features/masters/services/facilit
   selector: 'app-facility-region',
   templateUrl: './facility-region.component.html',
   styleUrls: ['./facility-region.component.scss'],
-  providers: [ReportService, DataService],
+  providers: [MasterReportService, DataService],
 })
 export class FacilityRegionComponent {
   @ViewChild(DxDataGridComponent, { static: true })
@@ -53,7 +53,7 @@ export class FacilityRegionComponent {
   };
 
   constructor(
-    private service: ReportService,
+    private service: MasterReportService,
     private facilityMasterService: FacilityMasterService,
     private router: Router,
     private dataService: DataService,

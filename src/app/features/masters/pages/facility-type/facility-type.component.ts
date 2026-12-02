@@ -1,6 +1,6 @@
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { DxDataGridComponent } from 'devextreme-angular';
-import { ReportService } from 'src/app/services/Report-data.service';
+import { MasterReportService } from 'src/app/features/masters/services/master-report.service';
 import { NotificationService } from 'src/app/services/notification.service';
 import { DataService } from 'src/app/services';
 import {
@@ -13,7 +13,7 @@ import { FacilityMasterService } from 'src/app/features/masters/services/facilit
   selector: 'app-facility-type',
   templateUrl: './facility-type.component.html',
   styleUrls: ['./facility-type.component.scss'],
-  providers: [DataService, ReportService],
+  providers: [DataService, MasterReportService],
 })
 export class FacilityTypeComponent {
   @ViewChild(DxDataGridComponent, { static: true })
@@ -52,7 +52,7 @@ export class FacilityTypeComponent {
   };
 
   constructor(
-    private service: ReportService,
+    private service: MasterReportService,
     private facilityMasterService: FacilityMasterService,
     private router: Router,
     private dataService: DataService,

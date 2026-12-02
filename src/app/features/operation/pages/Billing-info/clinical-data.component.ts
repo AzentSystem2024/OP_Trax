@@ -6,7 +6,7 @@ import {
 } from '@angular/core';
 import { confirm } from 'devextreme/ui/dialog';
 import { DxDataGridComponent } from 'devextreme-angular';
-import { ReportService } from 'src/app/services/Report-data.service';
+import { ReportParametersService } from 'src/app/features/reports/services/report-parameters.service';
 import DataSource from 'devextreme/data/data_source';
 import { Router, ActivatedRoute } from '@angular/router';
 import { DataService } from 'src/app/services';
@@ -26,7 +26,7 @@ import { MasterLookupService } from 'src/app/features/masters/services/master-lo
   selector: 'app-clinical-data',
   templateUrl: './clinical-data.component.html',
   styleUrls: ['./clinical-data.component.scss'],
-  providers: [ReportService, DataService, OperationReportService, DatePipe],
+  providers: [DataService, OperationReportService, DatePipe],
 })
 export class ClinicalDataComponent implements OnInit, OnDestroy {
   @ViewChild(DxDataGridComponent, { static: true })
@@ -110,7 +110,7 @@ export class ClinicalDataComponent implements OnInit, OnDestroy {
   multiProcessSubscription?: any;
 
   constructor(
-    private service: ReportService,
+    private reportParametersService: ReportParametersService,
     private dataService: DataService,
     private operationService: OperationReportService,
     private datePipe: DatePipe,
@@ -133,7 +133,7 @@ export class ClinicalDataComponent implements OnInit, OnDestroy {
       this.years.push(year);
     }
     //=============month field datasource============
-    this.monthDataSource = this.service.getMonths();
+    this.monthDataSource = this.reportParametersService.getMonths();
   }
 
   async ngOnInit() {
@@ -524,7 +524,7 @@ export class ClinicalDataComponent implements OnInit, OnDestroy {
   //===== Export data ============
   onExporting(event: any) {
     const fileName = 'clinical_data';
-    this.service.exportDataGrid(event, fileName);
+    this.operationService.exportDataGrid(event, fileName);
   }
 
   displayFacility = (item: any) => {

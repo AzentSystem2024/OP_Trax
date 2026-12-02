@@ -1,6 +1,6 @@
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { DxDataGridComponent } from 'devextreme-angular';
-import { ReportService } from 'src/app/services/Report-data.service';
+import { MasterReportService } from 'src/app/features/masters/services/master-report.service';
 import { CptTypeNewFormComponent } from '../cpt-master/pop-up-pages/cpt-type-new-form/cpt-type-new-form.component';
 import DataSource from 'devextreme/data/data_source';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -11,7 +11,7 @@ import { CptMasterService } from 'src/app/features/masters/services/cpt-master.s
   selector: 'app-cpt-type',
   templateUrl: './cpt-type.component.html',
   styleUrls: ['./cpt-type.component.scss'],
-  providers: [ReportService, DataService],
+  providers: [MasterReportService, DataService],
 })
 export class CPTTypeComponent {
   @ViewChild(DxDataGridComponent, { static: true })
@@ -51,7 +51,7 @@ export class CPTTypeComponent {
   };
 
   constructor(
-    private service: ReportService,
+    private service: MasterReportService,
     private cptMasterService: CptMasterService,
     private router: Router,
     private dataService: DataService,

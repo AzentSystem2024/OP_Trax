@@ -36,7 +36,7 @@ import {
   DxLoadPanelModule,
 } from 'devextreme-angular';
 import { FormPopupModule } from 'src/app/components';
-import { ReportService } from 'src/app/services/Report-data.service';
+import { ReportParametersService } from 'src/app/features/reports/services/report-parameters.service';
 import { ReportEngineService } from '../../../system/pages/Report-Email-Schedule/pop-up-pages/REPORT PAGES/report-engine.service';
 import DataSource from 'devextreme/data/data_source';
 import { Router, ActivatedRoute } from '@angular/router';
@@ -62,7 +62,6 @@ import { MasterLookupService } from 'src/app/features/masters/services/master-lo
   templateUrl: './grouping-details-report.component.html',
   styleUrl: './grouping-details-report.component.scss',
   providers: [
-    ReportService,
     ReportEngineService,
     DatePipe,
     DataService,
@@ -164,7 +163,7 @@ export class GroupingDetailsReportComponent implements OnInit {
   menuPrevilage: any;
 
   constructor(
-    private service: ReportService,
+    private reportParametersService: ReportParametersService,
     private router: Router,
     private reportengine: ReportEngineService,
     private datePipe: DatePipe,
@@ -189,7 +188,7 @@ export class GroupingDetailsReportComponent implements OnInit {
       this.years.push(year);
     }
     //=============month field datasource============
-    this.monthDataSource = this.service.getMonths();
+    this.monthDataSource = this.reportParametersService.getMonths();
     this.get_searchParameters_Dropdown_Values();
 
     this.activatedRoute.url.subscribe((segments) => {
@@ -695,7 +694,7 @@ export class GroupingDetailsReportComponent implements OnInit {
   // ================Exporting Function===================
   onExporting(event: any) {
     const fileName = 'ADOC Grouping Details';
-    this.service.exportDataGrid(event, fileName);
+    this.groupingReportService.exportDataGrid(event, fileName);
   }
 
   displayFacility = (item: any) => {

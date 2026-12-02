@@ -17,13 +17,13 @@ import { ContactPanelComponent } from 'src/app/components/library/contact-panel/
 import { DepartmentNewFormComponent } from './pop-up-pages/department-new-form/department-new-form.component';
 import { DepartmentEditFormComponent } from './pop-up-pages/department-edit-form/department-edit-form.component';
 import { Router, ActivatedRoute } from '@angular/router';
-import { ReportService } from 'src/app/services/Report-data.service';
+import { MasterReportService } from 'src/app/features/masters/services/master-report.service';
 import { DepartmentMasterService } from 'src/app/features/masters/services/department-master.service';
 import { MasterLookupService } from 'src/app/features/masters/services/master-lookup.service';
 @Component({
   templateUrl: './department-list.component.html',
   styleUrls: ['./department-list.component.scss'],
-  providers: [DataService, ReportService],
+  providers: [DataService, MasterReportService],
 })
 export class DepartmentListComponent  {
   @ViewChild(DxDataGridComponent, { static: true })
@@ -77,7 +77,7 @@ export class DepartmentListComponent  {
     private departmentMasterService: DepartmentMasterService, private masterLookupService: MasterLookupService,
     private router: Router,
     private route: ActivatedRoute,
-    private reportservice: ReportService,
+    private reportservice: MasterReportService,
     private dataService: DataService, private notificationService: NotificationService
   ) {
     this.getDenial_DropDown();

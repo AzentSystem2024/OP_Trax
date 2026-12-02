@@ -3,7 +3,7 @@ import { ActivatedRoute } from '@angular/router';
 import { DxDataGridComponent, DxFormComponent } from 'devextreme-angular';
 import { NotificationService } from 'src/app/services/notification.service';
 import { DataService } from 'src/app/services';
-import { ReportService } from 'src/app/services/Report-data.service';
+import { MasterReportService } from 'src/app/features/masters/services/master-report.service';
 import { DataSource } from 'devextreme/common/data';
 import validationEngine from 'devextreme/ui/validation_engine';
 import { IcdRulesService } from 'src/app/features/masters/services/icd-rules.service';
@@ -13,7 +13,7 @@ import { MasterLookupService } from 'src/app/features/masters/services/master-lo
   selector: 'app-icd-adoc-mapping',
   templateUrl: './icd-adoc-mapping.component.html',
   styleUrls: ['./icd-adoc-mapping.component.scss'],
-  providers: [ReportService, DataService],
+  providers: [MasterReportService, DataService],
 })
 export class IcdAdocMappingComponent implements OnInit {
   @ViewChild(DxDataGridComponent, { static: true })
@@ -90,7 +90,7 @@ export class IcdAdocMappingComponent implements OnInit {
   isFilterApplied: boolean = false;
 
   constructor(
-    private service: ReportService,
+    private service: MasterReportService,
     private icdRulesService: IcdRulesService,
     private route: ActivatedRoute,
     private dataService: DataService,

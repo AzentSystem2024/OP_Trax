@@ -16,13 +16,13 @@ import { jsPDF } from 'jspdf';
 import { SubDepartmentNewFormComponent } from '../../../../pages/POP-UP_PAGES/sub-department-new-form/sub-department-new-form.component';
 import { SubDepartmentEditFormComponent } from './pop-up-pages/sub-department-edit-form/sub-department-edit-form.component';
 import { Router, ActivatedRoute } from '@angular/router';
-import { ReportService } from 'src/app/services/Report-data.service';
+import { MasterReportService } from 'src/app/features/masters/services/master-report.service';
 import { DepartmentMasterService } from 'src/app/features/masters/services/department-master.service';
 import { MasterLookupService } from 'src/app/features/masters/services/master-lookup.service';
 @Component({
   templateUrl: './sub-department-list.component.html',
   styleUrls: ['./sub-department-list.component.scss'],
-  providers: [DataService, ReportService],
+  providers: [DataService, MasterReportService],
 })
 export class SubDepartmentListComponent  {
   @ViewChild(DxDataGridComponent, { static: true })
@@ -76,7 +76,7 @@ export class SubDepartmentListComponent  {
     private departmentMasterService: DepartmentMasterService, private masterLookupService: MasterLookupService,
     private router: Router,
     private route: ActivatedRoute,
-    private reportservice: ReportService,
+    private reportservice: MasterReportService,
     private dataService: DataService, private notificationService: NotificationService
   ) {
     this.route.url.subscribe((segments) => {
