@@ -1,27 +1,12 @@
-import { CommonModule } from '@angular/common';
 import {
   Component,
   ElementRef,
   EventEmitter,
-  NgModule,
   OnInit,
   Output,
   ViewChild,
 } from '@angular/core';
-import { BrowserModule } from '@angular/platform-browser';
-import {
-  DxButtonModule,
-  DxDataGridComponent,
-  DxDataGridModule,
-  DxLoadPanelModule,
-  DxProgressBarModule,
-  DxRadioGroupModule,
-  DxSelectBoxModule,
-  DxTemplateModule,
-  DxTextBoxModule,
-  DxTooltipModule,
-  DxValidatorModule,
-} from 'devextreme-angular';
+import { DxDataGridComponent } from 'devextreme-angular';
 import { ChangeDetectorRef } from '@angular/core';
 import * as XLSX from 'xlsx';
 import { Router } from '@angular/router';
@@ -474,7 +459,7 @@ export class ImportMasterDataFormComponent implements OnInit {
 
     this.gridData.forEach((row) => {
       this.columns.forEach((col) => {
-        if (col.validationRules?.some((rule) => rule.type === 'required')) {
+        if (col.validationRules?.some((rule: any) => rule.type === 'required')) {
           if (!row[col.dataField]) {
             console.error(`Missing data for mandatory field: ${col.dataField}`);
             isAnyFieldMissing = true; // Set flag to true if any mandatory field is missing
@@ -778,23 +763,3 @@ export class ImportMasterDataFormComponent implements OnInit {
     }
   }
 }
-@NgModule({
-  imports: [
-    CommonModule,
-    DxSelectBoxModule,
-    DxTemplateModule,
-    DxTextBoxModule,
-    DxButtonModule,
-    DxDataGridModule,
-    DxValidatorModule,
-    DxProgressBarModule,
-    BrowserModule,
-    DxTooltipModule,
-    DxRadioGroupModule,
-    DxLoadPanelModule,
-  ],
-  providers: [],
-  declarations: [ImportMasterDataFormComponent],
-  exports: [ImportMasterDataFormComponent],
-})
-export class ImportMasterDataFormModule {}

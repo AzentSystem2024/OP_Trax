@@ -1,22 +1,9 @@
-import { CommonModule } from '@angular/common';
 import {
   Component,
   Input,
-  NgModule,
   OnChanges,
   SimpleChanges,
 } from '@angular/core';
-import { BrowserModule } from '@angular/platform-browser';
-import {
-  DxButtonModule,
-  DxDataGridModule,
-  DxLoadPanelModule,
-  DxProgressBarModule,
-  DxTemplateModule,
-  DxTextBoxModule,
-  DxTooltipModule,
-  DxValidatorModule,
-} from 'devextreme-angular';
 import DataSource from 'devextreme/data/data_source';
 import { MasterImportService } from 'src/app/features/masters/services/master-import.service';
 
@@ -123,21 +110,3 @@ export class ViewImportedMasterDataFormComponent implements OnChanges {
     }
   }
 }
-@NgModule({
-  imports: [
-    CommonModule,
-    DxTemplateModule,
-    DxTextBoxModule,
-    DxButtonModule,
-    DxDataGridModule,
-    DxValidatorModule,
-    DxProgressBarModule,
-    BrowserModule,
-    DxTooltipModule,
-    DxLoadPanelModule,
-  ],
-  providers: [],
-  declarations: [ViewImportedMasterDataFormComponent],
-  exports: [ViewImportedMasterDataFormComponent],
-})
-export class ViewImportedMasterDataFormModule {}

@@ -60,14 +60,12 @@ import { FacilityTypeComponent } from './pages/facility-type/facility-type.compo
 import { FacilityTypeNewFormModule } from './pages/facility/pop-up-pages/facility-type-new-form/facility-type-new-form.component';
 import { IcdAdocMappingComponent } from './pages/icd-adoc-mapping/icd-adoc-mapping.component';
 import { ImportMasterDataComponent } from './pages/import-master-data/import-master-data.component';
-import { ImportMasterDataFormModule } from '../../pages/POP-UP_PAGES/import-master-data-form/import-master-data-form.component';
-import { ViewImportedMasterDataFormModule } from '../../pages/POP-UP_PAGES/view-imported-master-data-form/view-imported-master-data-form.component';
+import { PopupsModule } from '../../pages/POP-UP_PAGES/popups.module';
 import { InsuranceMasterComponent } from './pages/insurance-master/insurance-master.component';
 import { InsuranceNewFormModule } from './pages/insurance-master/pop-up-messages/insurance-new-form/insurance-new-form.component';
 import { SpecialityComponent } from './pages/speciality/speciality.component';
 import { SpecialityNewFormModule } from './pages/speciality/pop-up-pages/speciality-new-form/speciality-new-form.component';
 import { SubDepartmentListComponent } from './pages/Sub-department/sub-department-list.component';
-import { SubDepartmentNewFormModule } from '../../pages/POP-UP_PAGES/sub-department-new-form/sub-department-new-form.component';
 import { SubDepartmentEditFormModule } from './pages/Sub-department/pop-up-pages/sub-department-edit-form/sub-department-edit-form.component';
 import { UserComponent } from './pages/user/user.component';
 import { UserNewFormModule } from './pages/user/pop-up-pages/user-new-form/user-new-form.component';
@@ -114,11 +112,9 @@ import { UserLevelNewFormModule } from './pages/Sub-department/pop-up-pages/user
     DxRadioGroupModule,
     FacilityRegionNewFormModule,
     FacilityTypeNewFormModule,
-    ImportMasterDataFormModule,
-    ViewImportedMasterDataFormModule,
+    PopupsModule,
     InsuranceNewFormModule,
     SpecialityNewFormModule,
-    SubDepartmentNewFormModule,
     SubDepartmentEditFormModule,
     UserNewFormModule,
     UserEditFormModule,

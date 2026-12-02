@@ -28,7 +28,6 @@ import {
   imports: [
     CommonModule,
     HomeRoutingModule,
-
     // DevExtreme modules
     DxButtonModule,
     DxChartModule,
