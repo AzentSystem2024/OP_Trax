@@ -24,6 +24,7 @@ import { Workbook } from 'exceljs';
 import { exportDataGrid } from 'devextreme/excel_exporter';
 import { saveAs } from 'file-saver';
 import { AuthService, DataService } from 'src/app/services';
+import { MasterLookupService } from 'src/app/features/masters/services/master-lookup.service';
 import { firstValueFrom } from 'rxjs';
 import { AdocClassChangePopupModule } from '../adoc-class-change-popup/adoc-class-change-popup.component';
 import { NotificationService } from 'src/app/services/notification.service';
@@ -69,6 +70,7 @@ export class AdocDetailPopupComponent implements OnInit, OnChanges {
     private operationService: OperationReportService,
     private adocMasterService: AdocMasterService,
     private dataService: DataService,
+    private masterLookupService: MasterLookupService,
     private authService: AuthService,
     private notificationService: NotificationService,
   ) {
@@ -100,7 +102,7 @@ export class AdocDetailPopupComponent implements OnInit, OnChanges {
   async get_ADOC_GROUP_Dropdown(): Promise<void> {
     try {
       const response: any = await firstValueFrom(
-        this.dataService.Get_GropDown('ADOC_GROUP'),
+        this.masterLookupService.Get_GropDown('ADOC_GROUP'),
       );
       if (response) {
         this.ADOC_Category_List = response;

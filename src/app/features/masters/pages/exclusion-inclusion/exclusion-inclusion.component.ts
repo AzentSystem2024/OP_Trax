@@ -18,6 +18,7 @@ import { ActivatedRoute } from '@angular/router';
 import { NotificationService } from 'src/app/services/notification.service';
 import { IcdRulesService } from 'src/app/features/masters/services/icd-rules.service';
 import { ClinicianMasterService } from 'src/app/features/masters/services/clinician-master.service';
+import { MasterLookupService } from 'src/app/features/masters/services/master-lookup.service';
 
 @Component({
   selector: 'app-exclusion-inclusion',
@@ -103,10 +104,11 @@ export class ExclusionInclusionComponent {
   constructor(
     private icdRulesService: IcdRulesService, private clinicianMasterService: ClinicianMasterService,
     private dataService: DataService,
+    private masterLookupService: MasterLookupService,
     private route: ActivatedRoute,
     private notificationService: NotificationService,
   ) {
-    this.dataService.Get_GropDown('SPECIALITY').subscribe((res: any) => {
+    this.masterLookupService.Get_GropDown('SPECIALITY').subscribe((res: any) => {
       this.specialityList = res || [];
     });
     this.clinicianMasterService.get_Clinian_Table_Data().subscribe((res: any) => {
@@ -122,11 +124,11 @@ export class ExclusionInclusionComponent {
       });
     });
 
-    this.dataService.Get_GropDown('ADOC_APPLICATION').subscribe((res: any) => {
+    this.masterLookupService.Get_GropDown('ADOC_APPLICATION').subscribe((res: any) => {
       this.adocRuleList = res.data || res || [];
     });
 
-    this.dataService
+    this.masterLookupService
       .Get_GropDown('ADOC_CLASS_EXCINCL')
       .subscribe((res: any) => {
         this.adocClassList = res;

@@ -15,6 +15,7 @@ import { NotificationService } from 'src/app/services/notification.service';
 import { DataService } from 'src/app/services';
 import { ActivatedRoute } from '@angular/router';
 import { IcdRulesService } from 'src/app/features/masters/services/icd-rules.service';
+import { MasterLookupService } from 'src/app/features/masters/services/master-lookup.service';
 
 @Component({
   selector: 'app-custom-rules',
@@ -84,12 +85,13 @@ export class CustomRulesComponent {
   constructor(
     private icdRulesService: IcdRulesService,
     private dataService: DataService,
+    private masterLookupService: MasterLookupService,
     private route: ActivatedRoute, private notificationService: NotificationService
   ) {
-    this.dataService.Get_GropDown('CPT_CODE').subscribe((res: any) => {
+    this.masterLookupService.Get_GropDown('CPT_CODE').subscribe((res: any) => {
       this.cptCodeList = res || [];
     });
-    this.dataService.Get_GropDown('SPECIALITY').subscribe((res: any) => {
+    this.masterLookupService.Get_GropDown('SPECIALITY').subscribe((res: any) => {
       this.specialityList = res || [];
     });
 

@@ -54,6 +54,8 @@ import {
 import { AdocDetailPopupModule } from '../../../masters/pages/adoc-class/pop-up-pages/adoc-detail-popup/adoc-detail-popup.component';
 import { Subscription } from 'rxjs';
 import { CptMasterService } from 'src/app/features/masters/services/cpt-master.service';
+import { FacilityMasterService } from 'src/app/features/masters/services/facility-master.service';
+import { MasterLookupService } from 'src/app/features/masters/services/master-lookup.service';
 
 @Component({
   selector: 'app-grouping-details-report',
@@ -173,6 +175,8 @@ export class GroupingDetailsReportComponent implements OnInit {
     private groupingReportService: GroupingDetailsReportService,
     private authService: AuthService,
     private dataService: DataService,
+    private facilityMasterService: FacilityMasterService,
+    private masterLookupService: MasterLookupService,
     private activatedRoute: ActivatedRoute, private notificationService: NotificationService
   ) {
     // this.loadingVisible = true;
@@ -213,13 +217,13 @@ export class GroupingDetailsReportComponent implements OnInit {
   }
 
   loadReceiverData() {
-    this.dataService.Get_GropDown('RECEIVER').subscribe((response: any) => {
+    this.masterLookupService.Get_GropDown('RECEIVER').subscribe((response: any) => {
       this.receiverListDataSource = response;
     });
   }
 
   loadPayerData() {
-    this.dataService.Get_GropDown('Payer').subscribe((response: any) => {
+    this.masterLookupService.Get_GropDown('Payer').subscribe((response: any) => {
       this.payerListDataSource = response;
     });
   }
@@ -313,7 +317,7 @@ export class GroupingDetailsReportComponent implements OnInit {
   //============Get search parameters dropdown values=======
   get_searchParameters_Dropdown_Values() {
     this.loadingVisible = true;
-    this.dataService.Get_User_Facility_List_Data().subscribe({
+    this.facilityMasterService.Get_User_Facility_List_Data().subscribe({
       next: (response: any) => {
         if (response.flag == '1') {
           this.Facility_DataSource = response.data;

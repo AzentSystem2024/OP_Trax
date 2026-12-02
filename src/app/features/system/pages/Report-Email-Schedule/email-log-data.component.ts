@@ -17,18 +17,17 @@ import {
 import { ReportParametersService } from 'src/app/features/reports/services/report-parameters.service';
 import DataSource from 'devextreme/data/data_source';
 import { NotificationService } from 'src/app/services/notification.service';
-import { DataService } from 'src/app/services';
 import CustomStore from 'devextreme/data/custom_store';
 import { DxDataGridTypes } from 'devextreme-angular/ui/data-grid';
 import { FacilityMasterService } from 'src/app/features/masters/services/facility-master.service';
 import { UserMasterService } from 'src/app/features/masters/services/user-master.service';
 import { MasterLookupService } from 'src/app/features/masters/services/master-lookup.service';
+import { EmailSchedulerService } from 'src/app/features/system/services/email-scheduler.service';
 
 @Component({
   selector: 'app-email-log-data',
   templateUrl: './email-log-data.component.html',
   styleUrls: ['./email-log-data.component.scss'],
-  providers: [DataService],
 })
 export class EmailLogDataComponent {
   @ViewChild(DxDataGridComponent, { static: true })
@@ -37,7 +36,7 @@ export class EmailLogDataComponent {
   dataSource = new DataSource<any>({
     load: () =>
       new Promise((resolve, reject) => {
-        this.dataService.get_email_Log_data().subscribe({
+        this.emailSchedulerService.get_email_Log_data().subscribe({
           next: (response: any) => {
             resolve(response.data);
             this.update_Columns();
@@ -90,7 +89,8 @@ export class EmailLogDataComponent {
   constructor(
     private facilityMasterService: FacilityMasterService, private userMasterService: UserMasterService, private masterLookupService: MasterLookupService,
     private reportParametersService: ReportParametersService,
-    private dataService: DataService, private notificationService: NotificationService
+    private emailSchedulerService: EmailSchedulerService,
+    private notificationService: NotificationService
   ) {
     this.get_filter_dropdownValues();
     this.get_dropdown_Datasource();
@@ -261,7 +261,7 @@ export class EmailLogDataComponent {
       datePeriod: this.newDatePeriodValue,
       userEmailID: this.newUserIDValue.join(','),
     };
-    this.dataService
+    this.emailSchedulerService
       .insert_Email_alert_Data(this.formData)
       .subscribe((response: any) => {
         if (response.Flag === 1) {
@@ -281,7 +281,7 @@ export class EmailLogDataComponent {
   //==================Edit Save Button============================
   On_Update_Log_Data() {
     const formdata = this.selectedRowData;
-    this.dataService
+    this.emailSchedulerService
       .update_Email_alert_Data(formdata)
       .subscribe((response: any) => {
         if (response.Flag === 1) {

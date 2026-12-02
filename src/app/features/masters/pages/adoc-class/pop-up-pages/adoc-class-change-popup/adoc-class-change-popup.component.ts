@@ -21,7 +21,7 @@ import {
   DxFormComponent,
 } from 'devextreme-angular';
 import { AuthService } from 'src/app/services/auth.service';
-import { DataService } from 'src/app/services/data.service';
+import { MasterLookupService } from 'src/app/features/masters/services/master-lookup.service';
 import { OperationReportService } from 'src/app/features/reports/services/operation-report.service';
 import validationEngine from 'devextreme/ui/validation_engine';
 import { NotificationService } from 'src/app/services/notification.service';
@@ -48,14 +48,14 @@ export class AdocClassChangePopupComponent implements OnChanges, OnInit {
 
   constructor(
     private adocMasterService: AdocMasterService,
-    private dataService: DataService,
+    private masterLookupService: MasterLookupService,
     private operationService: OperationReportService,
     private authService: AuthService,
     private notificationService: NotificationService,
   ) {}
 
   ngOnInit(): void {
-    this.dataService.Get_GropDown('ADOC_CLASS').subscribe((res: any) => {
+    this.masterLookupService.Get_GropDown('ADOC_CLASS').subscribe((res: any) => {
       if (res) {
         this.adocClassList = res;
       }

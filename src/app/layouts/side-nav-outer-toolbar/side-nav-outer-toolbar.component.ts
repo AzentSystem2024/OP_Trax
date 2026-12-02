@@ -11,7 +11,7 @@ import { DxScrollViewComponent } from 'devextreme-angular/ui/scroll-view';
 import { CommonModule } from '@angular/common';
 
 import { Router, RouterModule, NavigationEnd, Event } from '@angular/router';
-import { ScreenService, AppInfoService, DataService } from '../../services';
+import { ScreenService, AppInfoService, ActivityService } from '../../services';
 import {
   SideNavigationMenuModule,
   AppHeaderModule,
@@ -34,7 +34,7 @@ import { ReuseStrategyService } from 'src/app/reuse-strategy.service';
   selector: 'app-side-nav-outer-toolbar',
   templateUrl: './side-nav-outer-toolbar.component.html',
   styleUrls: ['./side-nav-outer-toolbar.component.scss'],
-  providers: [DataService, CustomReuseStrategy],
+  providers: [CustomReuseStrategy],
 })
 export class SideNavOuterToolbarComponent implements OnInit, OnDestroy {
   @ViewChild(DxScrollViewComponent, { static: true })
@@ -59,7 +59,7 @@ export class SideNavOuterToolbarComponent implements OnInit, OnDestroy {
     private router: Router,
     public appInfo: AppInfoService,
     private inactiveservice: InactivityService,
-    private dataService: DataService,
+    private activityService: ActivityService,
     private customReuseStrategy: CustomReuseStrategy,
     private reuseStrategyService: ReuseStrategyService,
   ) {
@@ -143,7 +143,7 @@ export class SideNavOuterToolbarComponent implements OnInit, OnDestroy {
     const pointerEvent = event.event;
 
     if (path) {
-      this.dataService.set_pageLoading_And_Closing_Log(0, path).subscribe();
+      this.activityService.set_pageLoading_And_Closing_Log(0, path).subscribe();
 
       const tabExists = this.tabs.some((tab) => tab.path === path);
       if (!tabExists) {
@@ -215,7 +215,7 @@ export class SideNavOuterToolbarComponent implements OnInit, OnDestroy {
         this.tabs.splice(index, 1);
         // Remove from reuse cache
         this.customReuseStrategy.removeStoredComponent(tab.path);
-        this.dataService
+        this.activityService
           .set_pageLoading_And_Closing_Log(10, tab.path)
           .subscribe();
         // Only update selected tab and navigation if current tab was closed

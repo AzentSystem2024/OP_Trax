@@ -20,7 +20,6 @@ import {
 } from 'devextreme-angular';
 import { FormTextboxModule } from 'src/app/components';
 import { firstValueFrom } from 'rxjs';
-import { DataService } from 'src/app/services';
 import { MasterLookupService } from 'src/app/features/masters/services/master-lookup.service';
 
 @Component({
@@ -51,7 +50,6 @@ export class CptMasterNewFormComponent implements OnInit {
 
   constructor(
     private masterLookupService: MasterLookupService,
-    private dataService: DataService,
   ) {}
 
   getNewCptMasterData = () => ({
@@ -101,7 +99,7 @@ export class CptMasterNewFormComponent implements OnInit {
 
   async getSpecialityDropdown(): Promise<void> {
     const response: any = await firstValueFrom(
-      this.dataService.Get_GropDown('CPT_SPECIALITY'),
+      this.masterLookupService.Get_GropDown('CPT_SPECIALITY'),
     );
 
     this.specialityDataSource = response || [];
@@ -117,7 +115,7 @@ export class CptMasterNewFormComponent implements OnInit {
 
   async get_ADOC_GROUP_Dropdown(): Promise<void> {
     const response: any = await firstValueFrom(
-      this.dataService.Get_GropDown('ADOC_GROUP'),
+      this.masterLookupService.Get_GropDown('ADOC_GROUP'),
     );
 
     this.ADOCgroupDataSource = response || [];
@@ -125,7 +123,7 @@ export class CptMasterNewFormComponent implements OnInit {
 
   async get_ADOC_CLASS_Dropdown(): Promise<void> {
     const response: any = await firstValueFrom(
-      this.dataService.Get_GropDown('ADOC_CLASS'),
+      this.masterLookupService.Get_GropDown('ADOC_CLASS'),
     );
 
     this.allADOCClassDataSource = response || [];
@@ -134,7 +132,7 @@ export class CptMasterNewFormComponent implements OnInit {
 
   async get_ADOC_Application_Dropdown(): Promise<void> {
     const response: any = await firstValueFrom(
-      this.dataService.Get_GropDown('ADOC_APPLICATION'),
+      this.masterLookupService.Get_GropDown('ADOC_APPLICATION'),
     );
 
     this.ADOCApplicationDataSource = response || [];

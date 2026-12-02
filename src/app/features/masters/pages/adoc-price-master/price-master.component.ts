@@ -9,6 +9,7 @@ import { ReportService } from 'src/app/services/Report-data.service';
 import { DataSource } from 'devextreme/common/data';
 import { MasterLookupService } from 'src/app/features/masters/services/master-lookup.service';
 import { AdocMasterService } from 'src/app/features/masters/services/adoc-master.service';
+import { FacilityMasterService } from 'src/app/features/masters/services/facility-master.service';
 
 @Component({
   selector: 'app-adoc-price-master',
@@ -65,7 +66,9 @@ export class AdocPriceMasterComponent implements AfterViewInit {
   isPopupFilterRowVisible: boolean = false;
 
   constructor(
-    private masterLookupService: MasterLookupService, private adocMasterService: AdocMasterService,
+    private masterLookupService: MasterLookupService,
+    private adocMasterService: AdocMasterService,
+    private facilityMasterService: FacilityMasterService,
     private service: ReportService,
     private route: ActivatedRoute,
     private dataService: DataService,
@@ -220,7 +223,7 @@ export class AdocPriceMasterComponent implements AfterViewInit {
 
   loadLookups() {
     this.showLoading('Loading Facility List...');
-    this.dataService.get_UserWise_FacilityList_Data().subscribe({
+    this.facilityMasterService.get_UserWise_FacilityList_Data().subscribe({
       next: (response: any) => {
         this.facilityList = response.facilityDetails || [];
 

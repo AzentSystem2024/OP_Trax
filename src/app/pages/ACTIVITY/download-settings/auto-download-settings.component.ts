@@ -25,6 +25,8 @@ import { NotificationService } from 'src/app/services/notification.service';
 import { DataService } from 'src/app/services';
 import { DxTreeListTypes } from 'devextreme-angular/ui/tree-list';
 import { ActivatedRoute } from '@angular/router';
+import { FacilityMasterService } from 'src/app/features/masters/services/facility-master.service';
+import { DownloadSettingsService } from 'src/app/services/download-settings.service';
 
 @Component({
   selector: 'app-auto-download-settings',
@@ -75,7 +77,13 @@ export class AutoDownloadSettingsComponent {
   InstanceCount: number = 0;
   menuPrevilage:any;
 
-  constructor(private dataService: DataService, private route: ActivatedRoute, private notificationService: NotificationService) {
+  constructor(
+    private dataService: DataService,
+    private facilityMasterService: FacilityMasterService,
+    private downloadSettingsService: DownloadSettingsService,
+    private route: ActivatedRoute,
+    private notificationService: NotificationService,
+  ) {
     this.route.url.subscribe((segments) => {
       const fullUrl = segments.map((s) => s.path).join('/');
       console.log(fullUrl);
@@ -90,7 +98,7 @@ export class AutoDownloadSettingsComponent {
   allowAdding:any =  false;
 
   get_Facility_List() {
-    this.dataService
+    this.facilityMasterService
       .get_UserWise_FacilityList_Data()
       .subscribe((response: any) => {
         this.FacilityDataSource = response.facilityDetails;
@@ -104,7 +112,7 @@ export class AutoDownloadSettingsComponent {
 
   //===============fetch settings annd instance data from API==============
   get_settingsData_List() {
-    this.dataService
+    this.downloadSettingsService
       .get_AutoDownload_Instance_Settings()
       .subscribe((response: any) => {
         const { Settings: settingsData, InstanceFacility } = response;
@@ -403,7 +411,7 @@ export class AutoDownloadSettingsComponent {
       download_instance: downloadInstance,
     };
 
-    this.dataService.autoDownload_Instance_Settings_insert(finalData).subscribe(
+    this.downloadSettingsService.autoDownload_Instance_Settings_insert(finalData).subscribe(
       (response) => {
         this.notificationService.showNotification('Download settings saved successfully', 'success');
       },

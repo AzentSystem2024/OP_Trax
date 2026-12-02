@@ -23,6 +23,8 @@ import { DataService } from 'src/app/services';
 import { OperationReportService } from '../../../reports/services/operation-report.service';
 import { NotificationService } from 'src/app/services/notification.service';
 import { InactivityService } from 'src/app/services/inactivity.service';
+import { FacilityMasterService } from 'src/app/features/masters/services/facility-master.service';
+import { MasterLookupService } from 'src/app/features/masters/services/master-lookup.service';
 
 @Component({
   selector: 'app-xml-upload',
@@ -157,6 +159,8 @@ export class XmlUploadComponent implements OnInit {
     private notificationService: NotificationService,
     private inactivityService: InactivityService,
     private activatedRoute: ActivatedRoute,
+    private facilityMasterService: FacilityMasterService,
+    private masterLookupService: MasterLookupService,
   ) {
     this.activatedRoute.url.subscribe((segments) => {
       const fullUrl = segments.map((s) => s.path).join('/');
@@ -279,7 +283,7 @@ export class XmlUploadComponent implements OnInit {
   async loadFacilityData(): Promise<void> {
     try {
       const res: any = await firstValueFrom(
-        this.dataService.Get_User_Facility_List_Data(),
+        this.facilityMasterService.Get_User_Facility_List_Data(),
       );
       this.facilityListDataSource = res?.data ?? [];
 
@@ -294,7 +298,7 @@ export class XmlUploadComponent implements OnInit {
   }
 
   loadReceiverData() {
-    this.dataService.Get_GropDown('RECEIVER').subscribe((response: any) => {
+    this.masterLookupService.Get_GropDown('RECEIVER').subscribe((response: any) => {
       this.receiverListDataSource = response;
     });
   }

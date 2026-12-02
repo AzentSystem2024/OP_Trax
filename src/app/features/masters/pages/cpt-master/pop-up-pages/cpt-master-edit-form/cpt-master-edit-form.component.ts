@@ -26,7 +26,6 @@ import {
   DxLoadIndicatorModule,
 } from 'devextreme-angular';
 import { FormTextboxModule } from 'src/app/components';
-import { DataService } from 'src/app/services';
 import { firstValueFrom } from 'rxjs';
 import { MasterLookupService } from 'src/app/features/masters/services/master-lookup.service';
 
@@ -60,7 +59,6 @@ export class CptMasterEditFormComponent implements OnChanges, OnInit {
 
   constructor(
     private masterLookupService: MasterLookupService,
-    private dataService: DataService,
   ) {}
 
   getUpdateCptMasterData = () => ({
@@ -138,7 +136,7 @@ export class CptMasterEditFormComponent implements OnChanges, OnInit {
 
   async getSpecialityDropdown(): Promise<void> {
     const response: any = await firstValueFrom(
-      this.dataService.Get_GropDown('CPT_SPECIALITY'),
+      this.masterLookupService.Get_GropDown('CPT_SPECIALITY'),
     );
 
     this.specialityDataSource = response || [];
@@ -154,7 +152,7 @@ export class CptMasterEditFormComponent implements OnChanges, OnInit {
 
   async get_ADOC_GROUP_Dropdown(): Promise<void> {
     const response: any = await firstValueFrom(
-      this.dataService.Get_GropDown('ADOC_GROUP'),
+      this.masterLookupService.Get_GropDown('ADOC_GROUP'),
     );
 
     if (response) {
@@ -164,7 +162,7 @@ export class CptMasterEditFormComponent implements OnChanges, OnInit {
 
   async get_ADOC_CLASS_Dropdown(): Promise<void> {
     const response: any = await firstValueFrom(
-      this.dataService.Get_GropDown('ADOC_CLASS'),
+      this.masterLookupService.Get_GropDown('ADOC_CLASS'),
     );
 
     if (response) {
@@ -175,7 +173,7 @@ export class CptMasterEditFormComponent implements OnChanges, OnInit {
 
   async get_ADOC_Application_Dropdown(): Promise<void> {
     const response: any = await firstValueFrom(
-      this.dataService.Get_GropDown('ADOC_APPLICATION'),
+      this.masterLookupService.Get_GropDown('ADOC_APPLICATION'),
     );
 
     this.ADOCApplicationDataSource = response || [];

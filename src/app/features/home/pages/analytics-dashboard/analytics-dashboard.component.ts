@@ -20,6 +20,8 @@ import { ReportService } from 'src/app/services/Report-data.service';
 import html2canvas from 'html2canvas';
 import jsPDF from 'jspdf';
 import { FacilityMasterService } from 'src/app/features/masters/services/facility-master.service';
+import { HomeService } from 'src/app/features/home/services/home.service';
+import { MasterLookupService } from 'src/app/features/masters/services/master-lookup.service';
 @Component({
   templateUrl: './analytics-dashboard.component.html',
   styleUrls: ['./analytics-dashboard.component.scss'],
@@ -63,6 +65,8 @@ export class AnalyticsDashboardComponent {
     private dataService: DataService,
     private service: ReportService,
     private facilityMasterService: FacilityMasterService,
+    private homeService: HomeService,
+    private masterLookupService: MasterLookupService,
     private router: Router,
     private activatedRoute: ActivatedRoute, private notificationService: NotificationService
   ) {
@@ -104,7 +108,7 @@ export class AnalyticsDashboardComponent {
   }
 
   getPayerDropdown() {
-    this.dataService.Get_GropDown('Payer').subscribe({
+    this.masterLookupService.Get_GropDown('Payer').subscribe({
       next: (res: any) => {
         this.payerDataSource = res || [];
       },
@@ -115,7 +119,7 @@ export class AnalyticsDashboardComponent {
   }
 
   getReceiverDropdown() {
-    this.dataService.Get_GropDown('RECEIVER').subscribe({
+    this.masterLookupService.Get_GropDown('RECEIVER').subscribe({
       next: (res: any) => {
         this.receiverDataSource = res || [];
       },
@@ -234,7 +238,7 @@ export class AnalyticsDashboardComponent {
       PayerID: this.selectedPayer || '',
       ReceiverID: this.selectedReceiver || '',
     };
-    this.dataService.fetch_chart_data_List(inputData).subscribe({
+    this.homeService.fetch_chart_data_List(inputData).subscribe({
       next: (res: any) => {
         this.loadingVisible = false;
         if (res.flag === '1') {

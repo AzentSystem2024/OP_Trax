@@ -19,6 +19,8 @@ import {
 import { NotificationService } from 'src/app/services/notification.service';
 import { InactivityService } from 'src/app/services/inactivity.service';
 import { CptMasterService } from 'src/app/features/masters/services/cpt-master.service';
+import { FacilityMasterService } from 'src/app/features/masters/services/facility-master.service';
+import { MasterLookupService } from 'src/app/features/masters/services/master-lookup.service';
 
 @Component({
   selector: 'app-clinical-data',
@@ -116,6 +118,8 @@ export class ClinicalDataComponent implements OnInit, OnDestroy {
     private notificationService: NotificationService,
     private inactivityService: InactivityService,
     private activatedRoute: ActivatedRoute,
+    private facilityMasterService: FacilityMasterService,
+    private masterLookupService: MasterLookupService,
   ) {
     this.activatedRoute.url.subscribe((segments) => {
       const fullUrl = segments.map((s) => s.path).join('/');
@@ -189,7 +193,7 @@ export class ClinicalDataComponent implements OnInit, OnDestroy {
   async loadFacilityData(): Promise<void> {
     try {
       const res: any = await firstValueFrom(
-        this.dataService.Get_User_Facility_List_Data(),
+        this.facilityMasterService.Get_User_Facility_List_Data(),
       );
       this.facilityListDataSource = res?.data ?? [];
 
@@ -220,13 +224,13 @@ export class ClinicalDataComponent implements OnInit, OnDestroy {
   }
 
   loadReceiverData() {
-    this.dataService.Get_GropDown('RECEIVER').subscribe((response: any) => {
+    this.masterLookupService.Get_GropDown('RECEIVER').subscribe((response: any) => {
       this.receiverListDataSource = response;
     });
   }
 
   loadPayerData() {
-    this.dataService.Get_GropDown('Payer').subscribe((response: any) => {
+    this.masterLookupService.Get_GropDown('Payer').subscribe((response: any) => {
       this.payerListDataSource = response;
     });
   }

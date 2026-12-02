@@ -8,6 +8,7 @@ import { ReportService } from 'src/app/services/Report-data.service';
 import { firstValueFrom } from 'rxjs';
 import validationEngine from 'devextreme/ui/validation_engine';
 import { AdocMasterService } from 'src/app/features/masters/services/adoc-master.service';
+import { MasterLookupService } from 'src/app/features/masters/services/master-lookup.service';
 @Component({
   selector: 'app-adoc-class',
   templateUrl: './adoc-class.component.html',
@@ -70,6 +71,7 @@ export class ADOCClassComponent {
     private adocMasterService: AdocMasterService,
     private route: ActivatedRoute,
     private dataService: DataService,
+    private masterLookupService: MasterLookupService,
     private notificationService: NotificationService,
   ) {
     this.route.url.subscribe((segments) => {
@@ -95,7 +97,7 @@ export class ADOCClassComponent {
   async get_ADOC_GROUP_Dropdown(): Promise<void> {
     const dropdownType = 'ADOC_GROUP';
     const response: any = await firstValueFrom(
-      this.dataService.Get_GropDown(dropdownType),
+      this.masterLookupService.Get_GropDown(dropdownType),
     );
     if (response) {
       this.ADOC_Category_List = response;

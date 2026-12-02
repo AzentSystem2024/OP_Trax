@@ -31,10 +31,24 @@ export class FacilityMasterService {
       return this.http.post(Url, reqBody);
     }
   
-  Get_User_Facility_List_Data(id: any) {
+  Get_User_Facility_List_Data(
+    id: any = sessionStorage.getItem('UserID'),
+  ) {
       const url = `${this.BASE_URL}facility/getAllUserFacility?userID=${id}`;
       return this.http.post(url, {});
     }
+
+  get_Last_SyncDate_Details(facilityid: any) {
+    const url = `${this.BASE_URL}Facility/getLastTransactionDate`;
+    return this.http.post(url, { FacilityID: facilityid });
+  }
+
+  get_UserWise_FacilityList_Data() {
+    const userid = sessionStorage.getItem('UserID');
+    console.log(userid);
+    const url = `${this.BASE_URL}facility/facilitydetails`;
+    return this.http.post(url, { UserID: userid });
+  }
   
   //=====Update Facility data====
     update_facility_data(

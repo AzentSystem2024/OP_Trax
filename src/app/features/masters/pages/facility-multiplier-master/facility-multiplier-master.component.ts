@@ -251,7 +251,7 @@ export class FacilityMultiplierMasterComponent implements AfterViewInit {
   loadLookups() {
     this.showLoading('Data Loading...');
     this.loadDropdowns();
-    this.dataService.get_UserWise_FacilityList_Data().subscribe({
+    this.facilityMasterService.get_UserWise_FacilityList_Data().subscribe({
       next: (response: any) => {
         this.facilityList = response.facilityDetails || [];
 

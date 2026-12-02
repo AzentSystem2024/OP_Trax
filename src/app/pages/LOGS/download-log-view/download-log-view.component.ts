@@ -13,6 +13,7 @@ import {
 import { DxDropDownButtonModule } from 'devextreme-angular/ui/drop-down-button';
 import DataSource from 'devextreme/data/data_source';
 import { DataService } from 'src/app/services';
+import { DownloadSettingsService } from 'src/app/services/download-settings.service';
 
 @Component({
   selector: 'app-download-log-view',
@@ -63,7 +64,10 @@ export class DownloadLogViewComponent {
     onClick: () => this.fetch_download_log_data(),
     elementAttr: { class: 'add-button' },
   };
-  constructor(private dataService: DataService) {
+  constructor(
+    private dataService: DataService,
+    private downloadSettingsService: DownloadSettingsService,
+  ) {
     this.fetch_download_log_data();
   }
 
@@ -78,7 +82,7 @@ export class DownloadLogViewComponent {
         new Promise((resolve, reject) => {
           const fromDate = this.formatDateTime(this.startDate);
           const endDate = this.formatDateTime(this.endDate);
-          this.dataService
+          this.downloadSettingsService
             .get_Download_Log_DataView(fromDate, endDate)
             .subscribe({
               next: (response: any) => {

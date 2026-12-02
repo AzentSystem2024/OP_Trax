@@ -268,7 +268,11 @@ export class AuthGuardService implements CanActivate {
       return false;
     }
 
-    if (isLoggedIn && isAuthForm) {
+    if (
+      isLoggedIn &&
+      isAuthForm &&
+      route.routeConfig?.path !== 'login'
+    ) {
       this.router.navigate(['/Home'], { replaceUrl: true });
       return false;
     }

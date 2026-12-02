@@ -6,6 +6,7 @@ import { DataService } from 'src/app/services';
 import { ReportService } from 'src/app/services/Report-data.service';
 import { DataSource } from 'devextreme/common/data';
 import { CptMasterService } from 'src/app/features/masters/services/cpt-master.service';
+import { FacilityMasterService } from 'src/app/features/masters/services/facility-master.service';
 
 @Component({
   selector: 'app-cpt-weightage',
@@ -53,7 +54,9 @@ export class CPTWeightageComponent {
     private cptMasterService: CptMasterService,
     private service: ReportService,
     private route: ActivatedRoute,
-    private dataService: DataService, private notificationService: NotificationService
+    private dataService: DataService,
+    private facilityMasterService: FacilityMasterService,
+    private notificationService: NotificationService
   ) {
     this.route.url.subscribe((segments) => {
       const fullUrl = segments.map((s) => s.path).join('/');
@@ -86,7 +89,7 @@ export class CPTWeightageComponent {
   }
 
   loadLookups() {
-    this.dataService
+    this.facilityMasterService
       .get_UserWise_FacilityList_Data()
       .subscribe((response: any) => {
         this.facilityList = response.facilityDetails || [];

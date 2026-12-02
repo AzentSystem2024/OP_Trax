@@ -20,7 +20,9 @@ import { DxDateBoxModule } from 'devextreme-angular';
 import { DxNumberBoxModule } from 'devextreme-angular';
 import { DxButtonModule } from 'devextreme-angular';
 import { DxProgressBarModule } from 'devextreme-angular';
-import { DataService } from 'src/app/services';
+import { FacilityMasterService } from 'src/app/features/masters/services/facility-master.service';
+import { DownloadSettingsService } from 'src/app/services/download-settings.service';
+import { OperationService } from '../../services/operation.service';
 import { DxToastModule } from 'devextreme-angular';
 import { Subscription, forkJoin } from 'rxjs';
 import { NavigationEnd, NavigationStart, Router } from '@angular/router';
@@ -82,7 +84,9 @@ export class DownloadFromFacilityComponent implements OnInit, OnDestroy {
   currentProcessingDate: any;
 
   constructor(
-    private dataService: DataService,
+    private facilityMasterService: FacilityMasterService,
+    private downloadSettingsService: DownloadSettingsService,
+    private operationService: OperationService,
     private service: ReportService,
     private router: Router,
     private systemservice: SystemServicesService,
@@ -126,7 +130,7 @@ export class DownloadFromFacilityComponent implements OnInit, OnDestroy {
     this.isLoading = true;
 
     forkJoin({
-      facilities: this.dataService.get_UserWise_FacilityList_Data(),
+      facilities: this.facilityMasterService.get_UserWise_FacilityList_Data(),
       licenses: this.systemservice.list_license_info_data(),
     }).subscribe({
       next: (response: any) => {
@@ -156,7 +160,7 @@ export class DownloadFromFacilityComponent implements OnInit, OnDestroy {
     const facilityid = this.FacilityValue;
     if (!facilityid) return;
     this.isLoading = true;
-    this.dataService.get_Last_SyncDate_Details(facilityid).subscribe(
+    this.facilityMasterService.get_Last_SyncDate_Details(facilityid).subscribe(
       (response: any) => {
         this.lastClaimSyncTime = response.TransactionDate;
         this.isLoading = false;
@@ -290,7 +294,7 @@ export class DownloadFromFacilityComponent implements OnInit, OnDestroy {
       const formattedDate = this.convertDateToYYYYMMDD(currentDate);
       this.currentProcessingDate = currentDate;
 
-      this.currentRequest = this.dataService
+      this.currentRequest = this.operationService
         .get_Claim_SyncData_Details(facilityID, formattedDate, formattedDate)
         .subscribe(
           (response: any) => {
@@ -414,7 +418,7 @@ export class DownloadFromFacilityComponent implements OnInit, OnDestroy {
   }
 
   fetchServiceStatus() {
-    this.serviceSubscription = this.dataService
+    this.serviceSubscription = this.downloadSettingsService
       .getServiceSynchStatus()
       .subscribe((response: any) => {
         console.log(response, 'SERVICESTATUS');

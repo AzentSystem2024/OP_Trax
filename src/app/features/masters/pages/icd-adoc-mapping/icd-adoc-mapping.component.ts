@@ -7,6 +7,7 @@ import { ReportService } from 'src/app/services/Report-data.service';
 import { DataSource } from 'devextreme/common/data';
 import validationEngine from 'devextreme/ui/validation_engine';
 import { IcdRulesService } from 'src/app/features/masters/services/icd-rules.service';
+import { MasterLookupService } from 'src/app/features/masters/services/master-lookup.service';
 
 @Component({
   selector: 'app-icd-adoc-mapping',
@@ -93,6 +94,7 @@ export class IcdAdocMappingComponent implements OnInit {
     private icdRulesService: IcdRulesService,
     private route: ActivatedRoute,
     private dataService: DataService,
+    private masterLookupService: MasterLookupService,
     private notificationService: NotificationService,
   ) {
     this.route.url.subscribe((segments) => {
@@ -101,12 +103,12 @@ export class IcdAdocMappingComponent implements OnInit {
       this.menuPrevilage = this.dataService.getMenuPrevilages(fullUrl);
     });
 
-    this.dataService.Get_GropDown('SPECIALITY').subscribe((res: any) => {
+    this.masterLookupService.Get_GropDown('SPECIALITY').subscribe((res: any) => {
       const list = Array.isArray(res) ? res : res?.data || [];
       this.specialityList = [{ ID: 0, DESCRIPTION: 'N/A' }, ...list];
     });
 
-    this.dataService.Get_GropDown('ADOC_CLASS').subscribe((res: any) => {
+    this.masterLookupService.Get_GropDown('ADOC_CLASS').subscribe((res: any) => {
       this.adocClassList = res;
     });
 
@@ -139,7 +141,7 @@ export class IcdAdocMappingComponent implements OnInit {
   }
 
   get_ADOC_VERSION_Dropdown(): void {
-    this.dataService.Get_GropDown('ADOC_VERSION').subscribe({
+    this.masterLookupService.Get_GropDown('ADOC_VERSION').subscribe({
       next: (response: any) => {
         this.versionList = Array.isArray(response)
           ? response
