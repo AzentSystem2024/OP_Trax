@@ -1,14 +1,4 @@
-import { CommonModule } from '@angular/common';
-import { Component, NgModule } from '@angular/core';
-import { ReactiveFormsModule } from '@angular/forms';
-import {
-  DxTextBoxModule,
-  DxFormModule,
-  DxValidatorModule,
-  DxTextAreaModule,
-  DxSelectBoxModule,
-} from 'devextreme-angular';
-import { FormTextboxModule, FormPhotoUploaderModule } from 'src/app/components';
+import { Component } from '@angular/core';
 
 @Component({
   selector: 'app-clinician-major-new-form',
@@ -33,19 +23,3 @@ export class ClinicianMajorNewFormComponent {
     this.newclinicianMajor.DescriptionValue = '';
   }
 }
-@NgModule({
-  imports: [
-    DxTextBoxModule,
-    DxFormModule,
-    DxValidatorModule,
-    FormTextboxModule,
-    DxTextAreaModule,
-    FormPhotoUploaderModule,
-    CommonModule,
-    ReactiveFormsModule,
-    DxSelectBoxModule,
-  ],
-  declarations: [ClinicianMajorNewFormComponent],
-  exports: [ClinicianMajorNewFormComponent],
-})
-export class ClinicianMajorNewFormModule {}

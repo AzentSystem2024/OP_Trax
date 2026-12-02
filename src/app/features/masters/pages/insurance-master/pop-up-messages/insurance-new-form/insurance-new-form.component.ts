@@ -1,9 +1,4 @@
-import { CommonModule } from '@angular/common';
-import { Component, NgModule, OnInit } from '@angular/core';
-import { ReactiveFormsModule } from '@angular/forms';
-import { CptTypeNewFormComponent } from '../../../cpt-master/pop-up-pages/cpt-type-new-form/cpt-type-new-form.component';
-import { DxFormModule, DxSelectBoxModule, DxTextAreaModule, DxTextBoxModule, DxValidationGroupModule, DxValidatorModule } from 'devextreme-angular';
-import { FormPhotoUploaderModule, FormTextboxModule } from 'src/app/components';
+import { Component, OnInit } from '@angular/core';
 import validationEngine from 'devextreme/ui/validation_engine';
 import { MasterLookupService } from 'src/app/features/masters/services/master-lookup.service';
 
@@ -58,21 +53,3 @@ export class InsuranceNewFormComponent implements OnInit {
 
   getNewInsuranceData = () => ({ ...this.newInsuranceData });
 }
-
-@NgModule({
-  imports: [
-    DxTextBoxModule,
-    DxFormModule,
-    DxValidatorModule,
-    FormTextboxModule,
-    DxTextAreaModule,
-    FormPhotoUploaderModule,
-    CommonModule,
-    ReactiveFormsModule,
-    DxSelectBoxModule,
-    DxValidationGroupModule
-  ],
-  declarations: [InsuranceNewFormComponent],
-  exports: [InsuranceNewFormComponent],
-})
-export class InsuranceNewFormModule { }

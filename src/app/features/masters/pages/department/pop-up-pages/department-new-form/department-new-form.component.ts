@@ -1,31 +1,7 @@
-import {
-  Component,
-  EventEmitter,
-  NgModule,
-  OnInit,
-  Output,
-  ViewChild,
-} from '@angular/core';
-import { CommonModule } from '@angular/common';
-import {
-  DxButtonModule,
-  DxCheckBoxModule,
-  DxFormComponent,
-  DxFormModule,
-  DxRadioGroupModule,
-  DxTagBoxModule,
-  DxTextAreaModule,
-  DxValidationGroupModule,
-  DxValidatorModule,
-} from 'devextreme-angular';
-import { FormTextboxModule, FormPhotoUploaderModule } from 'src/app/components';
+import { Component, EventEmitter, Output } from '@angular/core';
 import { getSizeQualifier } from 'src/app/services/screen.service';
-import { ReactiveFormsModule } from '@angular/forms';
 import { NotificationService } from 'src/app/shared/notification.service';
 import { DataService } from 'src/app/shared';
-import { DxSelectBoxModule } from 'devextreme-angular';
-import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
-import validationEngine from 'devextreme/ui/validation_engine';
 import { DxValidationGroupComponent } from 'devextreme-angular';
 import { MasterLookupService } from 'src/app/features/masters/services/master-lookup.service';
 import { DepartmentMasterService } from 'src/app/features/masters/services/department-master.service';
@@ -69,9 +45,9 @@ export class DepartmentNewFormComponent {
   getNewDenialData = () => ({ ...this.newDepartment });
 
   reset_NewDenialFormData() {
-    this.newDepartment.DEPARTMENT = null;
-    this.newDepartment.COST_BUCKET_ID = null;
-    this.newDepartment.COST_CENTER_TYPE_ID = null;
+    this.newDepartment.DEPARTMENT = '';
+    this.newDepartment.COST_BUCKET_ID = '';
+    this.newDepartment.COST_CENTER_TYPE_ID = 0;
     this.newDepartment.OverheadAllocationDepartmentID = [];
     this.newDepartment.OverheadAllocationType = 0;
 
@@ -120,7 +96,7 @@ export class DepartmentNewFormComponent {
     // Check if validation result is async
     if (result.status === 'pending') {
       // Wait for async validation to resolve
-      result.complete.then((res: any) => {
+      result.complete?.then((res: any) => {
         if (res.isValid) {
           this.proceedToSave(); // Safe to save
         }
@@ -185,26 +161,3 @@ export class DepartmentNewFormComponent {
     return true;
   };
 }
-
-@NgModule({
-  imports: [
-    DxTextBoxModule,
-    DxFormModule,
-    DxValidatorModule,
-    FormTextboxModule,
-    FormPhotoUploaderModule,
-    CommonModule,
-    ReactiveFormsModule,
-    DxSelectBoxModule,
-    DxTextAreaModule,
-    DxCheckBoxModule,
-    DxButtonModule,
-    DxValidatorModule,
-    DxValidationGroupModule,
-    DxRadioGroupModule,
-    DxTagBoxModule,
-  ],
-  declarations: [DepartmentNewFormComponent],
-  exports: [DepartmentNewFormComponent],
-})
-export class DepartmentNewFormModule {}

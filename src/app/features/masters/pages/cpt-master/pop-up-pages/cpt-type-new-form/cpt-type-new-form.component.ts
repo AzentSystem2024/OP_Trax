@@ -1,14 +1,4 @@
-import { CommonModule } from '@angular/common';
-import { Component, NgModule } from '@angular/core';
-import { ReactiveFormsModule } from '@angular/forms';
-import {
-  DxFormModule,
-  DxSelectBoxModule,
-  DxTextAreaModule,
-  DxTextBoxModule,
-  DxValidatorModule,
-} from 'devextreme-angular';
-import { FormPhotoUploaderModule, FormTextboxModule } from 'src/app/components';
+import { Component } from '@angular/core';
 import { CptMasterService } from 'src/app/features/masters/services/cpt-master.service';
 @Component({
   selector: 'app-cpt-type-new-form',
@@ -51,19 +41,3 @@ export class CptTypeNewFormComponent {
 };
 
 }
-@NgModule({
-  imports: [
-    DxTextBoxModule,
-    DxFormModule,
-    DxValidatorModule,
-    FormTextboxModule,
-    DxTextAreaModule,
-    FormPhotoUploaderModule,
-    CommonModule,
-    ReactiveFormsModule,
-    DxSelectBoxModule,
-  ],
-  declarations: [CptTypeNewFormComponent],
-  exports: [CptTypeNewFormComponent],
-})
-export class CptTypeNewFormModule {}

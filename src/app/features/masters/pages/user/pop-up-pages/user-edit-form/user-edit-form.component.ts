@@ -1,58 +1,7 @@
-import { CommonModule } from '@angular/common';
-import {
-  FormBuilder,
-  FormGroup,
-  ReactiveFormsModule,
-  Validators,
-} from '@angular/forms';
-import {
-  AfterViewChecked,
-  ChangeDetectorRef,
-  Component,
-  ElementRef,
-  EventEmitter,
-  Input,
-  NgModule,
-  OnChanges,
-  OnInit,
-  Output,
-  SimpleChanges,
-  ViewChild,
-} from '@angular/core';
-import {
-  DxTabPanelModule,
-  DxCheckBoxModule,
-  DxSelectBoxModule,
-  DxTemplateModule,
-  DxTabsModule,
-  DxTextBoxModule,
-  DxButtonModule,
-  DxDataGridModule,
-  DxTreeViewModule,
-  DxValidatorModule,
-  DxValidatorComponent,
-  DxValidationSummaryModule,
-  DxRadioGroupModule,
-  DxDateBoxModule,
-  DxFileUploaderModule,
-  DxProgressBarModule,
-  DxFileUploaderComponent,
-  DxTooltipModule,
-  DxValidationGroupModule,
-  DxNumberBoxModule,
-  DxValidationGroupComponent,
-  DxPopupModule,
-  DxListModule,
-  DxDropDownBoxModule,
-} from 'devextreme-angular';
-import { FormTextboxModule } from 'src/app/components';
-import { BrowserModule } from '@angular/platform-browser';
+import { ChangeDetectorRef, Component, ElementRef, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges, ViewChild } from '@angular/core';
+import { DxValidationGroupComponent } from 'devextreme-angular';
 import CountryList from 'country-list-with-dial-code-and-flag';
 import { UserComponent } from '../../user.component';
-import {
-  ResetPasswordComponent,
-  ResetPasswordModule,
-} from '../../../../../system/pages/security-policy/pop-up-pages/reset-password/reset-password.component';
 import { NotificationService } from 'src/app/shared/notification.service';
 import { UserMasterService } from 'src/app/features/masters/services/user-master.service';
 import { MasterLookupService } from 'src/app/features/masters/services/master-lookup.service';
@@ -952,37 +901,3 @@ export class UserEditFormComponent implements OnInit, OnChanges {
     );
   }
 }
-
-@NgModule({
-  imports: [
-    CommonModule,
-    DxTabPanelModule,
-    DxCheckBoxModule,
-    DxSelectBoxModule,
-    DxTemplateModule,
-    DxTabsModule,
-    DxTextBoxModule,
-    DxButtonModule,
-    DxDataGridModule,
-    DxTreeViewModule,
-    DxValidatorModule,
-    DxRadioGroupModule,
-    FormTextboxModule,
-    DxDateBoxModule,
-    DxFileUploaderModule,
-    DxProgressBarModule,
-    BrowserModule,
-    DxTooltipModule,
-    ReactiveFormsModule,
-    DxValidationGroupModule,
-    DxNumberBoxModule,
-    DxPopupModule,
-    ResetPasswordModule,
-    DxListModule,
-    DxDropDownBoxModule,
-  ],
-  providers: [],
-  declarations: [UserEditFormComponent],
-  exports: [UserEditFormComponent],
-})
-export class UserEditFormModule {}

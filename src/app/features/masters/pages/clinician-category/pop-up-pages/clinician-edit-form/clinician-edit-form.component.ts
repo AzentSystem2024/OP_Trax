@@ -1,24 +1,12 @@
-import { CommonModule } from '@angular/common';
 import {
   Component,
   Input,
-  NgModule,
   OnChanges,
   OnInit,
   SimpleChanges,
   ViewChild,
 } from '@angular/core';
-import { ReactiveFormsModule } from '@angular/forms';
-import {
-  DxFormModule,
-  DxSelectBoxModule,
-  DxTextBoxModule,
-  DxValidatorModule,
-  DxRadioGroupModule,
-  DxValidatorComponent,
-  DxLoadPanelModule,
-} from 'devextreme-angular';
-import { FormTextboxModule, FormPhotoUploaderModule } from 'src/app/components';
+import { DxValidatorComponent } from 'devextreme-angular';
 import { firstValueFrom } from 'rxjs';
 import { MasterLookupService } from 'src/app/features/masters/services/master-lookup.service';
 import { ClinicianMasterService } from 'src/app/features/masters/services/clinician-master.service';
@@ -230,22 +218,3 @@ export class ClinicianEditFormComponent implements OnInit, OnChanges {
     });
   }
 }
-
-@NgModule({
-  imports: [
-    DxTextBoxModule,
-    DxFormModule,
-    DxValidatorModule,
-    FormTextboxModule,
-    FormPhotoUploaderModule,
-    CommonModule,
-    ReactiveFormsModule,
-    DxSelectBoxModule,
-    DxRadioGroupModule,
-    DxTextBoxModule,
-    DxLoadPanelModule,
-  ],
-  declarations: [ClinicianEditFormComponent],
-  exports: [ClinicianEditFormComponent],
-})
-export class ClinicianEditFormModule {}

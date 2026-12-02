@@ -1,14 +1,4 @@
-import { CommonModule } from '@angular/common';
-import { Component, NgModule, OnInit } from '@angular/core';
-import { ReactiveFormsModule } from '@angular/forms';
-import {
-  DxFormModule,
-  DxSelectBoxModule,
-  DxValidatorModule,
-} from 'devextreme-angular';
-import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
-import { DxTextAreaModule } from 'devextreme-angular';
-import { FormPhotoUploaderModule, FormTextboxModule } from 'src/app/components';
+import { Component, OnInit } from '@angular/core';
 import { MasterLookupService } from 'src/app/features/masters/services/master-lookup.service';
 @Component({
   selector: 'app-facility-group-new-form',
@@ -57,19 +47,3 @@ export class FacilityGroupNewFormComponent implements OnInit {
       });
   }
 }
-@NgModule({
-  imports: [
-    DxTextBoxModule,
-    DxFormModule,
-    DxValidatorModule,
-    FormTextboxModule,
-    DxTextAreaModule,
-    FormPhotoUploaderModule,
-    CommonModule,
-    ReactiveFormsModule,
-    DxSelectBoxModule,
-  ],
-  declarations: [FacilityGroupNewFormComponent],
-  exports: [FacilityGroupNewFormComponent],
-})
-export class FacilityGroupNewFormModule {}

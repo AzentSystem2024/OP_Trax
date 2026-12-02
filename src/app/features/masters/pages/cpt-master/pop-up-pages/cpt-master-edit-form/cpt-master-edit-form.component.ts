@@ -1,31 +1,4 @@
-import { CommonModule } from '@angular/common';
-import {
-  Component,
-  Input,
-  NgModule,
-  OnChanges,
-  OnInit,
-  SimpleChanges,
-  ViewChild,
-} from '@angular/core';
-import { ReactiveFormsModule } from '@angular/forms';
-import {
-  DxButtonModule,
-  DxDataGridComponent,
-  DxDataGridModule,
-  DxDropDownBoxComponent,
-  DxDropDownBoxModule,
-  DxFormModule,
-  DxNumberBoxModule,
-  DxRadioGroupModule,
-  DxSelectBoxModule,
-  DxTextAreaModule,
-  DxTextBoxModule,
-  DxValidatorModule,
-  DxCheckBoxModule,
-  DxLoadIndicatorModule,
-} from 'devextreme-angular';
-import { FormTextboxModule } from 'src/app/components';
+import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import { MasterLookupService } from 'src/app/features/masters/services/master-lookup.service';
 
@@ -323,25 +296,3 @@ export class CptMasterEditFormComponent implements OnChanges, OnInit {
     };
   }
 }
-@NgModule({
-  imports: [
-    DxTextBoxModule,
-    DxFormModule,
-    DxValidatorModule,
-    FormTextboxModule,
-    DxTextAreaModule,
-    CommonModule,
-    ReactiveFormsModule,
-    DxSelectBoxModule,
-    DxNumberBoxModule,
-    DxDataGridModule,
-    DxDropDownBoxModule,
-    DxButtonModule,
-    DxRadioGroupModule,
-    DxCheckBoxModule,
-    DxLoadIndicatorModule,
-  ],
-  declarations: [CptMasterEditFormComponent],
-  exports: [CptMasterEditFormComponent],
-})
-export class CptMasterEditFormModule {}

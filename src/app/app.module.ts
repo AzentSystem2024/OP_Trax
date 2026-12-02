@@ -18,9 +18,7 @@ import { ThemeService } from './shared';
 import { DxFormModule } from 'devextreme-angular';
 import { ReactiveFormsModule } from '@angular/forms';
 import { TaskListModule } from 'src/app/components/library/task-list-grid/task-list-grid.component';
-import { MastersModule } from './features/masters/masters.module';
-import { UserNewFormModule } from './features/masters/pages/user/pop-up-pages/user-new-form/user-new-form.component';
-import { UserEditFormModule } from './features/masters/pages/user/pop-up-pages/user-edit-form/user-edit-form.component';
+import { MastersModule, MastersPopupsModule } from './features/masters/masters.module';
 import { ResetPasswordModule } from './features/system/pages/security-policy/pop-up-pages/reset-password/reset-password.component';
 import { PopupsModule } from './pages/POP-UP_PAGES/popups.module';
 import { RouteReuseStrategy } from '@angular/router';
@@ -57,8 +55,7 @@ export function initializeApp(configService: ConfigService) {
     DxFormModule,
     ReactiveFormsModule,
     MastersModule,
-    UserNewFormModule,
-    UserEditFormModule,
+    MastersPopupsModule,
     ResetPasswordModule,
     PopupsModule,
     ReportsModule,

@@ -1,49 +1,6 @@
-import { CommonModule } from '@angular/common';
-import {
-  FormBuilder,
-  FormGroup,
-  ReactiveFormsModule,
-  Validators,
-} from '@angular/forms';
-import {
-  AfterViewChecked,
-  ChangeDetectorRef,
-  Component,
-  ElementRef,
-  HostListener,
-  Input,
-  NgModule,
-  OnChanges,
-  OnInit,
-  SimpleChanges,
-  ViewChild,
-} from '@angular/core';
-import {
-  DxTabPanelModule,
-  DxCheckBoxModule,
-  DxSelectBoxModule,
-  DxTemplateModule,
-  DxTabsModule,
-  DxTextBoxModule,
-  DxButtonModule,
-  DxDataGridModule,
-  DxTreeViewModule,
-  DxValidatorModule,
-  DxValidatorComponent,
-  DxValidationSummaryModule,
-  DxRadioGroupModule,
-  DxDateBoxModule,
-  DxFileUploaderModule,
-  DxProgressBarModule,
-  DxFileUploaderComponent,
-  DxTooltipModule,
-  DxValidationGroupModule,
-  DxNumberBoxModule,
-  DxDropDownBoxModule,
-  DxListModule,
-} from 'devextreme-angular';
-import { FormTextboxModule } from 'src/app/components';
-import { BrowserModule } from '@angular/platform-browser';
+import { FormGroup, ReactiveFormsModule } from '@angular/forms';
+import { AfterViewChecked, ChangeDetectorRef, Component, ElementRef, OnInit, ViewChild } from '@angular/core';
+import { DxFileUploaderComponent } from 'devextreme-angular';
 import CountryList from 'country-list-with-dial-code-and-flag';
 import { UserMasterService } from 'src/app/features/masters/services/user-master.service';
 import { MasterLookupService } from 'src/app/features/masters/services/master-lookup.service';
@@ -916,34 +873,3 @@ export class UserNewFormComponent implements OnInit, AfterViewChecked {
       });
   }
 }
-@NgModule({
-  imports: [
-    CommonModule,
-    DxTabPanelModule,
-    DxCheckBoxModule,
-    DxSelectBoxModule,
-    DxTemplateModule,
-    DxTabsModule,
-    DxTextBoxModule,
-    DxButtonModule,
-    DxDataGridModule,
-    DxTreeViewModule,
-    DxValidatorModule,
-    DxRadioGroupModule,
-    FormTextboxModule,
-    DxDateBoxModule,
-    DxFileUploaderModule,
-    DxProgressBarModule,
-    BrowserModule,
-    DxTooltipModule,
-    ReactiveFormsModule,
-    DxValidationGroupModule,
-    DxNumberBoxModule,
-    DxDropDownBoxModule,
-    DxListModule,
-  ],
-  providers: [],
-  declarations: [UserNewFormComponent],
-  exports: [UserNewFormComponent],
-})
-export class UserNewFormModule {}

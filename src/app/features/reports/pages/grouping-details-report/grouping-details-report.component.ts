@@ -2,7 +2,6 @@ import { CommonModule, DatePipe } from '@angular/common';
 import {
   ChangeDetectorRef,
   Component,
-  NgModule,
   OnInit,
   ViewChild,
 } from '@angular/core';
@@ -47,11 +46,7 @@ import validationEngine from 'devextreme/ui/validation_engine';
 import { OperationReportService } from '../../services/operation-report.service';
 import { GroupingDetailsReportService } from '../../services/grouping-details-report.service';
 import { DxoSummaryModule } from 'devextreme-angular/ui/nested';
-import {
-  CptMasterEditFormComponent,
-  CptMasterEditFormModule,
-} from '../../../masters/pages/cpt-master/pop-up-pages/cpt-master-edit-form/cpt-master-edit-form.component';
-import { AdocDetailPopupModule } from '../../../masters/pages/adoc-class/pop-up-pages/adoc-detail-popup/adoc-detail-popup.component';
+import { CptMasterEditFormComponent } from '../../../masters/pages/cpt-master/pop-up-pages/cpt-master-edit-form/cpt-master-edit-form.component';
 import { Subscription } from 'rxjs';
 import { CptMasterService } from 'src/app/features/masters/services/cpt-master.service';
 import { FacilityMasterService } from 'src/app/features/masters/services/facility-master.service';

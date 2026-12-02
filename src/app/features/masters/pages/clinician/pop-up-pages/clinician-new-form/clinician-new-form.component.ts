@@ -1,15 +1,5 @@
-import { CommonModule } from '@angular/common';
-import { Component, NgModule, ViewChild } from '@angular/core';
-import { ReactiveFormsModule } from '@angular/forms';
-import {
-  DxFormModule,
-  DxSelectBoxModule,
-  DxTextBoxModule,
-  DxValidatorModule,
-  DxRadioGroupModule,
-  DxValidatorComponent,
-} from 'devextreme-angular';
-import { FormTextboxModule, FormPhotoUploaderModule } from 'src/app/components';
+import { Component, ViewChild } from '@angular/core';
+import { DxValidatorComponent } from 'devextreme-angular';
 import { MasterLookupService } from 'src/app/features/masters/services/master-lookup.service';
 import { ClinicianMasterService } from 'src/app/features/masters/services/clinician-master.service';
 @Component({
@@ -158,21 +148,3 @@ export class ClinicianNewFormComponent {
     });
   }
 }
-
-@NgModule({
-  imports: [
-    DxTextBoxModule,
-    DxFormModule,
-    DxValidatorModule,
-    FormTextboxModule,
-    FormPhotoUploaderModule,
-    CommonModule,
-    ReactiveFormsModule,
-    DxSelectBoxModule,
-    DxRadioGroupModule,
-    DxTextBoxModule,
-  ],
-  declarations: [ClinicianNewFormComponent],
-  exports: [ClinicianNewFormComponent],
-})
-export class ClinicianNewFormModule {}

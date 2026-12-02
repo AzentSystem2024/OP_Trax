@@ -2,23 +2,15 @@ import {
   Component,
   EventEmitter,
   Input,
-  NgModule,
   OnChanges,
   OnInit,
   Output,
   SimpleChanges,
   ViewChild,
 } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import {
-  DxButtonModule,
   DxDataGridComponent,
-  DxDataGridModule,
-  DxDropDownButtonModule,
-  DxLoadPanelModule,
-  DxPopupModule,
 } from 'devextreme-angular';
-import { DxoSummaryModule } from 'devextreme-angular/ui/nested';
 import { OperationReportService } from 'src/app/features/reports/services/operation-report.service';
 import { Workbook } from 'exceljs';
 import { exportDataGrid } from 'devextreme/excel_exporter';
@@ -26,7 +18,6 @@ import { saveAs } from 'file-saver';
 import { AuthService, DataService } from 'src/app/shared';
 import { MasterLookupService } from 'src/app/features/masters/services/master-lookup.service';
 import { firstValueFrom } from 'rxjs';
-import { AdocClassChangePopupModule } from '../adoc-class-change-popup/adoc-class-change-popup.component';
 import { NotificationService } from 'src/app/shared/notification.service';
 import { AdocMasterService } from 'src/app/features/masters/services/adoc-master.service';
 
@@ -397,19 +388,3 @@ export class AdocDetailPopupComponent implements OnInit, OnChanges {
     }
   }
 }
-
-@NgModule({
-  imports: [
-    CommonModule,
-    DxPopupModule,
-    DxDataGridModule,
-    DxButtonModule,
-    DxDropDownButtonModule,
-    DxLoadPanelModule,
-    DxoSummaryModule,
-    AdocClassChangePopupModule,
-  ],
-  declarations: [AdocDetailPopupComponent],
-  exports: [AdocDetailPopupComponent],
-})
-export class AdocDetailPopupModule {}

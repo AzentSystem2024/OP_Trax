@@ -1,14 +1,8 @@
-import { Component, EventEmitter, Input, NgModule, OnChanges, OnInit, Output, SimpleChanges, ViewChild } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { DxButtonModule, DxCheckBoxModule, DxFormComponent, DxFormModule, DxTextAreaModule, DxValidationGroupComponent, DxValidationGroupModule, DxValidatorModule } from 'devextreme-angular';
-import { FormTextboxModule, FormPhotoUploaderModule } from 'src/app/components';
+import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges, ViewChild } from '@angular/core';
+import { DxValidationGroupComponent } from 'devextreme-angular';
 import { getSizeQualifier } from 'src/app/services/screen.service';
-import { ReactiveFormsModule } from '@angular/forms';
 import { NotificationService } from 'src/app/shared/notification.service';
 import { DataService } from 'src/app/shared';
-import { DxSelectBoxModule } from 'devextreme-angular';
-import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
-import validationEngine from 'devextreme/ui/validation_engine';
 import { MasterLookupService } from 'src/app/features/masters/services/master-lookup.service';
 import { DepartmentMasterService } from 'src/app/features/masters/services/department-master.service';
 
@@ -111,24 +105,3 @@ proceedToUpdate() {
   });
 }
 }
-
-@NgModule({
-  imports: [
-    DxTextBoxModule,
-    DxFormModule,
-    DxValidatorModule,
-    FormTextboxModule,
-    FormPhotoUploaderModule,
-    CommonModule,
-    ReactiveFormsModule,
-    DxSelectBoxModule,
-    DxTextAreaModule,
-    DxCheckBoxModule,
-    DxButtonModule,
-    DxValidatorModule,
-    DxValidationGroupModule
-  ],
-  declarations: [SubDepartmentEditFormComponent],
-  exports: [SubDepartmentEditFormComponent],
-})
-export class SubDepartmentEditFormModule {}

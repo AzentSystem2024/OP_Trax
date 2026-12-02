@@ -63,32 +63,32 @@ export class ViewImportedMasterDataFormComponent implements OnChanges {
                   switch (this.formdata.MasterID) {
                     case 1:
                       data = res.import_clinician.map(
-                        ({ ID, LogID, ...rest }) => rest
+                        ({ ID, LogID, ...rest }: { ID: any; LogID: any; [key: string]: any }) => rest
                       );
                       break;
                     case 2:
                       data = res.import_Denial.map(
-                        ({ ID, LogID, ...rest }) => rest
+                        ({ ID, LogID, ...rest }: { ID: any; LogID: any; [key: string]: any }) => rest
                       );
                       break;
                     case 3:
                       data = res.import_Insurance.map(
-                        ({ ID, LogID, ...rest }) => rest
+                        ({ ID, LogID, ...rest }: { ID: any; LogID: any; [key: string]: any }) => rest
                       );
                       break;
                     case 4:
                       data = res.import_Cpt.map(
-                        ({ ID, LogID, ...rest }) => rest
+                        ({ ID, LogID, ...rest }: { ID: any; LogID: any; [key: string]: any }) => rest
                       );
                       break;
                     case 5:
                       data = res.import_department.map(
-                        ({ ID, LogID, ...rest }) => rest
+                        ({ ID, LogID, ...rest }: { ID: any; LogID: any; [key: string]: any }) => rest
                       );
                       break;
                     case 6:
                       data = res.import_accounts.map(
-                        ({ ID, LogID, ...rest }) => rest
+                        ({ ID, LogID, ...rest }: { ID: any; LogID: any; [key: string]: any }) => rest
                       );
                       break;
                     default:

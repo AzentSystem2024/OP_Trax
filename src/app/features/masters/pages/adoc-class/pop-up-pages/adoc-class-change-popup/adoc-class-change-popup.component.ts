@@ -1,25 +1,14 @@
-import { CommonModule } from '@angular/common';
 import {
   Component,
   EventEmitter,
   Input,
-  NgModule,
   Output,
   ViewChild,
   OnChanges,
   SimpleChanges,
   OnInit,
 } from '@angular/core';
-import {
-  DxFormModule,
-  DxPopupModule,
-  DxButtonModule,
-  DxTextBoxModule,
-  DxSelectBoxModule,
-  DxCheckBoxModule,
-  DxNumberBoxModule,
-  DxFormComponent,
-} from 'devextreme-angular';
+import { DxFormComponent } from 'devextreme-angular';
 import { AuthService } from 'src/app/shared/auth.service';
 import { MasterLookupService } from 'src/app/features/masters/services/master-lookup.service';
 import { OperationReportService } from 'src/app/features/reports/services/operation-report.service';
@@ -153,19 +142,3 @@ export class AdocClassChangePopupComponent implements OnChanges, OnInit {
     });
   }
 }
-
-@NgModule({
-  imports: [
-    CommonModule,
-    DxFormModule,
-    DxPopupModule,
-    DxButtonModule,
-    DxTextBoxModule,
-    DxSelectBoxModule,
-    DxCheckBoxModule,
-    DxNumberBoxModule,
-  ],
-  declarations: [AdocClassChangePopupComponent],
-  exports: [AdocClassChangePopupComponent],
-})
-export class AdocClassChangePopupModule {}

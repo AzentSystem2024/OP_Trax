@@ -1,8 +1,4 @@
-import { CommonModule } from '@angular/common';
-import { Component, NgModule } from '@angular/core';
-import { ReactiveFormsModule } from '@angular/forms';
-import { DxFormModule, DxSelectBoxModule, DxTextAreaModule, DxTextBoxModule, DxValidatorModule } from 'devextreme-angular';
-import { FormPhotoUploaderModule, FormTextboxModule } from 'src/app/components';
+import { Component } from '@angular/core';
 @Component({
   selector: 'app-facility-type-new-form',
   templateUrl: './facility-type-new-form.component.html',
@@ -25,19 +21,3 @@ export class FacilityTypeNewFormComponent {
  
 
 }
-@NgModule({
-  imports: [
-    DxTextBoxModule,
-    DxFormModule,
-    DxValidatorModule,
-    FormTextboxModule,
-    DxTextAreaModule,
-    FormPhotoUploaderModule,
-    CommonModule,
-    ReactiveFormsModule,
-    DxSelectBoxModule,
-  ],
-  declarations: [FacilityTypeNewFormComponent],
-  exports: [FacilityTypeNewFormComponent],
-})
-export class FacilityTypeNewFormModule {}

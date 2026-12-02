@@ -1,19 +1,5 @@
-import { CommonModule } from '@angular/common';
-import { Component, EventEmitter, Input, NgModule, OnInit, Output, ViewChild } from '@angular/core';
-import { FormsModule } from '@angular/forms';
-import {
-  DxTabPanelModule,
-  DxCheckBoxModule,
-  DxSelectBoxModule,
-  DxTemplateModule,
-  DxTabsModule,
-  DxTextBoxModule,
-  DxButtonModule,
-  DxDataGridModule,
-  DxTreeViewModule,
-  DxValidatorModule,
-  DxValidatorComponent,
-} from 'devextreme-angular';
+import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { DxValidatorComponent } from 'devextreme-angular';
 import { NotificationService } from "src/app/shared/notification.service";
 import { UserMasterService } from 'src/app/features/masters/services/user-master.service';
 
@@ -531,23 +517,3 @@ export class UserLevelNewFormComponent implements OnInit {
   // ======= returns new user level data of all selected menu permissions =======
   getNewUSerLevelData = () => ({ ...this.allSelectedRows });
 }
-
-@NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    DxTabPanelModule,
-    DxCheckBoxModule,
-    DxSelectBoxModule,
-    DxTemplateModule,
-    DxTabsModule,
-    DxTextBoxModule,
-    DxButtonModule,
-    DxDataGridModule,
-    DxTreeViewModule,
-    DxValidatorModule,
-  ],
-  declarations: [UserLevelNewFormComponent],
-  exports: [UserLevelNewFormComponent],
-})
-export class UserLevelNewFormModule {}

@@ -1,15 +1,4 @@
-import { CommonModule } from '@angular/common';
-import { Component, NgModule } from '@angular/core';
-import { ReactiveFormsModule } from '@angular/forms';
-import {
-  DxTextBoxModule,
-  DxFormModule,
-  DxValidatorModule,
-  DxTextAreaModule,
-  DxSelectBoxModule,
-  DxCheckBoxModule,
-} from 'devextreme-angular';
-import { FormTextboxModule } from 'src/app/components';
+import { Component } from '@angular/core';
 import validationEngine from 'devextreme/ui/validation_engine';
 
 @Component({
@@ -51,20 +40,3 @@ export class SpecialityNewFormComponent {
     this.IsADOCExcluded = true;
   }
 }
-@NgModule({
-  imports: [
-    DxTextBoxModule,
-    DxFormModule,
-    DxValidatorModule,
-    FormTextboxModule,
-    DxTextAreaModule,
-    CommonModule,
-    ReactiveFormsModule,
-    DxSelectBoxModule,
-    DxTextAreaModule,
-    DxCheckBoxModule,
-  ],
-  declarations: [SpecialityNewFormComponent],
-  exports: [SpecialityNewFormComponent],
-})
-export class SpecialityNewFormModule { }

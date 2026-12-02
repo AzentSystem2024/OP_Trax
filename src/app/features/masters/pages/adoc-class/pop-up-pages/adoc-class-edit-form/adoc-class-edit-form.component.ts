@@ -1,13 +1,5 @@
-import { CommonModule } from '@angular/common';
-import { Component, EventEmitter, Input, NgModule, Output, ViewChild, OnChanges, SimpleChanges } from '@angular/core';
+import { Component, EventEmitter, Input, Output, ViewChild, OnChanges, SimpleChanges } from '@angular/core';
 import {
-  DxFormModule,
-  DxPopupModule,
-  DxButtonModule,
-  DxTextBoxModule,
-  DxSelectBoxModule,
-  DxCheckBoxModule,
-  DxNumberBoxModule,
   DxFormComponent,
 } from 'devextreme-angular';
 import validationEngine from 'devextreme/ui/validation_engine';
@@ -76,19 +68,3 @@ export class AdocClassEditFormComponent implements OnChanges {
       });
   }
 }
-
-@NgModule({
-  imports: [
-    CommonModule,
-    DxFormModule,
-    DxPopupModule,
-    DxButtonModule,
-    DxTextBoxModule,
-    DxSelectBoxModule,
-    DxCheckBoxModule,
-    DxNumberBoxModule
-  ],
-  declarations: [AdocClassEditFormComponent],
-  exports: [AdocClassEditFormComponent],
-})
-export class AdocClassEditFormModule {}

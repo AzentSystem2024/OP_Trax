@@ -1,24 +1,4 @@
-import { CommonModule } from '@angular/common';
-import { Component, NgModule, OnInit } from '@angular/core';
-import { ReactiveFormsModule } from '@angular/forms';
-import {
-  DxBoxModule,
-  DxButtonModule,
-  DxDataGridModule,
-  DxDateBoxModule,
-  DxDropDownBoxModule,
-  DxFormModule,
-  DxNumberBoxModule,
-  DxRadioGroupModule,
-  DxSelectBoxModule,
-  DxTagBoxModule,
-  DxTextAreaModule,
-  DxTextBoxModule,
-  DxValidatorModule,
-  DxCheckBoxModule,
-  DxLoadIndicatorModule,
-} from 'devextreme-angular';
-import { FormTextboxModule } from 'src/app/components';
+import { Component, OnInit } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import { MasterLookupService } from 'src/app/features/masters/services/master-lookup.service';
 
@@ -362,28 +342,3 @@ export class CptMasterNewFormComponent implements OnInit {
     };
   }
 }
-@NgModule({
-  imports: [
-    DxTextBoxModule,
-    DxFormModule,
-    DxValidatorModule,
-    FormTextboxModule,
-    DxTextAreaModule,
-    CommonModule,
-    ReactiveFormsModule,
-    DxSelectBoxModule,
-    DxBoxModule,
-    DxNumberBoxModule,
-    DxTagBoxModule,
-    DxDataGridModule,
-    DxDropDownBoxModule,
-    DxButtonModule,
-    DxRadioGroupModule,
-    DxDateBoxModule,
-    DxCheckBoxModule,
-    DxLoadIndicatorModule,
-  ],
-  declarations: [CptMasterNewFormComponent],
-  exports: [CptMasterNewFormComponent],
-})
-export class CptMasterNewFormModule {}
