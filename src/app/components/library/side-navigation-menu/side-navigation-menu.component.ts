@@ -18,7 +18,6 @@ import {
 } from 'devextreme-angular/ui/tree-view';
 import { DxTabPanelModule } from 'devextreme-angular';
 import * as events from 'devextreme/events';
-import { AnyARecord } from 'dns';
 
 @Component({
   selector: 'side-navigation-menu',
@@ -41,7 +40,7 @@ export class SideNavigationMenuComponent
   private _items!: Record<string, unknown>[];
   navigation: any[] = [];
   selectedItemKeys: string[] = [];
-  customerInfo: { customerName: any; version: string };
+  customerInfo: { customerName: any; version: string } = { customerName: '', version: '' };
 
   @Input()
   set selectedItem(value: string) {
@@ -87,7 +86,7 @@ export class SideNavigationMenuComponent
     // const defaultPath = 'analytics-dashboard';
     // this.selectedItem = defaultPath;
     this.setSelectedItem();
-    this.customerInfo = this.dataservice.fetch_customer_name();
+    this.customerInfo = this.dataservice.fetch_customer_name() ?? { customerName: '', version: '' };
   }
 
   onTreeItemExpanded(e: any): void {
@@ -111,6 +110,7 @@ export class SideNavigationMenuComponent
 
   onItemClick(event: DxTreeViewTypes.ItemClickEvent): void {
     const clickedItem = event.itemData;
+    if (!clickedItem) return;
     const clickedItemKey = String(clickedItem?.id);
 
     if (!this.menu?.instance || !clickedItemKey) return;

@@ -22,7 +22,7 @@ export class UserPanelComponent {
   user!: IUser | null;
 
   @ViewChild(UserMenuSectionComponent)
-  userMenuSection: UserMenuSectionComponent;
+  userMenuSection!: UserMenuSectionComponent;
 
   constructor() {}
   //==================fetch letters for logo=================
@@ -35,7 +35,7 @@ export class UserPanelComponent {
   //     return initials.toUpperCase();
   // }
 
-  handleDropDownButtonContentReady({ component }) {
+  handleDropDownButtonContentReady({ component }: { component: any }) {
     component.registerKeyHandler('downArrow', () => {
       this.userMenuSection.userInfoList.nativeElement.focus();
     });

@@ -69,9 +69,9 @@ export class TwoStepVerificationComponent implements OnInit, AfterViewInit {
   userWhatsappNum: any;
 
   instructionText: string = '';
-  smsOtpHeading: string;
-  emailOtpHeading: string;
-  whatsappOtpHeading: string;
+  smsOtpHeading: string = '';
+  emailOtpHeading: string = '';
+  whatsappOtpHeading: string = '';
 
   currentOtpStep = '';
   MFASingleToken: any;

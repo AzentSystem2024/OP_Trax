@@ -15,8 +15,6 @@ import {
 } from 'devextreme-angular';
 import { DxDataGridTypes } from 'devextreme-angular/ui/data-grid';
 import { DxTabsTypes } from 'devextreme-angular/ui/tabs';
-import {
-} from 'src/app/components';
 import { exportDataGrid as exportToPdf } from 'devextreme/pdf_exporter';
 import { exportDataGrid as exportToXLSX } from 'devextreme/excel_exporter';
 import { Workbook } from 'exceljs';
@@ -32,13 +30,13 @@ import 'jspdf-autotable';
   styleUrls: ['./task-list-grid.component.scss'],
 })
 export class TaskListGridComponent implements OnChanges {
-  @ViewChild(DxDataGridComponent, { static: false }) grid: DxDataGridComponent;
+  @ViewChild(DxDataGridComponent, { static: false }) grid!: DxDataGridComponent;
 
-  @Input() dataSource: Task[];
+  @Input() dataSource: Task[] = [];
 
   @Output() tabValueChanged: EventEmitter<any> = new EventEmitter<EventEmitter<any>>();
 
-  tasks: Task[];
+  tasks: Task[] = [];
 
   priorityList = taskPriorityList;
 
@@ -90,7 +88,7 @@ export class TaskListGridComponent implements OnChanges {
 
   ngOnChanges(changes: SimpleChanges) {
     if (changes.dataSource) {
-      this.tasks = changes.dataSource.currentValue.filter((item) => !!item.status && !!item.priority);
+      this.tasks = changes.dataSource.currentValue.filter((item: any) => !!item.status && !!item.priority);
     }
   };
 

@@ -1,12 +1,9 @@
 import {
   Component,
-  NgModule,
   Input,
   Output,
   EventEmitter,
 } from '@angular/core';
-import { LibraryModule } from '../../library/library.module';
-import { DxRangeSelectorModule } from 'devextreme-angular/ui/range-selector';
 import { Sale } from 'src/app/types/analytics';
 
 @Component({
@@ -28,13 +25,3 @@ export class SalesRangeCardComponent {
     this.visualRangeChange.emit(this.visualRange);
   }
 }
-
-@NgModule({
-  imports: [
-    LibraryModule,
-    DxRangeSelectorModule,
-  ],
-  declarations: [SalesRangeCardComponent],
-  exports: [SalesRangeCardComponent],
-})
-export class SalesRangeCardModule { }

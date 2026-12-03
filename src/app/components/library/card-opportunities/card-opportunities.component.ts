@@ -7,7 +7,6 @@ import {
   DxLoadPanelModule,
 } from 'devextreme-angular';
 import { Opportunity } from 'src/app/types/opportunities';
-import { OpportunityTileModule } from 'src/app/components/utils/opportunity-tile/opportunity-tile.component';
 import { NotificationService } from "src/app/shared/notification.service";
 
 @Component({

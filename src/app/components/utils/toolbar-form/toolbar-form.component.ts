@@ -1,9 +1,6 @@
 import {
-  Component, Input, NgModule, Output, EventEmitter
+  Component, Input, Output, EventEmitter
 } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { DxToolbarModule } from 'devextreme-angular/ui/toolbar';
-import { DxButtonModule } from 'devextreme-angular/ui/button';
 
 @Component({
   selector: 'toolbar-form',
@@ -33,16 +30,3 @@ export class ToolbarFormComponent {
     this.saveButtonClicked.emit(event);
   }
 }
-
-@NgModule({
-  imports: [
-    DxToolbarModule,
-    DxButtonModule,
-
-    CommonModule,
-  ],
-  providers: [],
-  exports: [ToolbarFormComponent],
-  declarations: [ToolbarFormComponent],
-})
-export class ToolbarFormModule { }

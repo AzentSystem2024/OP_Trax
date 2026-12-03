@@ -10,7 +10,6 @@ import { DxFormModule } from 'devextreme-angular/ui/form';
 import { DxLoadIndicatorModule } from 'devextreme-angular/ui/load-indicator';
 import {
   FormPopupComponent,
-  FormPopupModule,
 } from 'src/app/components/utils/form-popup/form-popup.component';
 import {
   PasswordTextBoxComponent,

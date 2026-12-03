@@ -1,8 +1,6 @@
 import {
-  Component, NgModule,
+  Component,
 } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { LibraryModule } from 'src/app/components/library/library.module';
 
 @Component({
   selector: 'leads-ticker',
@@ -11,13 +9,3 @@ import { LibraryModule } from 'src/app/components/library/library.module';
 
 export class LeadsTickerComponent {
 }
-
-@NgModule({
-  imports: [
-    CommonModule,
-    LibraryModule,
-  ],
-  declarations: [LeadsTickerComponent],
-  exports: [LeadsTickerComponent],
-})
-export class LeadsTickerModule { }

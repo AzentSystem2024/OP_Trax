@@ -26,11 +26,11 @@ import {
   DxValidatorModule,
 } from 'devextreme-angular';
 import { ApplyPipeModule } from 'src/app/pipes/apply.pipe';
-import { ContactStatusModule } from 'src/app/components/utils/contact-status/contact-status.component';
-import { FormPhotoModule } from 'src/app/components/utils/form-photo/form-photo.component';
-import { FormPopupModule } from 'src/app/components/utils/form-popup/form-popup.component';
-import { FormTextboxModule } from 'src/app/components/utils/form-textbox.component';
-import { OpportunityTileModule } from 'src/app/components/utils/opportunity-tile/opportunity-tile.component';
+import { ContactStatusComponent } from '../utils/contact-status/contact-status.component';
+import { FormPhotoComponent } from '../utils/form-photo/form-photo.component';
+import { FormPopupComponent } from '../utils/form-popup/form-popup.component';
+import { FormTextboxComponent } from '../utils/form-textbox.component';
+import { OpportunityTileComponent } from '../utils/opportunity-tile/opportunity-tile.component';
 import { AppFooterComponent } from './app-footer/app-footer.component';
 import { AppHeaderComponent } from './app-header/app-header.component';
 import { CardActivitiesComponent } from './card-activities/card-activities.component';
@@ -61,7 +61,7 @@ import { UserAvatarComponent } from './user-avatar/user-avatar.component';
 import { UserMenuSectionComponent } from './user-menu-section/user-menu-section.component';
 import { UserPanelComponent } from './user-panel/user-panel.component';
 
-const libraryComponents = [
+const uiComponents = [
   AppFooterComponent,
   AppHeaderComponent,
   CardActivitiesComponent,
@@ -91,6 +91,11 @@ const libraryComponents = [
   UserAvatarComponent,
   UserMenuSectionComponent,
   UserPanelComponent,
+  ContactStatusComponent,
+  FormPhotoComponent,
+  FormPopupComponent,
+  FormTextboxComponent,
+  OpportunityTileComponent,
 ];
 
 @NgModule({
@@ -120,14 +125,9 @@ const libraryComponents = [
     DxValidationGroupModule,
     DxValidatorModule,
     ApplyPipeModule,
-    ContactStatusModule,
-    FormPhotoModule,
-    FormPopupModule,
-    FormTextboxModule,
-    OpportunityTileModule,
   ],
-  declarations: libraryComponents,
-  exports: libraryComponents,
+  declarations: uiComponents,
+  exports: uiComponents,
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
 })
 export class LibraryModule {}

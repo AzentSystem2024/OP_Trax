@@ -1,11 +1,7 @@
 import {
   Component,
-  NgModule,
   Input,
 } from '@angular/core';
-import { LibraryModule } from '../../library/library.module';
-import { DxDataGridModule } from 'devextreme-angular/ui/data-grid';
-import { DxBulletModule } from 'devextreme-angular/ui/bullet';
 import { SalesByState } from 'src/app/types/analytics';
 
 @Component({
@@ -16,14 +12,3 @@ import { SalesByState } from 'src/app/types/analytics';
 export class RevenueAnalysisCardComponent {
   @Input() data: SalesByState;
 }
-
-@NgModule({
-  imports: [
-    LibraryModule,
-    DxDataGridModule,
-    DxBulletModule,
-  ],
-  declarations: [RevenueAnalysisCardComponent],
-  exports: [RevenueAnalysisCardComponent],
-})
-export class RevenueAnalysisCardModule { }

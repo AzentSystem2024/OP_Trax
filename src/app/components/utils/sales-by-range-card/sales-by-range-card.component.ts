@@ -1,12 +1,7 @@
 import {
   Component,
-  NgModule,
   Input,
 } from '@angular/core';
-import { LibraryModule } from '../../library/library.module';
-import { DxPieChartModule } from 'devextreme-angular/ui/pie-chart';
-import { DxChartModule } from 'devextreme-angular/ui/chart';
-import { DxoValueAxisModule } from 'devextreme-angular/ui/nested';
 import { SalesOrOpportunitiesByCategory } from 'src/app/types/analytics';
 
 @Component({
@@ -21,15 +16,3 @@ export class SalesByRangeCardComponent {
     return arg.percentText;
   }
 }
-
-@NgModule({
-  imports: [
-    LibraryModule,
-    DxPieChartModule,
-    DxChartModule,
-    DxoValueAxisModule,
-  ],
-  declarations: [SalesByRangeCardComponent],
-  exports: [SalesByRangeCardComponent],
-})
-export class SalesByRangeCardModule { }

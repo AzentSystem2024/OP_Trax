@@ -6,9 +6,6 @@ import {
   DxValidatorModule,
   DxScrollViewModule
 } from 'devextreme-angular';
-import { FormTextboxModule } from 'src/app/components/utils/form-textbox.component';
-import { FormPhotoModule } from 'src/app/components/utils/form-photo/form-photo.component';
-import { ApplyPipeModule } from 'src/app/pipes/apply.pipe';
 import { ScreenService } from 'src/app/shared';
 import { getSizeQualifier } from 'src/app/services/screen.service';
 

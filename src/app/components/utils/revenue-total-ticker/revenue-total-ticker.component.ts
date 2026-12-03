@@ -1,9 +1,7 @@
 import {
-  Component, NgModule, Input,
+  Component, Input,
 } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { Sales } from 'src/app/types/analytics';
-import { LibraryModule } from 'src/app/components/library/library.module';
 
 @Component({
   selector: 'revenue-total-ticker',
@@ -13,13 +11,3 @@ import { LibraryModule } from 'src/app/components/library/library.module';
 export class RevenueTotalTickerComponent {
   @Input() data: Sales = null;
 }
-
-@NgModule({
-  imports: [
-    CommonModule,
-    LibraryModule,
-  ],
-  declarations: [RevenueTotalTickerComponent],
-  exports: [RevenueTotalTickerComponent],
-})
-export class RevenueTotalTickerModule { }

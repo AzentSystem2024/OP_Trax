@@ -23,11 +23,6 @@ import {
   DxValidationGroupModule,
 } from 'devextreme-angular';
 import { DxButtonTypes } from 'devextreme-angular/ui/button';
-import {
-  FormTextboxModule,
-  FormPhotoModule,
-  ContactStatusModule,
-} from 'src/app/components';
 import { ScreenService, DataService } from 'src/app/shared';
 import { distinctUntilChanged, Subject, Subscription} from 'rxjs';
 import { Contact } from 'src/app/types/contact';

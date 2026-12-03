@@ -1,13 +1,9 @@
 import {
   Component,
-  NgModule,
   Input,
   Output,
   EventEmitter,
 } from '@angular/core';
-import { LibraryModule } from '../../library/library.module';
-import { DxChartModule } from 'devextreme-angular/ui/chart';
-import { DxDropDownButtonModule } from 'devextreme-angular/ui/drop-down-button';
 import { Sale } from 'src/app/types/analytics';
 
 @Component({
@@ -32,14 +28,3 @@ export class SalesPerformanceCardComponent {
     this.performancePeriodChanged.emit(event);
   }
 }
-
-@NgModule({
-  imports: [
-    LibraryModule,
-    DxChartModule,
-    DxDropDownButtonModule,
-  ],
-  declarations: [SalesPerformanceCardComponent],
-  exports: [SalesPerformanceCardComponent],
-})
-export class SalesPerformanceCardModule { }

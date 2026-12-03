@@ -1,10 +1,7 @@
 import {
   Component,
-  NgModule,
   Input,
 } from '@angular/core';
-import { LibraryModule } from '../../library/library.module';
-import { DxPieChartModule } from 'devextreme-angular/ui/pie-chart';
 import { SalesByState } from 'src/app/types/analytics';
 
 @Component({
@@ -18,13 +15,3 @@ export class RevenueSnapshotByStatesCardComponent {
     return arg.percentText;
   }
 }
-
-@NgModule({
-  imports: [
-    LibraryModule,
-    DxPieChartModule,
-  ],
-  declarations: [RevenueSnapshotByStatesCardComponent],
-  exports: [RevenueSnapshotByStatesCardComponent],
-})
-export class RevenueSnapshotByStatesCardModule { }
