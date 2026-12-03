@@ -1,9 +1,7 @@
-import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import {
   DxButtonModule,
   DxCheckBoxModule,
-  DxDataGridModule,
   DxDateBoxModule,
   DxDropDownBoxModule,
   DxDropDownButtonModule,
@@ -20,17 +18,13 @@ import {
   DxValidationGroupModule,
   DxValidatorModule,
 } from 'devextreme-angular';
-import { FormPopupModule } from 'src/app/components';
-import { LibraryModule } from 'src/app/components/library/library.module';
+import { SharedModule } from 'src/app/shared/shared.module';
 
 @NgModule({
   imports: [
-    CommonModule,
-    LibraryModule,
-    FormPopupModule,
+    SharedModule,
     DxButtonModule,
     DxCheckBoxModule,
-    DxDataGridModule,
     DxDateBoxModule,
     DxDropDownBoxModule,
     DxDropDownButtonModule,

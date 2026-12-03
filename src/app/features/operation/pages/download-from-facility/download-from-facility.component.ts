@@ -28,7 +28,6 @@ import { DxToastModule } from 'devextreme-angular';
 import { Subscription, forkJoin } from 'rxjs';
 import { NavigationEnd, NavigationStart, Router } from '@angular/router';
 import { SystemServicesService } from '../../../../pages/SYSTEM PAGES/system-services.service';
-import { FormPopupModule } from 'src/app/components';
 import { InactivityService } from 'src/app/shared/inactivity.service';
 import { NotificationService } from 'src/app/shared/notification.service';
 

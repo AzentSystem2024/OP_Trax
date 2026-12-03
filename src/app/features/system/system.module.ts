@@ -1,10 +1,8 @@
 import { NgModule } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { SystemRoutingModule } from './system-routing.module';
 import {
   DxButtonModule,
   DxCheckBoxModule,
-  DxDataGridModule,
   DxDateBoxModule,
   DxDropDownBoxModule,
   DxDropDownButtonModule,
@@ -28,8 +26,7 @@ import {
 } from 'devextreme-angular';
 import { DxTabsModule } from 'devextreme-angular/ui/tabs';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
-import { FormPopupModule } from 'src/app/components';
-import { LibraryModule } from 'src/app/components/library/library.module';
+import { SharedModule } from 'src/app/shared/shared.module';
 import { AutoDownloadSettingsComponent } from 'src/app/pages/ACTIVITY/download-settings/auto-download-settings.component';
 import { DownloadLogViewComponent } from 'src/app/pages/LOGS/download-log-view/download-log-view.component';
 import { ChangePasswordComponent } from 'src/app/pages/PROFILE PAGES/change-password/change-password.component';
@@ -59,12 +56,9 @@ import { NotificationSettingsComponent } from './pages/notificarion-settings/not
     DownloadLogViewComponent,
   ],
   imports: [
-    CommonModule,
+    SharedModule,
     SystemRoutingModule,
     AboutPageComponent,
-    FormPopupModule,
-    LibraryModule,
-    DxDataGridModule,
     DxButtonModule,
     DxDropDownButtonModule,
     DxDateBoxModule,

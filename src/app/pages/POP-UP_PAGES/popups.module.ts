@@ -1,10 +1,7 @@
-import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
-import { ReactiveFormsModule } from '@angular/forms';
 import {
   DxButtonModule,
   DxCheckBoxModule,
-  DxDataGridModule,
   DxFormModule,
   DxLoadPanelModule,
   DxProgressBarModule,
@@ -17,7 +14,7 @@ import {
   DxValidationGroupModule,
   DxValidatorModule,
 } from 'devextreme-angular';
-import { FormPhotoUploaderModule, FormTextboxModule } from 'src/app/components';
+import { SharedModule } from 'src/app/shared/shared.module';
 import { ImportMasterDataFormComponent } from './import-master-data-form/import-master-data-form.component';
 import { SubDepartmentNewFormComponent } from './sub-department-new-form/sub-department-new-form.component';
 import { ViewImportedMasterDataFormComponent } from './view-imported-master-data-form/view-imported-master-data-form.component';
@@ -29,13 +26,9 @@ import { ViewImportedMasterDataFormComponent } from './view-imported-master-data
     ViewImportedMasterDataFormComponent,
   ],
   imports: [
-    CommonModule,
-    ReactiveFormsModule,
-    FormPhotoUploaderModule,
-    FormTextboxModule,
+    SharedModule,
     DxButtonModule,
     DxCheckBoxModule,
-    DxDataGridModule,
     DxFormModule,
     DxLoadPanelModule,
     DxProgressBarModule,

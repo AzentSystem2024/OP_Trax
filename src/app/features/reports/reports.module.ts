@@ -1,12 +1,9 @@
 import { NgModule } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { ReportsRoutingModule } from './reports-routing.module';
-import { ReactiveFormsModule } from '@angular/forms';
 import {
   DxAccordionModule,
   DxButtonModule,
   DxCheckBoxModule,
-  DxDataGridModule,
   DxDateBoxModule,
   DxDropDownBoxModule,
   DxDropDownButtonModule,
@@ -29,21 +26,19 @@ import {
   DxValidatorModule,
 } from 'devextreme-angular';
 import { DxoSummaryModule } from 'devextreme-angular/ui/nested';
-import { FormPopupModule } from 'src/app/components';
 import { MastersPopupsModule } from '../masters/masters.module';
+import { SharedModule } from 'src/app/shared/shared.module';
 import { GroupingDetailsReportComponent } from './pages/grouping-details-report/grouping-details-report.component';
 
 
 @NgModule({
   declarations: [GroupingDetailsReportComponent],
   imports: [
-    CommonModule,
-    ReactiveFormsModule,
+    SharedModule,
     ReportsRoutingModule,
     DxAccordionModule,
     DxButtonModule,
     DxCheckBoxModule,
-    DxDataGridModule,
     DxDateBoxModule,
     DxDropDownBoxModule,
     DxDropDownButtonModule,
@@ -65,7 +60,6 @@ import { GroupingDetailsReportComponent } from './pages/grouping-details-report/
     DxValidationSummaryModule,
     DxValidatorModule,
     DxoSummaryModule,
-    FormPopupModule,
     MastersPopupsModule,
   ]
 })

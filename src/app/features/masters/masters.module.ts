@@ -1,11 +1,9 @@
 import { NgModule } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { MastersRoutingModule } from './masters-routing.module';
 import {
   DxBoxModule,
   DxButtonModule,
   DxCheckBoxModule,
-  DxDataGridModule,
   DxDropDownBoxModule,
   DxDropDownButtonModule,
   DxFileUploaderModule,
@@ -32,13 +30,8 @@ import {
   DxTabsModule,
   DxTreeViewModule,
 } from 'devextreme-angular';
-import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { DxoSummaryModule } from 'devextreme-angular/ui/nested';
-import {
-  FormPhotoUploaderModule,
-  FormPopupModule,
-  FormTextboxModule,
-} from 'src/app/components';
+import { SharedModule } from 'src/app/shared/shared.module';
 import { ADOCGroupComponent } from './pages/adoc-category/adoc-group.component';
 import { ADOCClassComponent } from './pages/adoc-class/adoc-class.component';
 import { AdocCountingRulesComponent } from './pages/adoc-counting-rules/adoc-counting-rules.component';
@@ -63,7 +56,6 @@ import { CPTTypeComponent } from './pages/cpt-type/cpt-type.component';
 import { CptTypeNewFormComponent } from './pages/cpt-master/pop-up-pages/cpt-type-new-form/cpt-type-new-form.component';
 import { CPTWeightageComponent } from './pages/cpt-weightage/cpt-weightage.component';
 import { DepartmentListComponent } from './pages/department/department-list.component';
-import { LibraryModule } from 'src/app/components/library/library.module';
 import { DepartmentNewFormComponent } from './pages/department/pop-up-pages/department-new-form/department-new-form.component';
 import { DepartmentEditFormComponent } from './pages/department/pop-up-pages/department-edit-form/department-edit-form.component';
 import { FacilityListComponent } from './pages/facility/facility-list.component';
@@ -116,13 +108,10 @@ import { ResetPasswordModule } from '../system/pages/security-policy/pop-up-page
     UserNewFormComponent,
   ],
   imports: [
-    CommonModule,
-    FormsModule,
-    ReactiveFormsModule,
+    SharedModule,
     DxBoxModule,
     DxButtonModule,
     DxCheckBoxModule,
-    DxDataGridModule,
     DxDateBoxModule,
     DxDropDownBoxModule,
     DxDropDownButtonModule,
@@ -147,8 +136,6 @@ import { ResetPasswordModule } from '../system/pages/security-policy/pop-up-page
     DxValidationGroupModule,
     DxValidatorModule,
     DxoSummaryModule,
-    FormPhotoUploaderModule,
-    FormTextboxModule,
     ResetPasswordModule,
   ],
   exports: [
@@ -182,11 +169,10 @@ export class MastersPopupsModule {}
 @NgModule({
   declarations: [ADOCGroupComponent, ADOCClassComponent, AdocCountingRulesComponent, AdocPriceMasterComponent, ClinicianComponent, ClinicianCategoryComponent, ClinicianMajorComponent, ClinicianProfessionComponent, CPTCostingDepartmentAllocationComponent, CPTMasterComponent, CPTTypeComponent, CPTWeightageComponent, DepartmentListComponent, FacilityListComponent, FacilityGroupListComponent, FacilityMultiplierMasterComponent, FacilityRegionComponent, FacilityTypeComponent, IcdAdocMappingComponent, ImportMasterDataComponent, InsuranceMasterComponent, SpecialityComponent, SubDepartmentListComponent, UserComponent, UserLevelMasterComponent],
   imports: [
-    CommonModule,
+    SharedModule,
     MastersRoutingModule,
     DxButtonModule,
     DxCheckBoxModule,
-    DxDataGridModule,
     DxDropDownButtonModule,
     DxFormModule,
     DxLookupModule,
@@ -199,9 +185,7 @@ export class MastersPopupsModule {}
     DxDateBoxModule,
     DxNumberBoxModule,
     MastersPopupsModule,
-    FormPopupModule,
     DxTagBoxModule,
-    LibraryModule,
     DxTooltipModule,
     DxRadioGroupModule,
     PopupsModule,
