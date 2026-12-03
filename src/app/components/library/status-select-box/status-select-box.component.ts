@@ -1,5 +1,5 @@
 import {
-  Component, EventEmitter, Input, NgModule, Output,
+  Component, EventEmitter, Input, Output,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { DxSelectBoxModule, DxTextBoxModule } from 'devextreme-angular';
@@ -14,7 +14,7 @@ import { ThemeService } from 'src/app/services/theme.service';
   styleUrls: ['./status-select-box.component.scss'],
 })
 export class StatusSelectBoxComponent {
-  @Input() value: string;
+  @Input() value: string = '';
 
   @Input() label = '';
 
@@ -26,21 +26,10 @@ export class StatusSelectBoxComponent {
 
   @Input() labelMode: any = this.theme.isFluent() ? 'outside' : undefined;
 
-  @Input() classList;
+  @Input() classList: string = '';
 
   @Output() valueChange = new EventEmitter<string>();
 
   constructor(private theme: ThemeService) {}
 
 }
-
-@NgModule({
-  imports: [
-    DxSelectBoxModule,
-    DxTextBoxModule,
-    ContactStatusModule,
-    CommonModule],
-  declarations: [StatusSelectBoxComponent],
-  exports: [StatusSelectBoxComponent],
-})
-export class StatusSelectBoxModule {}

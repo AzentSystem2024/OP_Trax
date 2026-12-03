@@ -63,7 +63,7 @@ import { CPTTypeComponent } from './pages/cpt-type/cpt-type.component';
 import { CptTypeNewFormComponent } from './pages/cpt-master/pop-up-pages/cpt-type-new-form/cpt-type-new-form.component';
 import { CPTWeightageComponent } from './pages/cpt-weightage/cpt-weightage.component';
 import { DepartmentListComponent } from './pages/department/department-list.component';
-import { ContactPanelModule } from 'src/app/components/library/contact-panel/contact-panel.component';
+import { LibraryModule } from 'src/app/components/library/library.module';
 import { DepartmentNewFormComponent } from './pages/department/pop-up-pages/department-new-form/department-new-form.component';
 import { DepartmentEditFormComponent } from './pages/department/pop-up-pages/department-edit-form/department-edit-form.component';
 import { FacilityListComponent } from './pages/facility/facility-list.component';
@@ -201,7 +201,7 @@ export class MastersPopupsModule {}
     MastersPopupsModule,
     FormPopupModule,
     DxTagBoxModule,
-    ContactPanelModule,
+    LibraryModule,
     DxTooltipModule,
     DxRadioGroupModule,
     PopupsModule,

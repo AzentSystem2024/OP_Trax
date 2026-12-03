@@ -12,11 +12,7 @@ import { CommonModule } from '@angular/common';
 
 import { Router, RouterModule, NavigationEnd, Event } from '@angular/router';
 import { ScreenService, AppInfoService, ActivityService } from '../../shared';
-import {
-  SideNavigationMenuModule,
-  AppHeaderModule,
-  AppFooterModule,
-} from '../../components';
+import { LibraryModule } from '../../components/library/library.module';
 import {
   DxButtonModule,
   DxSortableModule,
@@ -243,11 +239,9 @@ export class SideNavOuterToolbarComponent implements OnInit, OnDestroy {
 @NgModule({
   imports: [
     RouterModule,
-    SideNavigationMenuModule,
+    LibraryModule,
     DxDrawerModule,
-    AppHeaderModule,
     CommonModule,
-    AppFooterModule,
     DxButtonModule,
     DxSortableModule,
     DxTabPanelModule,

@@ -1,5 +1,5 @@
 import {
-  Component, Input, NgModule
+  Component, Input
 } from '@angular/core';
 
 @Component({
@@ -11,9 +11,3 @@ import {
 export class UserAvatarComponent {
   @Input() dataLetters: string | null;
 }
-
-@NgModule({
-  declarations: [UserAvatarComponent],
-  exports: [UserAvatarComponent],
-})
-export class UserAvatarModule { }

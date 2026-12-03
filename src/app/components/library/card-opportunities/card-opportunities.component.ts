@@ -1,5 +1,5 @@
 import {
-  Component, Input, NgModule, OnChanges, SimpleChanges,
+  Component, Input, OnChanges, SimpleChanges,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import {
@@ -32,16 +32,3 @@ export class CardOpportunitiesComponent implements OnChanges {
     constructor(private notificationService: NotificationService) {
     }
 }
-
-@NgModule({
-  imports: [
-    DxButtonModule,
-    DxLoadPanelModule,
-    OpportunityTileModule,
-
-    CommonModule,
-  ],
-  declarations: [CardOpportunitiesComponent],
-  exports: [CardOpportunitiesComponent],
-})
-export class CardOpportunitiesModule { }

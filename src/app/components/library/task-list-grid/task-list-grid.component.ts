@@ -1,5 +1,5 @@
 import {
-  Component, NgModule, ViewChild, EventEmitter, Output, Input, SimpleChanges, OnChanges,
+  Component, ViewChild, EventEmitter, Output, Input, SimpleChanges, OnChanges,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
@@ -16,7 +16,6 @@ import {
 import { DxDataGridTypes } from 'devextreme-angular/ui/data-grid';
 import { DxTabsTypes } from 'devextreme-angular/ui/tabs';
 import {
-  StatusIndicatorModule,
 } from 'src/app/components';
 import { exportDataGrid as exportToPdf } from 'devextreme/pdf_exporter';
 import { exportDataGrid as exportToXLSX } from 'devextreme/excel_exporter';
@@ -109,14 +108,3 @@ export class TaskListGridComponent implements OnChanges {
     }
   };
 }
-
-@NgModule({ exports: [TaskListGridComponent],
-    declarations: [TaskListGridComponent], imports: [DxButtonModule,
-        DxDataGridModule,
-        DxDropDownButtonModule,
-        DxSelectBoxModule,
-        DxTextBoxModule,
-        DxToolbarModule,
-        StatusIndicatorModule,
-        CommonModule], providers: [provideHttpClient(withInterceptorsFromDi())] })
-export class TaskListModule { }

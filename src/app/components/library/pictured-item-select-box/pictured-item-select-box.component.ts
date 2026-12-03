@@ -1,5 +1,5 @@
 import {
-  Component, EventEmitter, Input, NgModule, Output,
+  Component, EventEmitter, Input, Output,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { DxSelectBoxModule, DxTextBoxModule } from 'devextreme-angular';
@@ -19,14 +19,3 @@ export class PicturedItemSelectBoxComponent {
 
   @Output() valueChange = new EventEmitter<string>();
 }
-
-@NgModule({
-  imports: [
-    ApplyPipeModule,
-    DxSelectBoxModule,
-    DxTextBoxModule,
-    CommonModule],
-  declarations: [PicturedItemSelectBoxComponent],
-  exports: [PicturedItemSelectBoxComponent],
-})
-export class PicturedItemSelectBoxModule {}

@@ -4,7 +4,6 @@ import {
   AfterViewInit,
   ChangeDetectorRef,
   Component,
-  NgModule,
   OnInit,
   QueryList,
   ViewChildren,
@@ -15,8 +14,6 @@ import {
   DxTextBoxModule,
 } from 'devextreme-angular';
 import { FormsModule } from '@angular/forms';
-import { CardAuthModule } from '../card-auth/card-auth.component';
-import { ResetPasswordFormModule } from '../reset-password-form/reset-password-form.component';
 import { SingleCardModule } from 'src/app/layouts';
 import { confirm } from 'devextreme/ui/dialog';
 import { InactivityService } from 'src/app/shared/inactivity.service';
@@ -54,9 +51,9 @@ export class TwoStepVerificationComponent implements OnInit, AfterViewInit {
 
   logData: any;
 
-  mfaEmail: boolean = null;
-  mfaWhatsapp: boolean = null;
-  mfaSMS: boolean = null;
+  mfaEmail: boolean | null = null;
+  mfaWhatsapp: boolean | null = null;
+  mfaSMS: boolean | null = null;
   mfaAuthenticator: boolean = false;
   isGoogleAuthSetup: boolean = false;
   qrCodeImageUrl: string = '';
@@ -404,18 +401,3 @@ export class TwoStepVerificationComponent implements OnInit, AfterViewInit {
     }, 1000);
   }
 }
-
-@NgModule({
-  imports: [
-    CommonModule,
-    CardAuthModule,
-    ResetPasswordFormModule,
-    DxButtonModule,
-    FormsModule,
-    SingleCardModule,
-    DxTextBoxModule,
-  ],
-  declarations: [TwoStepVerificationComponent],
-  exports: [TwoStepVerificationComponent],
-})
-export class TwoStepVerificationModule {}

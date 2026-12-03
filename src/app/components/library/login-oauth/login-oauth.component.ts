@@ -1,4 +1,4 @@
-import { Component, NgModule } from '@angular/core';
+import { Component } from '@angular/core';
 import { DxButtonModule, DxButtonTypes } from 'devextreme-angular/ui/button';
 import { ThemeService } from '../../../services/theme.service';
 
@@ -18,12 +18,3 @@ export class LoginOauthComponent {
 
 
 }
-
-@NgModule({
-  imports: [
-    DxButtonModule
-  ],
-  declarations: [LoginOauthComponent],
-  exports: [LoginOauthComponent],
-})
-export class LoginOauthModule { }

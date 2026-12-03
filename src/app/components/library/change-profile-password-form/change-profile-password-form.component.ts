@@ -3,7 +3,6 @@ import {
   Component,
   EventEmitter,
   Input,
-  NgModule,
   Output,
   ViewChild,
 } from '@angular/core';
@@ -15,7 +14,6 @@ import {
 } from 'src/app/components/utils/form-popup/form-popup.component';
 import {
   PasswordTextBoxComponent,
-  PasswordTextBoxModule,
 } from 'src/app/components/library/password-text-box/password-text-box.component';
 
 import { ValidationRule } from 'devextreme-angular/common';
@@ -75,16 +73,3 @@ export class ChangeProfilePasswordFormComponent {
     this.visibleChange.emit(this.visible);
   }
 }
-
-@NgModule({
-  imports: [
-    CommonModule,
-    DxFormModule,
-    DxLoadIndicatorModule,
-    PasswordTextBoxModule,
-    FormPopupModule,
-  ],
-  declarations: [ChangeProfilePasswordFormComponent],
-  exports: [ChangeProfilePasswordFormComponent],
-})
-export class ChangeProfilePasswordFormModule {}

@@ -2,7 +2,6 @@ import { SystemServicesService } from './../../../pages/SYSTEM PAGES/system-serv
 import { CommonModule } from '@angular/common';
 import {
   Component,
-  NgModule,
   Input,
   OnInit,
   OnDestroy,
@@ -10,7 +9,6 @@ import {
   QueryList,
 } from '@angular/core';
 import { Router, RouterModule } from '@angular/router';
-import { LoginOauthModule } from 'src/app/components/library/login-oauth/login-oauth.component';
 import { DxFormModule } from 'devextreme-angular/ui/form';
 import { DxLoadIndicatorModule } from 'devextreme-angular/ui/load-indicator';
 import { DxButtonModule, DxButtonTypes } from 'devextreme-angular/ui/button';
@@ -618,19 +616,3 @@ export class LoginFormComponent implements OnInit, OnDestroy {
     }
   }
 }
-@NgModule({
-  imports: [
-    CommonModule,
-    RouterModule,
-    LoginOauthModule,
-    DxFormModule,
-    DxLoadIndicatorModule,
-    DxButtonModule,
-    DxPopupModule,
-    DxTextBoxModule,
-    DxLoadPanelModule,
-  ],
-  declarations: [LoginFormComponent],
-  exports: [LoginFormComponent],
-})
-export class LoginFormModule {}

@@ -1,7 +1,7 @@
 import { Component, NgModule, Input } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { DxScrollViewModule } from 'devextreme-angular/ui/scroll-view';
-import { CardAuthModule } from '../../components/library/card-auth/card-auth.component';
+import { LibraryModule } from '../../components/library/library.module';
 import { DxLoadIndicatorModule } from 'devextreme-angular/ui/load-indicator';
 import { SharedServiceService } from 'src/app/services/shared-service.service';
 @Component({
@@ -29,7 +29,7 @@ export class SingleCardComponent {
   imports: [
     CommonModule,
     DxScrollViewModule,
-    CardAuthModule,
+    LibraryModule,
     DxLoadIndicatorModule,
   ],
   exports: [SingleCardComponent],

@@ -31,7 +31,7 @@ export class FacilityGroupNewFormComponent implements OnInit {
 
   onGroupCategoryChange(selectedValue: any) {
     const captionValue = this.FacilityLevelDatasource.find(
-      (data) => data.ID === selectedValue
+      (data: any) => data.ID === selectedValue
     );
     this.GroupNameCaption = `Enter Your ${captionValue.DESCRIPTION}`;
     this.isFacilityGroupVisible = true;

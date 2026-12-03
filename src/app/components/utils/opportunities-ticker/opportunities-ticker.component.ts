@@ -3,7 +3,7 @@ import {
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { SalesOrOpportunitiesByCategory } from 'src/app/types/analytics';
-import { TickerCardModule } from 'src/app/components/library/ticker-card/ticker-card.component';
+import { LibraryModule } from 'src/app/components/library/library.module';
 
 @Component({
   selector: 'opportunities-ticker',
@@ -17,7 +17,7 @@ export class OpportunitiesTickerComponent {
 @NgModule({
   imports: [
     CommonModule,
-    TickerCardModule,
+    LibraryModule,
   ],
   declarations: [OpportunitiesTickerComponent],
   exports: [OpportunitiesTickerComponent],

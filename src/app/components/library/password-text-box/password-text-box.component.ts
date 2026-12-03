@@ -2,7 +2,6 @@ import {
   Component,
   EventEmitter,
   Input,
-  NgModule,
   Output, 
   ViewChild,
 } from '@angular/core';
@@ -57,16 +56,3 @@ export class PasswordTextBoxComponent {
     this.validator?.instance.validate();
   }
 }
-
-@NgModule({
-  imports: [
-    ApplyPipeModule,
-    DxSelectBoxModule,
-    DxTextBoxModule,
-    ContactStatusModule,
-    DxValidatorModule,
-    CommonModule],
-  declarations: [PasswordTextBoxComponent],
-  exports: [PasswordTextBoxComponent],
-})
-export class PasswordTextBoxModule {}

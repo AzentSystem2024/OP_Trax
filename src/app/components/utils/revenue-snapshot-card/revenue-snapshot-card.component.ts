@@ -3,7 +3,7 @@ import {
   NgModule,
   Input,
 } from '@angular/core';
-import { CardAnalyticsModule } from '../../library/card-analytics/card-analytics.component';
+import { LibraryModule } from '../../library/library.module';
 import { DxPieChartModule } from 'devextreme-angular/ui/pie-chart';
 import { SalesByStateAndCity } from 'src/app/types/analytics';
 
@@ -21,7 +21,7 @@ export class RevenueSnapshotCardComponent {
 
 @NgModule({
   imports: [
-    CardAnalyticsModule,
+    LibraryModule,
     DxPieChartModule,
   ],
   declarations: [RevenueSnapshotCardComponent],

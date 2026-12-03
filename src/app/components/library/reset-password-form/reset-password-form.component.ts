@@ -1,7 +1,6 @@
 import { CommonModule } from '@angular/common';
 import {
   Component,
-  NgModule,
   Input,
   OnInit,
   ViewChildren,
@@ -38,9 +37,9 @@ const notificationText =
 export class ResetPasswordFormComponent implements OnInit, OnDestroy {
   @Input() buttonLink = '/auth/login';
   @ViewChild('validationGroup', { static: true })
-  validationGroup: DxValidationGroupComponent;
+  validationGroup!: DxValidationGroupComponent;
   @ViewChildren('otp1, otp2, otp3, otp4, otp5, otp6')
-  otpInputs: QueryList<DxTextBoxComponent>;
+  otpInputs!: QueryList<DxTextBoxComponent>;
   formData: any = {};
   otpSent: boolean = false;
   otpVerified: boolean = false;
@@ -65,7 +64,7 @@ export class ResetPasswordFormComponent implements OnInit, OnDestroy {
     { type: 'required', message: 'Email or Phone number is required' },
     {
       type: 'custom',
-      validationCallback: (e) => this.validateEmailOrPhone(e.value),
+      validationCallback: (e: any) => this.validateEmailOrPhone(e.value),
       message: 'Invalid email or phone number format',
     },
   ];
@@ -418,18 +417,3 @@ export class ResetPasswordFormComponent implements OnInit, OnDestroy {
     this.router.navigate(['/auth/login']); // Adjust the route to your actual login page path
   }
 }
-@NgModule({
-  imports: [
-    CommonModule,
-    RouterModule,
-    DxFormModule,
-    DxLoadIndicatorModule,
-    DxButtonModule,
-    DxTextBoxModule,
-    DxValidatorModule,
-    DxValidationGroupModule,
-  ],
-  declarations: [ResetPasswordFormComponent],
-  exports: [ResetPasswordFormComponent],
-})
-export class ResetPasswordFormModule {}

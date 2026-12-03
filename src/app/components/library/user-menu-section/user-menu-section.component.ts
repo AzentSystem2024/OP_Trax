@@ -1,4 +1,4 @@
-import { Component, NgModule, Input, ViewChild, ElementRef } from '@angular/core';
+import { Component, Input, ViewChild, ElementRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
 import { DxListModule, DxListTypes } from 'devextreme-angular/ui/list';
@@ -29,13 +29,3 @@ export class UserMenuSectionComponent {
     e.itemData?.onClick();
   }
 }
-
-@NgModule({
-  imports: [
-    DxListModule,
-    CommonModule,
-  ],
-  declarations: [UserMenuSectionComponent],
-  exports: [UserMenuSectionComponent],
-})
-export class UserMenuSectionModule { }

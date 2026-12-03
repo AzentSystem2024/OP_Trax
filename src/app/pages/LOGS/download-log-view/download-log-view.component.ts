@@ -13,7 +13,7 @@ import { DownloadSettingsService } from 'src/app/services/download-settings.serv
 })
 export class DownloadLogViewComponent {
   @ViewChild(DxDataGridComponent, { static: true })
-  dataGrid: DxDataGridComponent;
+  dataGrid!: DxDataGridComponent;
 
   readonly allowedPageSizes: any = [5, 10, 'all'];
   displayMode: any = 'full';

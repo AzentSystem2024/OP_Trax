@@ -1,7 +1,6 @@
 import { AuthService, DataService } from 'src/app/shared';
 import {
   Component,
-  NgModule,
   Output,
   Input,
   EventEmitter,
@@ -210,11 +209,3 @@ export class SideNavigationMenuComponent
     return rootMenus;
   }
 }
-
-@NgModule({
-  imports: [DxTreeViewModule, DxTabPanelModule],
-  declarations: [SideNavigationMenuComponent],
-  exports: [SideNavigationMenuComponent],
-  schemas: [CUSTOM_ELEMENTS_SCHEMA],
-})
-export class SideNavigationMenuModule {}

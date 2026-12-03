@@ -1,23 +1,21 @@
 import { APP_INITIALIZER, NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
-import { DxSelectBoxModule } from 'devextreme-angular';
+import { DxButtonModule, DxFormModule, DxSelectBoxModule, DxTextBoxModule } from 'devextreme-angular';
 import { AppComponent } from './app.component';
 import { SideNavOuterToolbarModule, SingleCardModule } from './layouts';
+import { LibraryModule } from './components/library/library.module';
 import {
-  AppFooterModule,
-  ResetPasswordFormModule,
-  CreateAccountFormModule,
-  ChangePasswordFormModule,
-  LoginFormModule,
-} from './components';
-import { HTTP_INTERCEPTORS, HttpClientModule } from '@angular/common/http';
+  HTTP_INTERCEPTORS,
+  HttpClientModule,
+  provideHttpClient,
+  withInterceptorsFromDi,
+} from '@angular/common/http';
 import { AuthService, ScreenService, AppInfoService } from './shared';
 import { UnauthenticatedContentModule } from './layouts/unauthenticated-content/unauthenticated-content';
 import { AppRoutingModule } from './app-routing.module';
 import { ThemeService } from './shared';
-import { DxFormModule } from 'devextreme-angular';
-import { ReactiveFormsModule } from '@angular/forms';
-import { TaskListModule } from 'src/app/components/library/task-list-grid/task-list-grid.component';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { TwoStepVerificationComponent } from './components/library/two-step-verification/two-step-verification.component';
 import { MastersModule, MastersPopupsModule } from './features/masters/masters.module';
 import { ResetPasswordModule } from './features/system/pages/security-policy/pop-up-pages/reset-password/reset-password.component';
 import { PopupsModule } from './pages/POP-UP_PAGES/popups.module';
@@ -36,24 +34,22 @@ export function initializeApp(configService: ConfigService) {
   return () => configService.load(); // Angular waits for this before bootstrapping
 }
 @NgModule({
-  declarations: [AppComponent],
+  declarations: [AppComponent, TwoStepVerificationComponent],
   imports: [
-    TaskListModule,
+    LibraryModule,
     BrowserModule,
     SideNavOuterToolbarModule,
     SingleCardModule,
-    AppFooterModule,
-    ResetPasswordFormModule,
-    CreateAccountFormModule,
-    ChangePasswordFormModule,
-    LoginFormModule,
     UnauthenticatedContentModule,
     AppRoutingModule,
     DxSelectBoxModule,
+    DxButtonModule,
+    DxTextBoxModule,
     HomeModule,
     OperationModule,
     DxFormModule,
     ReactiveFormsModule,
+    FormsModule,
     MastersModule,
     MastersPopupsModule,
     ResetPasswordModule,
@@ -75,6 +71,7 @@ export function initializeApp(configService: ConfigService) {
       deps: [ConfigService],
       multi: true,
     },
+    provideHttpClient(withInterceptorsFromDi()),
   ],
   bootstrap: [AppComponent],
 })

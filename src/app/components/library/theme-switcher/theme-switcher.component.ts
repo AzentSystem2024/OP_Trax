@@ -1,5 +1,5 @@
 import {
-  Component, NgModule,
+  Component,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { DxButtonModule } from 'devextreme-angular';
@@ -24,10 +24,3 @@ export class ThemeSwitcherComponent {
     this.themeService.switchTheme();
   }
 }
-
-@NgModule({
-  imports: [CommonModule, DxButtonModule],
-  declarations: [ThemeSwitcherComponent],
-  exports: [ThemeSwitcherComponent],
-})
-export class ThemeSwitcherModule { }

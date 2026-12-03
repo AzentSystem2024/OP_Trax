@@ -131,7 +131,6 @@ export class GroupingDetailsReportComponent implements OnInit {
   ColumnNames: any;
   memorise_Dropdown_DataList: any;
   isFilterOpened = false; //filter row enable-desable variable
-  GridSource: any;
   isEmptyDatagrid: boolean = true;
   summaryColumnsData: any;
   columndata: any;
@@ -301,11 +300,6 @@ export class GroupingDetailsReportComponent implements OnInit {
         0,
       );
     }
-  }
-
-  //=====================Search on Each Column===========
-  applyFilter() {
-    this.GridSource.filter();
   }
 
   //============Get search parameters dropdown values=======

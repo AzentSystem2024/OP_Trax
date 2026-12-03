@@ -1,5 +1,5 @@
 import {
-  Component, Input, NgModule, OnChanges, SimpleChanges, ViewChild,
+  Component, Input, OnChanges, SimpleChanges, ViewChild,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import {
@@ -43,10 +43,3 @@ export class CardTasksComponent implements OnChanges {
     this.currentTasks.splice(toIndex, 0, e.itemData);
   }
 }
-
-@NgModule({
-  imports: [DxDataGridModule, DxLoadPanelModule, CommonModule],
-  declarations: [CardTasksComponent],
-  exports: [CardTasksComponent],
-})
-export class CardTasksModule { }

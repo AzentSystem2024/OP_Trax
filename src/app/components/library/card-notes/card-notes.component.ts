@@ -1,6 +1,6 @@
 import { CommonModule } from '@angular/common';
 import {
-  Component, Input, NgModule, OnInit,
+  Component, Input, OnInit,
 } from '@angular/core';
 import {
   DxTextAreaModule,
@@ -40,18 +40,3 @@ export class CardNotesComponent {
     e.validationGroup.reset();
   };
 }
-
-@NgModule({
-  imports: [
-    DxTextAreaModule,
-    DxToolbarModule,
-    DxButtonModule,
-    DxValidationGroupModule,
-    DxValidatorModule,
-    DxScrollViewModule,
-    CommonModule,
-  ],
-  declarations: [CardNotesComponent],
-  exports: [CardNotesComponent],
-})
-export class CardNotesModule { }

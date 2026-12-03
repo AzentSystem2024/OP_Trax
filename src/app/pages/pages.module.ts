@@ -20,13 +20,8 @@ import {
   DxValidationGroupModule,
   DxValidatorModule,
 } from 'devextreme-angular';
-import {
-  CardAuthModule,
-  CreateAccountFormModule,
-  FormPopupModule,
-  LoginFormModule,
-  ResetPasswordFormModule,
-} from 'src/app/components';
+import { FormPopupModule } from 'src/app/components';
+import { LibraryModule } from 'src/app/components/library/library.module';
 import { AutoDownloadSettingsComponent } from './ACTIVITY/download-settings/auto-download-settings.component';
 import { ChangePasswordComponent } from './PROFILE PAGES/change-password/change-password.component';
 import { DownloadLogViewComponent } from './LOGS/download-log-view/download-log-view.component';
@@ -45,11 +40,8 @@ import { AppSignUpComponent } from './sign-up-form/sign-up-form.component';
   ],
   imports: [
     CommonModule,
-    CardAuthModule,
-    CreateAccountFormModule,
+    LibraryModule,
     FormPopupModule,
-    LoginFormModule,
-    ResetPasswordFormModule,
     DxButtonModule,
     DxCheckBoxModule,
     DxDataGridModule,

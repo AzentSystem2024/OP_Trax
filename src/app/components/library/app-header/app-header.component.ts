@@ -1,6 +1,5 @@
 import {
   Component,
-  NgModule,
   Input,
   Output,
   EventEmitter,
@@ -12,9 +11,7 @@ import { CommonModule } from '@angular/common';
 import { DxButtonModule } from 'devextreme-angular/ui/button';
 import { DxToolbarModule } from 'devextreme-angular/ui/toolbar';
 
-import { UserPanelModule } from '../user-panel/user-panel.component';
 import { AuthService, DataService, IUser } from 'src/app/shared';
-import { ThemeSwitcherModule } from 'src/app/components/library/theme-switcher/theme-switcher.component';
 import { DxTooltipModule } from 'devextreme-angular';
 import { Router } from '@angular/router';
 import { CustomReuseStrategy } from 'src/app/custom-reuse-strategy';
@@ -158,17 +155,3 @@ export class AppHeaderComponent implements OnInit, OnDestroy {
     this.menuToggle.emit();
   };
 }
-
-@NgModule({
-  imports: [
-    CommonModule,
-    DxButtonModule,
-    DxToolbarModule,
-    ThemeSwitcherModule,
-    UserPanelModule,
-    DxTooltipModule,
-  ],
-  declarations: [AppHeaderComponent],
-  exports: [AppHeaderComponent],
-})
-export class AppHeaderModule {}

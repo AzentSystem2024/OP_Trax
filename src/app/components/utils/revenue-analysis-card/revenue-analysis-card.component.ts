@@ -3,7 +3,7 @@ import {
   NgModule,
   Input,
 } from '@angular/core';
-import { CardAnalyticsModule } from '../../library/card-analytics/card-analytics.component';
+import { LibraryModule } from '../../library/library.module';
 import { DxDataGridModule } from 'devextreme-angular/ui/data-grid';
 import { DxBulletModule } from 'devextreme-angular/ui/bullet';
 import { SalesByState } from 'src/app/types/analytics';
@@ -19,7 +19,7 @@ export class RevenueAnalysisCardComponent {
 
 @NgModule({
   imports: [
-    CardAnalyticsModule,
+    LibraryModule,
     DxDataGridModule,
     DxBulletModule,
   ],

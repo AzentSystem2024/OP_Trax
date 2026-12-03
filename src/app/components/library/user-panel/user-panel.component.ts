@@ -1,9 +1,8 @@
-import { Component, NgModule, Input, ViewChild } from '@angular/core';
+import { Component, Input, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
 import { DxDropDownButtonModule } from 'devextreme-angular/ui/drop-down-button';
 import {
-  UserMenuSectionModule,
   UserMenuSectionComponent,
 } from '../user-menu-section/user-menu-section.component';
 import { IUser } from '../../../shared/auth.service';
@@ -42,10 +41,3 @@ export class UserPanelComponent {
     });
   }
 }
-
-@NgModule({
-  imports: [DxDropDownButtonModule, UserMenuSectionModule, CommonModule],
-  declarations: [UserPanelComponent],
-  exports: [UserPanelComponent],
-})
-export class UserPanelModule {}
