@@ -16,7 +16,6 @@ import { AppRoutingModule } from './app-routing.module';
 import { ThemeService } from './shared';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { TwoStepVerificationComponent } from './components/library/two-step-verification/two-step-verification.component';
-import { MastersModule, MastersPopupsModule } from './features/masters/masters.module';
 import { ResetPasswordModule } from './features/system/pages/security-policy/pop-up-pages/reset-password/reset-password.component';
 import { PopupsModule } from './pages/POP-UP_PAGES/popups.module';
 import { RouteReuseStrategy } from '@angular/router';
@@ -24,10 +23,6 @@ import { CustomReuseStrategy } from './custom-reuse-strategy';
 import { AuthInterceptor } from './services/auth.interceptor';
 
 import { ConfigService } from './services/config.service';
-import { OperationModule } from './features/operation/operation.module';
-import{ ReportsModule } from './features/reports/reports.module';
-import { SystemModule } from './features/system/system.module';
-
 
 export function initializeApp(configService: ConfigService) {
   return () => configService.load(); // Angular waits for this before bootstrapping
@@ -44,16 +39,11 @@ export function initializeApp(configService: ConfigService) {
     DxSelectBoxModule,
     DxButtonModule,
     DxTextBoxModule,
-    OperationModule,
     DxFormModule,
     ReactiveFormsModule,
     FormsModule,
-    MastersModule,
-    MastersPopupsModule,
     ResetPasswordModule,
     PopupsModule,
-    ReportsModule,
-    SystemModule,
   ],
   providers: [
     AuthService,

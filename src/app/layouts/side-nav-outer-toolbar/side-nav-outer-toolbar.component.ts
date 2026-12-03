@@ -64,9 +64,8 @@ export class SideNavOuterToolbarComponent implements OnInit, OnDestroy {
         const urlPath = event.urlAfterRedirects
           .split('?')[0]
           .replace(/^\/+/, '');
-        const tabExists = this.tabs.some(
-          (tab) =>
-            tab.path === urlPath || tab.path.replace(/^\/+/, '') === urlPath,
+        const tabExists = this.tabs.some((tab) =>
+          this.routeMatchesTab(tab.path, urlPath),
         );
         if (tabExists) {
           this.selectedRoute = event.urlAfterRedirects.split('?')[0];
@@ -76,6 +75,22 @@ export class SideNavOuterToolbarComponent implements OnInit, OnDestroy {
       }
     });
     inactiveservice.startTheInactiveService();
+  }
+
+  private routeMatchesTab(tabPath: string, routePath: string): boolean {
+    const normalizedTabPath = String(tabPath)
+      .split('?')[0]
+      .replace(/^\/+/, '')
+      .toLowerCase();
+    const normalizedRoutePath = String(routePath)
+      .split('?')[0]
+      .replace(/^\/+/, '')
+      .toLowerCase();
+
+    return (
+      normalizedRoutePath === normalizedTabPath ||
+      normalizedRoutePath.endsWith(`/${normalizedTabPath}`)
+    );
   }
 
   ngOnInit() {
@@ -207,7 +222,7 @@ export class SideNavOuterToolbarComponent implements OnInit, OnDestroy {
     if (this.tabs.length > 1) {
       const index = this.tabs.indexOf(tab);
       if (index > -1) {
-        const isCurrentRoute = this.router.url.replace(/^\/+/, '') === tab.path;
+        const isCurrentRoute = this.routeMatchesTab(tab.path, this.router.url);
         this.tabs.splice(index, 1);
         // Remove from reuse cache
         this.customReuseStrategy.removeStoredComponent(tab.path);

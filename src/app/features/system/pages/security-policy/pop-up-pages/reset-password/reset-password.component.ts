@@ -9,7 +9,6 @@ import {
   Output,
   SimpleChanges,
 } from '@angular/core';
-import { BrowserModule } from '@angular/platform-browser';
 import {
   DxButtonModule,
   DxPopupModule,
@@ -244,7 +243,6 @@ export class ResetPasswordComponent implements OnChanges {
     DxTextBoxModule,
     DxButtonModule,
     DxValidatorModule,
-    BrowserModule,
     DxTooltipModule,
     DxPopupModule,
   ],

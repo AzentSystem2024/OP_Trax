@@ -1,7 +1,6 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { AuthGuardService } from 'src/app/shared';
-import { SideNavOuterToolbarComponent } from 'src/app/layouts';
 import { CPTMasterComponent } from './pages/cpt-master/cpt-master.component';
 import { SpecialityComponent } from './pages/speciality/speciality.component';
 import { CPTTypeComponent } from './pages/cpt-type/cpt-type.component';
@@ -33,42 +32,36 @@ import { ExclusionInclusionComponent } from './pages/exclusion-inclusion/exclusi
 import { SpecialtyAdocMappingComponent } from './pages/specialty-adoc-mapping/specialty-adoc-mapping.component';
 
 const routes: Routes = [
-  {
-    path: '',
-    component: SideNavOuterToolbarComponent,
-    children: [
-      { path: 'clinician-major', component: ClinicianMajorComponent, canActivate: [AuthGuardService] },
-      { path: 'clinician-profession', component: ClinicianProfessionComponent, canActivate: [AuthGuardService] },
-      { path: 'clinician-category', component: ClinicianCategoryComponent, canActivate: [AuthGuardService] },
-      { path: 'clinicians', component: ClinicianComponent, canActivate: [AuthGuardService] },
-      { path: 'user-levels-Master', component: UserLevelMasterComponent, canActivate: [AuthGuardService] },
-      { path: 'user', component: UserComponent, canActivate: [AuthGuardService] },
-      { path: 'cpt-master-page', component: CPTMasterComponent, canActivate: [AuthGuardService] },
-      { path: 'cpt-type', component: CPTTypeComponent, canActivate: [AuthGuardService] },
-      { path: 'costing-department-allocation', component: CPTCostingDepartmentAllocationComponent, canActivate: [AuthGuardService] },
-      { path: 'speciality', component: SpecialityComponent, canActivate: [AuthGuardService] },
-      { path: 'facility-page', component: FacilityListComponent, canActivate: [AuthGuardService] },
-      { path: 'facility-group-page', component: FacilityGroupListComponent, canActivate: [AuthGuardService] },
-      { path: 'facility-type', component: FacilityTypeComponent, canActivate: [AuthGuardService] },
-      { path: 'facility-region-page', component: FacilityRegionComponent, canActivate: [AuthGuardService] },
-      { path: 'import-master-data', component: ImportMasterDataComponent, canActivate: [AuthGuardService] },
-      { path: 'department', component: DepartmentListComponent, canActivate: [AuthGuardService] },
-      { path: 'sub-department', component: SubDepartmentListComponent, canActivate: [AuthGuardService] },
-      { path: 'adoc-class', component: ADOCClassComponent, canActivate: [AuthGuardService] },
-      { path: 'icd-adoc-mapping', component: IcdAdocMappingComponent, canActivate: [AuthGuardService] },
-      { path: 'specialty-adoc-mapping', component: SpecialtyAdocMappingComponent, canActivate: [AuthGuardService] },
-      { path: 'specialty-ADOC-mapping', component: SpecialtyAdocMappingComponent, canActivate: [AuthGuardService] },
-      { path: 'icd-master', component: IcdMasterComponent, canActivate: [AuthGuardService] },
-      { path: 'adoc-group', component: ADOCGroupComponent, canActivate: [AuthGuardService] },
-      { path: 'adoc-counting-rules', component: AdocCountingRulesComponent, canActivate: [AuthGuardService] },
-      { path: 'custom-rules', component: CustomRulesComponent, canActivate: [AuthGuardService] },
-      { path: 'exclusion-inclusion', component: ExclusionInclusionComponent, canActivate: [AuthGuardService] },
-      { path: 'price', component: AdocPriceMasterComponent, canActivate: [AuthGuardService] },
-      { path: 'facility-multiplier', component: FacilityMultiplierMasterComponent, canActivate: [AuthGuardService] },
-      { path: 'cpt-weightage', component: CPTWeightageComponent, canActivate: [AuthGuardService] },
-      { path: 'insurance-master', component: InsuranceMasterComponent, canActivate: [AuthGuardService] },
-    ],
-  },
+  { path: 'clinician-major', component: ClinicianMajorComponent, canActivate: [AuthGuardService] },
+  { path: 'clinician-profession', component: ClinicianProfessionComponent, canActivate: [AuthGuardService] },
+  { path: 'clinician-category', component: ClinicianCategoryComponent, canActivate: [AuthGuardService] },
+  { path: 'clinicians', component: ClinicianComponent, canActivate: [AuthGuardService] },
+  { path: 'user-levels-Master', component: UserLevelMasterComponent, canActivate: [AuthGuardService] },
+  { path: 'user', component: UserComponent, canActivate: [AuthGuardService] },
+  { path: 'cpt-master-page', component: CPTMasterComponent, canActivate: [AuthGuardService] },
+  { path: 'cpt-type', component: CPTTypeComponent, canActivate: [AuthGuardService] },
+  { path: 'costing-department-allocation', component: CPTCostingDepartmentAllocationComponent, canActivate: [AuthGuardService] },
+  { path: 'speciality', component: SpecialityComponent, canActivate: [AuthGuardService] },
+  { path: 'facility-page', component: FacilityListComponent, canActivate: [AuthGuardService] },
+  { path: 'facility-group-page', component: FacilityGroupListComponent, canActivate: [AuthGuardService] },
+  { path: 'facility-type', component: FacilityTypeComponent, canActivate: [AuthGuardService] },
+  { path: 'facility-region-page', component: FacilityRegionComponent, canActivate: [AuthGuardService] },
+  { path: 'import-master-data', component: ImportMasterDataComponent, canActivate: [AuthGuardService] },
+  { path: 'department', component: DepartmentListComponent, canActivate: [AuthGuardService] },
+  { path: 'sub-department', component: SubDepartmentListComponent, canActivate: [AuthGuardService] },
+  { path: 'adoc-class', component: ADOCClassComponent, canActivate: [AuthGuardService] },
+  { path: 'icd-adoc-mapping', component: IcdAdocMappingComponent, canActivate: [AuthGuardService] },
+  { path: 'specialty-adoc-mapping', component: SpecialtyAdocMappingComponent, canActivate: [AuthGuardService] },
+  { path: 'specialty-ADOC-mapping', component: SpecialtyAdocMappingComponent, canActivate: [AuthGuardService] },
+  { path: 'icd-master', component: IcdMasterComponent, canActivate: [AuthGuardService] },
+  { path: 'adoc-group', component: ADOCGroupComponent, canActivate: [AuthGuardService] },
+  { path: 'adoc-counting-rules', component: AdocCountingRulesComponent, canActivate: [AuthGuardService] },
+  { path: 'custom-rules', component: CustomRulesComponent, canActivate: [AuthGuardService] },
+  { path: 'exclusion-inclusion', component: ExclusionInclusionComponent, canActivate: [AuthGuardService] },
+  { path: 'price', component: AdocPriceMasterComponent, canActivate: [AuthGuardService] },
+  { path: 'facility-multiplier', component: FacilityMultiplierMasterComponent, canActivate: [AuthGuardService] },
+  { path: 'cpt-weightage', component: CPTWeightageComponent, canActivate: [AuthGuardService] },
+  { path: 'insurance-master', component: InsuranceMasterComponent, canActivate: [AuthGuardService] },
 ];
 
 @NgModule({
