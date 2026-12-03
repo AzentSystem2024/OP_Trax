@@ -148,7 +148,7 @@ export class AppHeaderComponent implements OnInit, OnDestroy {
   }
 
   changePassword() {
-    this.router.navigateByUrl('/change-password');
+    this.router.navigateByUrl('/system/change-password');
   }
 
   toggleMenu = () => {

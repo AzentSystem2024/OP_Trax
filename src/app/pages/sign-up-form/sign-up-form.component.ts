@@ -6,9 +6,9 @@ import { Component } from '@angular/core';
   styleUrls: ['./sign-up-form.component.scss'],
 })
 export class AppSignUpComponent {
-  defaultLink = '/sign-in-form';
+  defaultLink = '/system/sign-in-form';
 
-  buttonLink = '/sign-up-form';
+  buttonLink = '/system/sign-up-form';
 
   constructor() {}
 }

@@ -122,7 +122,7 @@ export class ChangePasswordComponent implements OnInit {
   }
 
   closeChangePassword() {
-    this.route.navigateByUrl('/Home');
+    this.route.navigateByUrl('/home/Home');
   }
 
   validateField(fieldName: string): boolean {

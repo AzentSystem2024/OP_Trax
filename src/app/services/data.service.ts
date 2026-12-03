@@ -31,7 +31,17 @@ export class DataService {
       const menuItems = JSON.parse(
         localStorage.getItem('sidemenuItems') || '[]',
       );
-      const menuItem = menuItems.find((item: any) => item.path === path);
+      const requestedPath = path.replace(/^\/+|\/+$/g, '').toLowerCase();
+      const menuItem = menuItems.find((item: any) => {
+        const menuPath = String(item.path || '')
+          .replace(/^\/+|\/+$/g, '')
+          .toLowerCase();
+
+        return (
+          menuPath === requestedPath ||
+          menuPath.endsWith(`/${requestedPath}`)
+        );
+      });
 
       if (menuItem) {
         return {

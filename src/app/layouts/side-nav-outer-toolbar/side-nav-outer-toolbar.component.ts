@@ -94,7 +94,7 @@ export class SideNavOuterToolbarComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit() {
-    let path = 'Home';
+    let path = 'home/Home';
     let title = '';
     this.tabs.push({
       title: title,
@@ -150,7 +150,8 @@ export class SideNavOuterToolbarComponent implements OnInit, OnDestroy {
 
   //===================================================================
   navigationChanged(event: any) {
-    const path = event.itemData?.path;
+    const itemPath = event.itemData?.path;
+    const path = itemPath === 'Home' ? 'home/Home' : itemPath;
     const pointerEvent = event.event;
 
     if (path) {
@@ -215,7 +216,7 @@ export class SideNavOuterToolbarComponent implements OnInit, OnDestroy {
   }
 
   closeButtonHandler(tab: any) {
-    if (tab.path === 'Home') {
+    if (tab.path === 'Home' || tab.path === 'home/Home') {
       return; // Don't allow deleting the home page
     }
 
@@ -239,8 +240,8 @@ export class SideNavOuterToolbarComponent implements OnInit, OnDestroy {
             this.selectedRoute = selectedTab.path;
             this.router.navigate([selectedTab.path]);
           } else {
-            this.selectedRoute = 'Home';
-            this.router.navigate(['Home']);
+            this.selectedRoute = 'home/Home';
+            this.router.navigate(['home/Home']);
           }
         }
       }

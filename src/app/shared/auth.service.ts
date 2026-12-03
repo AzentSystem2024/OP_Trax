@@ -273,7 +273,7 @@ export class AuthGuardService implements CanActivate {
       isAuthForm &&
       route.routeConfig?.path !== 'login'
     ) {
-      this.router.navigate(['/Home'], { replaceUrl: true });
+      this.router.navigate(['/home/Home'], { replaceUrl: true });
       return false;
     }
 
@@ -282,6 +282,11 @@ export class AuthGuardService implements CanActivate {
         .toLowerCase()
         .replace(/^\/+/, '')
         .trim();
+      const featurePath = route.pathFromRoot
+        .map((snapshot) => snapshot.routeConfig?.path)
+        .filter((path): path is string => !!path)
+        .join('/')
+        .toLowerCase();
 
       const logData =
         this.authService.getUserData() ||
@@ -301,8 +306,11 @@ export class AuthGuardService implements CanActivate {
           const menuItems: any[] = rawMenu ? JSON.parse(rawMenu) : [];
           const assignedPaths = this.extractAssignedPaths(menuItems);
 
-          if (!assignedPaths.includes(requestedPath)) {
-            this.router.navigate(['/Home'], { replaceUrl: true });
+          if (
+            !assignedPaths.includes(requestedPath) &&
+            !assignedPaths.includes(featurePath)
+          ) {
+            this.router.navigate(['/home/Home'], { replaceUrl: true });
             return false;
           }
         }
@@ -320,7 +328,12 @@ export class AuthGuardService implements CanActivate {
     if (!Array.isArray(items)) return paths;
     for (const item of items) {
       if (item?.path) {
-        paths.push(String(item.path).toLowerCase().replace(/^\/+/, '').trim());
+        paths.push(
+          String(item.path)
+            .toLowerCase()
+            .replace(/^\/+|\/+$/g, '')
+            .trim(),
+        );
       }
       if (Array.isArray(item?.items) && item.items.length > 0) {
         paths = paths.concat(this.extractAssignedPaths(item.items));

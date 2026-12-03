@@ -15,6 +15,16 @@ const routes: Routes = [
     component: AnalyticsDashboardComponent,
   },
   {
+    path: 'home',
+    children: [
+      {
+        path: 'dashboard',
+        component: AnalyticsDashboardComponent,
+        canActivate: [AuthGuardService],
+      },
+    ],
+  },
+  {
     path: 'analytics-dashboard',
     component: AnalyticsDashboardComponent,
     canActivate: [AuthGuardService],
