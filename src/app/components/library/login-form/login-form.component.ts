@@ -538,7 +538,7 @@ export class LoginFormComponent implements OnInit, OnDestroy {
               logData?.UserRoleId ??
               logData?.userRoleId,
           );
-          const targetUrl = userRoleId === 2 ? '/Home' : '/analytics-dashboard';
+          const targetUrl = userRoleId === 2 ? '/home/Home' : '/home/analytics-dashboard';
 
           this.inactive.setUserlogginValue();
           this.sharedService.triggerLoadComponent(false);
@@ -560,7 +560,7 @@ export class LoginFormComponent implements OnInit, OnDestroy {
               logData?.UserRoleId ??
               logData?.userRoleId,
           );
-          const targetUrl = userRoleId === 2 ? '/Home' : '/analytics-dashboard';
+          const targetUrl = userRoleId === 2 ? '/home/Home' : '/home/analytics-dashboard';
 
           this.inactive.setUserlogginValue();
           this.sharedService.triggerLoadComponent(false);

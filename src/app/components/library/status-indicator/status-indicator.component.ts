@@ -28,7 +28,7 @@ import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
   styleUrls: ['./status-indicator.component.scss'],
 })
 export class StatusIndicatorComponent implements OnInit {
-  @Input() value: TaskStatus | TaskPriority;
+  @Input() value!: TaskStatus | TaskPriority;
 
   @Input() isField = true;
 

@@ -7,7 +7,10 @@ import {
   ChangePasswordFormComponent,
 } from './components';
 import { AuthGuardService } from './shared';
-import { UnauthenticatedContentComponent } from './layouts';
+import {
+  SideNavOuterToolbarComponent,
+  UnauthenticatedContentComponent,
+} from './layouts';
 import { TwoStepVerificationComponent } from './components/library/two-step-verification/two-step-verification.component';
 
 const routes: Routes = [
@@ -48,6 +51,33 @@ const routes: Routes = [
         path: '**',
         redirectTo: 'login',
         pathMatch: 'full',
+      },
+    ],
+  },
+  {
+    path: 'analytics-dashboard',
+    redirectTo: 'home/analytics-dashboard',
+    pathMatch: 'full',
+  },
+  {
+    path: 'dashboard',
+    redirectTo: 'home/dashboard',
+    pathMatch: 'full',
+  },
+  {
+    path: 'Home',
+    redirectTo: 'home/Home',
+    pathMatch: 'full',
+  },
+  {
+    path: '',
+    component: SideNavOuterToolbarComponent,
+    canActivate: [AuthGuardService],
+    children: [
+      {
+        path: 'home',
+        loadChildren: () =>
+          import('./features/home/home.module').then((m) => m.HomeModule),
       },
     ],
   },

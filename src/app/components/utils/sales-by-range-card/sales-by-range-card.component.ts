@@ -10,7 +10,7 @@ import { SalesOrOpportunitiesByCategory } from 'src/app/types/analytics';
   styleUrls: ['./sales-by-range-card.component.scss'],
 })
 export class SalesByRangeCardComponent {
-  @Input() data: SalesOrOpportunitiesByCategory;
+  @Input() data!: SalesOrOpportunitiesByCategory;
 
   customizeSaleText(arg: { percentText: string }) {
     return arg.percentText;

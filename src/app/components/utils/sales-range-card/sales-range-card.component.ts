@@ -12,7 +12,7 @@ import { Sale } from 'src/app/types/analytics';
   styleUrls: ['./sales-range-card.component.scss'],
 })
 export class SalesRangeCardComponent {
-  @Input() data: Sale[];
+  @Input() data: Sale[] = [];
 
   @Input() visualRange: unknown = {};
 
@@ -20,7 +20,7 @@ export class SalesRangeCardComponent {
 
   @Output() salesRangeChanged = new EventEmitter();
 
-  onRangeChanged(event) {
+  onRangeChanged(event: any) {
     this.salesRangeChanged.emit(event);
     this.visualRangeChange.emit(this.visualRange);
   }

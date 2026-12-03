@@ -9,5 +9,5 @@ import { Sales } from 'src/app/types/analytics';
 })
 
 export class RevenueTotalTickerComponent {
-  @Input() data: Sales = null;
+  @Input() data: Sales | null = null;
 }

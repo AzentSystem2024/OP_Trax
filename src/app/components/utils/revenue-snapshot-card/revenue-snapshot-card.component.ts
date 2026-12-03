@@ -9,7 +9,7 @@ import { SalesByStateAndCity } from 'src/app/types/analytics';
   templateUrl: './revenue-snapshot-card.component.html',
 })
 export class RevenueSnapshotCardComponent {
-  @Input() data: SalesByStateAndCity;
+  @Input() data!: SalesByStateAndCity;
 
   customizeSaleText(arg: { percentText: string }) {
     return arg.percentText;

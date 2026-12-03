@@ -11,7 +11,7 @@ import { ContactStatus } from 'src/app/types/contact';
   styleUrls: ['./contact-status.component.scss'],
 })
 export class ContactStatusComponent {
-  @Input() value: ContactStatus;
+  @Input() value!: ContactStatus;
 
   @Input() showText = true;
 }

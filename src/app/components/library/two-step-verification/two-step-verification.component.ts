@@ -309,7 +309,7 @@ export class TwoStepVerificationComponent implements OnInit, AfterViewInit {
 
     // If no more steps are applicable, log the user in
     this.inactive.setUserlogginValue();
-    this.router.navigateByUrl('/analytics-dashboard');
+    this.router.navigateByUrl('/home/analytics-dashboard');
   }
 
   // =================== Verify OTP =======================

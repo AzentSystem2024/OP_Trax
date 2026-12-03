@@ -9,5 +9,5 @@ import { Sales } from 'src/app/types/analytics';
   templateUrl: './revenue-card.component.html',
 })
 export class RevenueCardComponent {
-  @Input() data: Sales;
+  @Input() data!: Sales;
 }

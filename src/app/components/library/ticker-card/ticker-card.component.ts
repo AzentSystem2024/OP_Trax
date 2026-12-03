@@ -28,7 +28,7 @@ export class TickerCardComponent {
   @Input() contentClass: string | null = null;
 
   getTotal(data: Array<{value?: number, total?: number}> ): number {
-    return (data || []).reduce((total, item) => total + (item.value || item.total), 0);
+    return (data || []).reduce((total, item) => total + (item.value ?? item.total ?? 0), 0);
   }
 
   abs(value: number): number {

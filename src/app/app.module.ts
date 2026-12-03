@@ -24,7 +24,6 @@ import { CustomReuseStrategy } from './custom-reuse-strategy';
 import { AuthInterceptor } from './services/auth.interceptor';
 
 import { ConfigService } from './services/config.service';
-import { HomeModule } from './features/home/home.module';
 import { OperationModule } from './features/operation/operation.module';
 import{ ReportsModule } from './features/reports/reports.module';
 import { SystemModule } from './features/system/system.module';
@@ -45,7 +44,6 @@ export function initializeApp(configService: ConfigService) {
     DxSelectBoxModule,
     DxButtonModule,
     DxTextBoxModule,
-    HomeModule,
     OperationModule,
     DxFormModule,
     ReactiveFormsModule,

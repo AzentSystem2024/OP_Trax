@@ -9,5 +9,5 @@ import {
 })
 
 export class UserAvatarComponent {
-  @Input() dataLetters: string | null;
+  @Input() dataLetters: string | null = null;
 }
