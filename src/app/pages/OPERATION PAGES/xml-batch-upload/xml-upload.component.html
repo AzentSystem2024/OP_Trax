@@ -255,6 +255,13 @@
       ></dxi-item>
 
       <dxi-item
+        name="downloadButton"
+        location="after"
+        widget="dxButton"
+        [options]="downloadButtonOptions"
+      ></dxi-item>
+
+      <dxi-item
         location="after"
         widget="dxButton"
         [options]="newButtonOptions"
@@ -304,10 +311,11 @@
     ></dxi-column>
 
     <dxi-column
-      dataField="UploadTime"
-      caption="Upload Time"
-      [allowEditing]="false"
-    ></dxi-column>
+    dataField="UploadTime"
+    caption="Upload Time"
+    dataType="datetime"
+    format="dd/MM/yyyy HH.mm">
+    </dxi-column>
 
     <dxi-column type="buttons" caption="" [width]="130">
       <dxi-button hint="View Claims" icon="info" [onClick]="onDetailClick">
@@ -549,7 +557,7 @@
           enabled: true,
           texts: { fix: 'Freeze', unfix: 'Unfreeze' },
         }"
-        [height]="'75vh'"
+        [height]="'100%'"
         (onCellPrepared)="onCellPrepared($event)"
       >
         <dxo-selection
@@ -801,9 +809,11 @@
         class="flex-grow-1 progress-grid"
         [showBorders]="true"
         [rowAlternationEnabled]="true"
+        [columnAutoWidth]="true"
+        [height]="'100%'"
       >
         <dxo-scrolling mode="virtual"></dxo-scrolling>
-        <dxi-column dataField="BatchNo" caption="Batch No"></dxi-column>
+        <dxi-column dataField="BatchNo" caption="Batch No" [minWidth]="220"></dxi-column>
         <dxi-column
           dataField="UploadStatus"
           caption="Status"
@@ -812,7 +822,13 @@
         <dxi-column dataField="UploadType" caption="Upload Type"></dxi-column>
         <dxi-column dataField="Uploaduser" caption="User"></dxi-column>
         <dxi-column dataField="UploadTime" caption="Time"></dxi-column>
-        <dxi-column dataField="ErrorReport" caption="Error Report"></dxi-column>
+        <dxi-column
+          dataField="ErrorReport"
+          caption="Error Report"
+          [width]="130"
+          alignment="center"
+          cellTemplate="errorReportTemplate"
+        ></dxi-column>
 
         <div *dxTemplate="let cell of 'statusTemplate'">
           <span
@@ -821,6 +837,23 @@
           >
             {{ cell.value }}
           </span>
+        </div>
+
+        <div *dxTemplate="let cell of 'errorReportTemplate'">
+          <dx-button
+            *ngIf="hasValidErrorReport(cell.value); else errorReportText"
+            icon="download"
+            text="Download"
+            type="default"
+            stylingMode="contained"
+            [height]="28"
+            [elementAttr]="{ class: 'error-report-download-btn' }"
+            hint="Download Error Report"
+            (onClick)="downloadErrorReport(cell.data)"
+          ></dx-button>
+          <ng-template #errorReportText>
+            <span>{{ cell.value || '-' }}</span>
+          </ng-template>
         </div>
       </dx-data-grid>
 

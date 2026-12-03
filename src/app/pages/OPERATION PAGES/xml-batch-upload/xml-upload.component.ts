@@ -4,6 +4,7 @@ import { firstValueFrom, Subscription } from 'rxjs';
 import { Router, ActivatedRoute } from '@angular/router';
 import { confirm } from 'devextreme/ui/dialog';
 import DataSource from 'devextreme/data/data_source';
+import * as JSZip from 'jszip';
 import {
   DxButtonModule,
   DxDataGridComponent,
@@ -85,6 +86,17 @@ export class XmlUploadComponent implements OnInit {
     disabled: true,
   };
 
+  downloadButtonOptions = {
+    icon: 'download',
+    text: 'Download',
+    type: 'default',
+    stylingMode: 'contained',
+    hint: 'Download Selected XML Files',
+    onClick: () => this.download_selected_Data(),
+    elementAttr: { class: 'add-button' },
+    disabled: true,
+  };
+
   facilityListDataSource: any;
   selectedFacility: any[] = [];
 
@@ -145,6 +157,9 @@ export class XmlUploadComponent implements OnInit {
 
   uploadSubscription?: Subscription;
   cancelUploadFn?: (reason?: any) => void;
+
+  isDirectoryPickerSupported: boolean =
+    typeof window !== 'undefined' && 'showDirectoryPicker' in window;
 
   menuPrevilage: any;
   isFilterApplied: boolean = false;
@@ -402,9 +417,20 @@ export class XmlUploadComponent implements OnInit {
     const selected = selectedRows.length > 0;
 
     const items: any = this.dataGrid.instance.option('toolbar.items');
+    let toolbarUpdated = false;
     const uploadBtn = items.find((item: any) => item.name === 'uploadButton');
     if (uploadBtn) {
       uploadBtn.options.disabled = !selected;
+      toolbarUpdated = true;
+    }
+    const downloadBtn = items.find(
+      (item: any) => item.name === 'downloadButton',
+    );
+    if (downloadBtn) {
+      downloadBtn.options.disabled = !selected;
+      toolbarUpdated = true;
+    }
+    if (toolbarUpdated) {
       this.dataGrid.instance.option('toolbar.items', items);
     }
   }
@@ -655,6 +681,33 @@ export class XmlUploadComponent implements OnInit {
       return;
     }
 
+    const requiredUniformFields = [
+      { field: 'FacilityID', label: 'Facility ID' },
+      { field: 'ReceiverID', label: 'Receiver ID' },
+    ];
+
+    for (const { field, label } of requiredUniformFields) {
+      const values = selectedRows.map((row: any) =>
+        (row?.[field] ?? '').toString().trim(),
+      );
+
+      if (values.some((val: string) => !val)) {
+        this.notificationService.showNotification(
+          `One or more selected claims do not have a valid ${label}.`,
+          'error',
+        );
+        return;
+      }
+
+      if (new Set(values).size > 1) {
+        this.notificationService.showNotification(
+          `Selected claims have different ${label}s. Please select claims with the same ${label} to create an XML batch.`,
+          'error',
+        );
+        return;
+      }
+    }
+
     const claimUIDs = selectedRows.map((row: any) => row.ClaimUID);
     const payload = {
       ClaimUIDs: claimUIDs,
@@ -737,26 +790,7 @@ export class XmlUploadComponent implements OnInit {
       next: (res: any) => {
         this.inactivityService.setApiInProgress(false);
         if (res?.flag === '1' || res?.flag === 1) {
-          let xmlStr = res.XMLData || '';
-
-          // Format TransactionDate in the XML header to dd-MM-yyyy format with time
-          xmlStr = xmlStr.replace(
-            /<TransactionDate>(.*?)<\/TransactionDate>/,
-            (match: string, dateStr: string) => {
-              const date = new Date(dateStr);
-              if (!isNaN(date.getTime())) {
-                const formattedDate = this.datePipe.transform(
-                  date,
-                  'dd-MM-yyyy HH:mm:ss',
-                );
-                return `<TransactionDate>${formattedDate}</TransactionDate>`;
-              }
-              return match;
-            },
-          );
-
-          // Format XML for better readability
-          this.xmlContent = this.formatXml(xmlStr);
+          this.xmlContent = this.prepareXmlContent(res.XMLData || '');
           this.isXmlPopupVisible = true;
         } else {
           this.notificationService.showNotification(
@@ -832,20 +866,278 @@ export class XmlUploadComponent implements OnInit {
 
   downloadXml() {
     if (!this.xmlContent) return;
-    const blob = new Blob([this.xmlContent], { type: 'application/xml' });
+    const fileName = this.getXmlFileName(this.selectedBatchNo);
+    this.triggerBlobDownload(this.xmlContent, fileName);
+  }
+
+  async download_selected_Data() {
+    const selectedRows = this.dataGrid.instance.getSelectedRowsData();
+    if (!selectedRows.length) {
+      this.notificationService.showNotification(
+        'Please select at least one row to download.',
+        'warning',
+      );
+      return;
+    }
+
+    const rowsToDownload = [
+      ...new Map(selectedRows.map((row) => [row.ID, row])).values(),
+    ];
+
+    let dirHandle: any = null;
+    if (this.isDirectoryPickerSupported) {
+      try {
+        dirHandle = await (window as any).showDirectoryPicker({
+          mode: 'readwrite',
+        });
+      } catch (err: any) {
+        if (err?.name === 'AbortError') {
+          this.notificationService.showNotification(
+            'Download cancelled.',
+            'warning',
+          );
+          return;
+        }
+        console.warn(
+          'Directory picker unavailable, falling back to browser download:',
+          err,
+        );
+        dirHandle = null;
+      }
+    }
+
+    await this.executeBatchDownload(rowsToDownload, dirHandle);
+  }
+
+  private async executeBatchDownload(rows: any[], dirHandle: any) {
+    this.islookUpMultiProcessing = true;
+    this.inactivityService.setApiInProgress(true);
+
+    let successCount = 0;
+    let failedCount = 0;
+
+    try {
+      for (let i = 0; i < rows.length; i++) {
+        const row = rows[i];
+        this.processProgressMessage = `Downloading ${i + 1} of ${rows.length}...`;
+
+        try {
+          const res: any = await firstValueFrom(
+            this.operationService.get_batch_xml({ ID: row.ID }),
+          );
+
+          if ((res?.flag === '1' || res?.flag === 1) && res.XMLData) {
+            const formattedXml = this.prepareXmlContent(res.XMLData);
+            const fileName = this.getXmlFileName(row);
+
+            if (dirHandle) {
+              const fileHandle = await dirHandle.getFileHandle(fileName, {
+                create: true,
+              });
+              const writable = await fileHandle.createWritable();
+              await writable.write(formattedXml);
+              await writable.close();
+            } else {
+              this.triggerBlobDownload(formattedXml, fileName);
+              if (i < rows.length - 1) {
+                await new Promise((resolve) => setTimeout(resolve, 200));
+              }
+            }
+            successCount++;
+          } else {
+            failedCount++;
+          }
+        } catch (err) {
+          console.error(`Error downloading XML for batch ${row.ID}:`, err);
+          failedCount++;
+        }
+      }
+    } finally {
+      this.islookUpMultiProcessing = false;
+      this.inactivityService.setApiInProgress(false);
+    }
+
+    if (successCount > 0 && failedCount === 0) {
+      this.notificationService.showNotification(
+        `Downloaded ${successCount} XML file(s) successfully.`,
+        'success',
+      );
+    } else if (successCount > 0 && failedCount > 0) {
+      this.notificationService.showNotification(
+        `Downloaded ${successCount} XML file(s); ${failedCount} failed.`,
+        'warning',
+      );
+    } else {
+      this.notificationService.showNotification(
+        'Failed to download selected XML file(s).',
+        'error',
+      );
+    }
+  }
+
+  getXmlFileName(rowOrName: any): string {
+    const rawName =
+      typeof rowOrName === 'string'
+        ? rowOrName
+        : rowOrName?.FileName ||
+          rowOrName?.BatchNo ||
+          `batch_${rowOrName?.ID ?? 'xml'}`;
+    const trimmed = String(rawName).trim();
+    return trimmed.toLowerCase().endsWith('.xml') ? trimmed : `${trimmed}.xml`;
+  }
+
+  private prepareXmlContent(rawXml: string): string {
+    let xmlStr = rawXml || '';
+
+    // Format TransactionDate in the XML header to dd/MM/yyyy HH:mm:ss format
+    xmlStr = xmlStr.replace(
+      /<TransactionDate>(.*?)<\/TransactionDate>/,
+      (match: string, dateStr: string) => {
+        const trimmed = dateStr.trim();
+        const dmyMatch = trimmed.match(
+          /^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})(?:\s+(\d{1,2}):(\d{2})(?::(\d{2}))?)?$/,
+        );
+
+        let date: Date;
+        if (dmyMatch) {
+          const day = parseInt(dmyMatch[1], 10);
+          const month = parseInt(dmyMatch[2], 10) - 1;
+          const year = parseInt(dmyMatch[3], 10);
+          const hours = dmyMatch[4] ? parseInt(dmyMatch[4], 10) : 0;
+          const minutes = dmyMatch[5] ? parseInt(dmyMatch[5], 10) : 0;
+          const seconds = dmyMatch[6] ? parseInt(dmyMatch[6], 10) : 0;
+          date = new Date(year, month, day, hours, minutes, seconds);
+        } else {
+          date = new Date(trimmed);
+        }
+
+        if (!isNaN(date.getTime())) {
+          const formattedDate = this.datePipe.transform(
+            date,
+            'dd/MM/yyyy HH:mm:ss',
+          );
+          return `<TransactionDate>${formattedDate}</TransactionDate>`;
+        }
+        return match;
+      },
+    );
+
+    return this.formatXml(xmlStr);
+  }
+
+  private triggerBlobDownload(
+    content: BlobPart,
+    fileName: string,
+    mimeType: string = 'application/xml',
+  ) {
+    const blob = new Blob([content], { type: mimeType });
     const url = window.URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-
-    const fileName = this.selectedBatchNo.toLowerCase().endsWith('.xml')
-      ? this.selectedBatchNo
-      : `${this.selectedBatchNo}.xml`;
-
     a.download = fileName;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
     window.URL.revokeObjectURL(url);
+  }
+
+  hasValidErrorReport(errorReport: any): boolean {
+    if (typeof errorReport !== 'string') {
+      return false;
+    }
+    const cleaned = errorReport
+      .trim()
+      .replace(/^data:[^;]+;base64,/i, '')
+      .replace(/[\r\n]+/g, '');
+    if (!cleaned || cleaned.length < 4 || cleaned.length % 4 !== 0) {
+      return false;
+    }
+    return /^[A-Za-z0-9+/]+={0,2}$/.test(cleaned);
+  }
+
+  async downloadErrorReport(rowData: any) {
+    const rawReport = rowData?.ErrorReport;
+    if (!rawReport || typeof rawReport !== 'string') {
+      this.notificationService.showNotification(
+        'No error report available to download.',
+        'warning',
+      );
+      return;
+    }
+
+    const base64Clean = rawReport
+      .trim()
+      .replace(/^data:[^;]+;base64,/i, '')
+      .replace(/[\r\n]+/g, '');
+
+    let byteArray: Uint8Array;
+    try {
+      const byteCharacters = atob(base64Clean);
+      byteArray = new Uint8Array(byteCharacters.length);
+      for (let i = 0; i < byteCharacters.length; i++) {
+        byteArray[i] = byteCharacters.charCodeAt(i);
+      }
+    } catch {
+      this.notificationService.showNotification(
+        'Invalid Base64 error report data.',
+        'error',
+      );
+      return;
+    }
+
+    let zip: JSZip;
+    try {
+      const jsZipLib: any = (JSZip as any).default || JSZip;
+      zip = await jsZipLib.loadAsync(byteArray);
+    } catch {
+      this.notificationService.showNotification(
+        'Invalid ZIP archive in error report.',
+        'error',
+      );
+      return;
+    }
+
+    const entries = Object.values(zip.files) as JSZip.JSZipObject[];
+    const validEntries = entries.filter(
+      (file) =>
+        !file.dir &&
+        !file.name.startsWith('__MACOSX/') &&
+        /\.(xlsx|xls|csv)$/i.test(file.name),
+    );
+    const reportEntry =
+      validEntries.find((file) => /\.(xlsx|xls)$/i.test(file.name)) ||
+      validEntries[0];
+
+    if (!reportEntry) {
+      this.notificationService.showNotification(
+        'No Excel or CSV file (.xlsx, .xls, or .csv) found in the error report.',
+        'error',
+      );
+      return;
+    }
+
+    try {
+      const fileData = await reportEntry.async('arraybuffer');
+      const fileName = reportEntry.name.split('/').pop() || 'ErrorReport.xlsx';
+      let mimeType =
+        'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
+      if (/\.csv$/i.test(fileName)) {
+        mimeType = 'text/csv;charset=utf-8;';
+      } else if (/\.xls$/i.test(fileName)) {
+        mimeType = 'application/vnd.ms-excel';
+      }
+
+      this.triggerBlobDownload(fileData, fileName, mimeType);
+      this.notificationService.showNotification(
+        `Downloaded ${fileName} successfully.`,
+        'success',
+      );
+    } catch {
+      this.notificationService.showNotification(
+        'Failed to extract error report.',
+        'error',
+      );
+    }
   }
 
   // Simple XML formatting function
