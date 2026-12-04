@@ -1,67 +1,74 @@
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
-import { BrowserModule } from '@angular/platform-browser';
 import {
   LoginFormComponent,
   ResetPasswordFormComponent,
   CreateAccountFormComponent,
   ChangePasswordFormComponent,
 } from './components';
-import { AuthGuardService } from './services';
+import { AuthGuardService } from './shared';
 import {
   SideNavOuterToolbarComponent,
   UnauthenticatedContentComponent,
 } from './layouts';
-import { AnalyticsDashboardComponent } from './pages/HOME/analytics-dashboard/analytics-dashboard.component';
-import { HomeComponent } from './pages/HOME/home/home.component';
-import { AppSignInComponent } from './pages/sign-in-form/sign-in-form.component';
-import { AppSignUpComponent } from './pages/sign-up-form/sign-up-form.component';
-import { AppResetPasswordComponent } from './pages/reset-password-form/reset-password-form.component';
-import { CPTMasterComponent } from './pages/MASTER PAGES/cpt-master/cpt-master.component';
-import { SpecialityComponent } from './pages/MASTER PAGES/speciality/speciality.component';
-import { CPTTypeComponent } from './pages/MASTER PAGES/cpt-type/cpt-type.component';
-import { FacilityTypeComponent } from './pages/MASTER PAGES/facility-type/facility-type.component';
-import { ClinicianComponent } from './pages/MASTER PAGES/clinician/clinician.component';
-import { ClinicianMajorComponent } from './pages/MASTER PAGES/clinician-major/clinician-major.component';
-import { ClinicianProfessionComponent } from './pages/MASTER PAGES/clinician-profession/clinician-profession.component';
-import { ClinicianCategoryComponent } from './pages/MASTER PAGES/clinician-category/clinician-category.component';
-import { SecurityPolicyComponent } from './pages/SYSTEM PAGES/security-policy/security-policy.component';
-import { UserLevelMasterComponent } from './pages/MASTER PAGES/user-role-master/user-role-master.component';
-import { UserComponent } from './pages/MASTER PAGES/user/user.component';
-import { ChangePasswordComponent } from './pages/PROFILE PAGES/change-password/change-password.component';
-import { FacilityRegionComponent } from './pages/MASTER PAGES/facility-region/facility-region.component';
-import { FacilityGroupListComponent } from './pages/MASTER PAGES/facility-group/facility-group-list.component';
-import { ImportMasterDataComponent } from './pages/MASTER PAGES/import-master-data/import-master-data.component';
-import { DepartmentListComponent } from './pages/MASTER PAGES/department/department-list.component';
-import { FacilityListComponent } from './pages/MASTER PAGES/facility/facility-list.component';
-import { AutoDownloadSettingsComponent } from './pages/ACTIVITY/download-settings/auto-download-settings.component';
-import { DownloadLogViewComponent } from './pages/LOGS/download-log-view/download-log-view.component';
-import { PostOfficeCredentialsComponent } from './pages/SYSTEM PAGES/post-office-credentials/post-office-credentials.component';
-import { LicenseInfoComponent } from './pages/SYSTEM PAGES/license-info/license-info.component';
-import { NotificationSettingsComponent } from './pages/SYSTEM PAGES/notificarion-settings/notificarion-settings.component';
-import { EmailLogDataComponent } from './pages/SYSTEM PAGES/Report-Email-Schedule/email-log-data.component';
-import { SubDepartmentListComponent } from './pages/MASTER PAGES/Sub-department/sub-department-list.component';
-import { AccountsListComponent } from './pages/ACCOUNTS/accounts-list/accounts-list.component';
 import { TwoStepVerificationComponent } from './components/library/two-step-verification/two-step-verification.component';
-import { AboutPageComponent } from './pages/about-page/about-page.component';
-import { CPTCostingDepartmentAllocationComponent } from './pages/MASTER PAGES/cpt-costing-department-allocation/cpt-costing-department-allocation.component';
-import { LedgerGroupComponent } from './pages/ACCOUNTS/ledger-group/ledger-group.component';
-import { ClinicalDataComponent } from './pages/OPERATION PAGES/Billing-info/clinical-data.component';
-import { ADOCClassComponent } from './pages/MASTER PAGES/adoc-class/adoc-class.component';
-import { AdocPriceMasterComponent } from './pages/MASTER PAGES/adoc-price-master/price-master.component';
-import { ADOCGroupComponent } from './pages/MASTER PAGES/adoc-category/adoc-group.component';
-import { CPTWeightageComponent } from './pages/MASTER PAGES/cpt-weightage/cpt-weightage.component';
-import { AdocCountingRulesComponent } from './pages/MASTER PAGES/adoc-counting-rules/adoc-counting-rules.component';
-import { GroupingDetailsReportComponent } from './pages/REPORT PAGES/grouping-details-report/grouping-details-report.component';
-import { FacilityMultiplierMasterComponent } from './pages/MASTER PAGES/facility-multiplier-master/facility-multiplier-master.component';
-import { InsuranceMasterComponent } from './pages/MASTER PAGES/insurance-master/insurance-master.component';
-import { DownloadFromFacilityComponent } from './pages/OPERATION PAGES/download-from-facility/download-from-facility.component';
-import { IcdAdocMappingComponent } from './pages/MASTER PAGES/icd-adoc-mapping/icd-adoc-mapping.component';
-import { IcdMasterComponent } from './pages/MASTER PAGES/icd-master/icd-master.component';
-import { CustomRulesComponent } from './pages/MASTER PAGES/custom-rules/custom-rules.component';
-import { ExclusionInclusionComponent } from './pages/MASTER PAGES/exclusion-inclusion/exclusion-inclusion.component';
-import { XmlUploadComponent } from './pages/OPERATION PAGES/xml-batch-upload/xml-upload.component';
-import { SpecialtyAdocMappingComponent } from './pages/MASTER PAGES/specialty-adoc-mapping/specialty-adoc-mapping.component';
+
+const legacyFeaturePaths: Record<string, string> = {
+  'clinician-major': 'masters/clinician-major',
+  'clinician-profession': 'masters/clinician-profession',
+  'clinician-category': 'masters/clinician-category',
+  clinicians: 'masters/clinicians',
+  'user-levels-Master': 'masters/user-levels-Master',
+  user: 'masters/user',
+  'cpt-master-page': 'masters/cpt-master-page',
+  'cpt-type': 'masters/cpt-type',
+  'costing-department-allocation': 'masters/costing-department-allocation',
+  speciality: 'masters/speciality',
+  'facility-page': 'masters/facility-page',
+  'facility-group-page': 'masters/facility-group-page',
+  'facility-type': 'masters/facility-type',
+  'facility-region-page': 'masters/facility-region-page',
+  'import-master-data': 'masters/import-master-data',
+  department: 'masters/department',
+  'sub-department': 'masters/sub-department',
+  'adoc-class': 'masters/adoc-class',
+  'icd-adoc-mapping': 'masters/icd-adoc-mapping',
+  'specialty-adoc-mapping': 'masters/specialty-adoc-mapping',
+  'specialty-ADOC-mapping': 'masters/specialty-ADOC-mapping',
+  'icd-master': 'masters/icd-master',
+  'adoc-group': 'masters/adoc-group',
+  'adoc-counting-rules': 'masters/adoc-counting-rules',
+  'custom-rules': 'masters/custom-rules',
+  'exclusion-inclusion': 'masters/exclusion-inclusion',
+  price: 'masters/price',
+  'facility-multiplier': 'masters/facility-multiplier',
+  'cpt-weightage': 'masters/cpt-weightage',
+  'insurance-master': 'masters/insurance-master',
+  'clinical-data': 'operation/clinical-data',
+  'download-from-facility': 'operation/download-from-facility',
+  'xml-batch': 'operation/xml-batch',
+  'grouping-details-report': 'reports/grouping-details-report',
+  'post-office-credentials': 'system/post-office-credentials',
+  'security-policy': 'system/security-policy',
+  'license-info-page': 'system/license-info-page',
+  'notification-settings-page': 'system/notification-settings-page',
+  'Email-Log-Scheduling': 'system/Email-Log-Scheduling',
+  'change-password': 'system/change-password',
+  'sign-in-form': 'system/sign-in-form',
+  'sign-up-form': 'system/sign-up-form',
+  'reset-password-form': 'system/reset-password-form',
+  'Auto-Download-Settings-Page': 'system/Auto-Download-Settings-Page',
+  'download-log-view-page': 'system/download-log-view-page',
+  about: 'system/about',
+};
+
+const legacyFeatureRoutes: Routes = Object.entries(legacyFeaturePaths).map(
+  ([path, redirectTo]) => ({
+    path,
+    redirectTo,
+    pathMatch: 'full',
+  }),
+);
 
 const routes: Routes = [
   {
@@ -76,7 +83,6 @@ const routes: Routes = [
       {
         path: 'login',
         component: LoginFormComponent,
-        canActivate: [AuthGuardService],
       },
       {
         path: 'reset-password',
@@ -106,274 +112,70 @@ const routes: Routes = [
     ],
   },
   {
+    path: 'analytics-dashboard',
+    redirectTo: 'home/analytics-dashboard',
+    pathMatch: 'full',
+  },
+  {
+    path: 'dashboard',
+    redirectTo: 'home/dashboard',
+    pathMatch: 'full',
+  },
+  {
+    path: 'Home',
+    redirectTo: 'home/Home',
+    pathMatch: 'full',
+  },
+  ...legacyFeatureRoutes,
+  {
     path: '',
     component: SideNavOuterToolbarComponent,
+    canActivate: [AuthGuardService],
     children: [
       {
-        path: 'post-office-credentials',
-        component: PostOfficeCredentialsComponent,
-        canActivate: [AuthGuardService],
+        path: 'home',
+        loadChildren: () =>
+          import('./features/home/home.module').then((m) => m.HomeModule),
       },
       {
-        path: 'security-policy',
-        component: SecurityPolicyComponent,
-        canActivate: [AuthGuardService],
-      },
-
-      {
-        path: 'license-info-page',
-        component: LicenseInfoComponent,
-        canActivate: [AuthGuardService],
+        path: 'masters',
+        loadChildren: () =>
+          import('./features/masters/masters.module').then(
+            (m) => m.MastersModule,
+          ),
       },
       {
-        path: 'notification-settings-page',
-        component: NotificationSettingsComponent,
-        canActivate: [AuthGuardService],
+        path: 'operation',
+        loadChildren: () =>
+          import('./features/operation/operation.module').then(
+            (m) => m.OperationModule,
+          ),
       },
       {
-        path: 'Email-Log-Scheduling',
-        component: EmailLogDataComponent,
-        canActivate: [AuthGuardService],
+        path: 'reports',
+        loadChildren: () =>
+          import('./features/reports/reports.module').then(
+            (m) => m.ReportsModule,
+          ),
       },
       {
-        path: 'clinician-major',
-        component: ClinicianMajorComponent,
-        canActivate: [AuthGuardService],
-      },
-      {
-        path: 'clinician-profession',
-        component: ClinicianProfessionComponent,
-        canActivate: [AuthGuardService],
-      },
-      {
-        path: 'clinician-category',
-        component: ClinicianCategoryComponent,
-        canActivate: [AuthGuardService],
-      },
-      {
-        path: 'clinicians',
-        component: ClinicianComponent,
-        canActivate: [AuthGuardService],
-      },
-      {
-        path: 'user-levels-Master',
-        component: UserLevelMasterComponent,
-        canActivate: [AuthGuardService],
-      },
-      {
-        path: 'user',
-        component: UserComponent,
-        canActivate: [AuthGuardService],
-      },
-      {
-        path: 'change-password',
-        component: ChangePasswordComponent,
-      },
-      {
-        path: 'cpt-master-page',
-        component: CPTMasterComponent,
-        canActivate: [AuthGuardService],
-      },
-      {
-        path: 'cpt-type',
-        component: CPTTypeComponent,
-        canActivate: [AuthGuardService],
-      },
-      {
-        path: 'costing-department-allocation',
-        component: CPTCostingDepartmentAllocationComponent,
-        canActivate: [AuthGuardService],
-      },
-      {
-        path: 'speciality',
-        component: SpecialityComponent,
-        canActivate: [AuthGuardService],
-      },
-      {
-        path: 'accounts',
-        component: AccountsListComponent,
-        canActivate: [AuthGuardService],
-      },
-      {
-        path: 'ledger-group',
-        component: LedgerGroupComponent,
-        canActivate: [AuthGuardService],
-      },
-
-      {
-        path: 'facility-page',
-        component: FacilityListComponent,
-        canActivate: [AuthGuardService],
-      },
-      {
-        path: 'facility-group-page',
-        component: FacilityGroupListComponent,
-        canActivate: [AuthGuardService],
-      },
-      {
-        path: 'facility-type',
-        component: FacilityTypeComponent,
-        canActivate: [AuthGuardService],
-      },
-      {
-        path: 'facility-region-page',
-        component: FacilityRegionComponent,
-        canActivate: [AuthGuardService],
-      },
-      {
-        path: 'analytics-dashboard',
-        component: AnalyticsDashboardComponent,
-        canActivate: [AuthGuardService],
-      },
-      {
-        path: 'Home',
-        component: HomeComponent,
-        canActivate: [AuthGuardService],
-      },
-      {
-        path: 'sign-in-form',
-        component: AppSignInComponent,
-        canActivate: [AuthGuardService],
-      },
-      {
-        path: 'sign-up-form',
-        component: AppSignUpComponent,
-        canActivate: [AuthGuardService],
-      },
-      {
-        path: 'reset-password-form',
-        component: AppResetPasswordComponent,
-        canActivate: [AuthGuardService],
-      },
-      {
-        path: 'import-master-data',
-        component: ImportMasterDataComponent,
-        canActivate: [AuthGuardService],
-      },
-
-      {
-        path: 'Auto-Download-Settings-Page',
-        component: AutoDownloadSettingsComponent,
-        canActivate: [AuthGuardService],
-      },
-      {
-        path: 'download-log-view-page',
-        component: DownloadLogViewComponent,
-        canActivate: [AuthGuardService],
-      },
-      {
-        path: 'department',
-        component: DepartmentListComponent,
-        canActivate: [AuthGuardService],
-      },
-      {
-        path: 'sub-department',
-        component: SubDepartmentListComponent,
-        canActivate: [AuthGuardService],
-      },
-      {
-        path: 'clinical-data',
-        component: ClinicalDataComponent,
-        canActivate: [AuthGuardService],
-      },
-      {
-        path: 'adoc-class',
-        component: ADOCClassComponent,
-        canActivate: [AuthGuardService],
-      },
-      {
-        path: 'icd-adoc-mapping',
-        component: IcdAdocMappingComponent,
-        canActivate: [AuthGuardService],
-      },
-      {
-        path: 'specialty-adoc-mapping',
-        component: SpecialtyAdocMappingComponent,
-        canActivate: [AuthGuardService],
-      },
-      {
-        path: 'specialty-ADOC-mapping',
-        component: SpecialtyAdocMappingComponent,
-        canActivate: [AuthGuardService],
-      },
-      {
-        path: 'icd-master',
-        component: IcdMasterComponent,
-        canActivate: [AuthGuardService],
-      },
-      {
-        path: 'adoc-group',
-        component: ADOCGroupComponent,
-        canActivate: [AuthGuardService],
-      },
-      {
-        path: 'adoc-counting-rules',
-        component: AdocCountingRulesComponent,
-        canActivate: [AuthGuardService],
-      },
-      {
-        path: 'custom-rules',
-        component: CustomRulesComponent,
-        canActivate: [AuthGuardService],
-      },
-      {
-        path: 'exclusion-inclusion',
-        component: ExclusionInclusionComponent,
-        canActivate: [AuthGuardService],
-      },
-      {
-        path: 'price',
-        component: AdocPriceMasterComponent,
-        canActivate: [AuthGuardService],
-      },
-      {
-        path: 'facility-multiplier',
-        component: FacilityMultiplierMasterComponent,
-        canActivate: [AuthGuardService],
-      },
-      {
-        path: 'cpt-weightage',
-        component: CPTWeightageComponent,
-        canActivate: [AuthGuardService],
-      },
-      {
-        path: 'about',
-        component: AboutPageComponent,
-        canActivate: [AuthGuardService],
-      },
-      {
-        path: 'grouping-details-report',
-        component: GroupingDetailsReportComponent,
-        canActivate: [AuthGuardService],
-      },
-      {
-        path: 'insurance-master',
-        component: InsuranceMasterComponent,
-        canActivate: [AuthGuardService],
-      },
-      {
-        path: 'download-from-facility',
-        component: DownloadFromFacilityComponent,
-        canActivate: [AuthGuardService],
-      },
-      {
-        path: 'xml-batch',
-        component: XmlUploadComponent,
-        canActivate: [AuthGuardService],
-      },
-      {
-        path: '**',
-        redirectTo: 'Home',
-        pathMatch: 'full',
+        path: 'system',
+        loadChildren: () =>
+          import('./features/system/system.module').then(
+            (m) => m.SystemModule,
+          ),
       },
     ],
+  },
+  {
+    path: '**',
+    redirectTo: 'home/Home',
   },
 ];
 
 @NgModule({
-  imports: [RouterModule.forRoot(routes, { useHash: true }), BrowserModule],
+  imports: [RouterModule.forRoot(routes, { useHash: true })],
   providers: [AuthGuardService],
   exports: [RouterModule],
-  declarations: [],
 })
 export class AppRoutingModule {}

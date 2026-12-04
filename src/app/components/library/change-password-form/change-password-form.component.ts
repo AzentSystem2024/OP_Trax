@@ -1,13 +1,13 @@
 import { CommonModule } from '@angular/common';
-import { Component, NgModule, OnInit, OnDestroy } from '@angular/core';
+import { Component, OnInit, OnDestroy } from '@angular/core';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { ValidationCallbackData } from 'devextreme-angular/common';
 import { DxFormModule } from 'devextreme-angular/ui/form';
 import { DxLoadIndicatorModule } from 'devextreme-angular/ui/load-indicator';
-import { AuthService } from '../../../services';
+import { AuthService } from '../../../shared';
 
 import { Subscription } from 'rxjs';
-import { NotificationService } from "src/app/services/notification.service";
+import { NotificationService } from "src/app/shared/notification.service";
 
 @Component({
   selector: 'app-change-password-form',
@@ -51,14 +51,3 @@ export class ChangePasswordFormComponent implements OnInit, OnDestroy {
     this.paramMapSubscription.unsubscribe();
   }
 }
-@NgModule({
-  imports: [
-    CommonModule,
-    RouterModule,
-    DxFormModule,
-    DxLoadIndicatorModule,
-  ],
-  declarations: [ChangePasswordFormComponent],
-  exports: [ChangePasswordFormComponent],
-})
-export class ChangePasswordFormModule { }

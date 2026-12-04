@@ -1,4 +1,4 @@
-import {Component, EventEmitter, Input, NgModule, Output, ViewChild} from '@angular/core';
+import {Component, EventEmitter, Input, Output, ViewChild} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import {
   DxButtonModule, DxDateBoxModule, DxFormComponent, DxFormModule, DxNumberBoxModule, DxSelectBoxModule,
@@ -6,12 +6,7 @@ import {
   DxValidatorModule,
   DxScrollViewModule
 } from 'devextreme-angular';
-import { FormTextboxModule } from 'src/app/components/utils/form-textbox/form-textbox.component';
-import { FormPhotoModule } from 'src/app/components/utils/form-photo/form-photo.component';
-import { ApplyPipeModule } from 'src/app/pipes/apply.pipe';
-import { PicturedItemSelectBoxModule } from 'src/app/components/library/pictured-item-select-box/pictured-item-select-box.component';
-import { ScreenService } from 'src/app/services';
-import { StatusSelectBoxModule } from 'src/app/components/library/status-select-box/status-select-box.component';
+import { ScreenService } from 'src/app/shared';
 import { getSizeQualifier } from 'src/app/services/screen.service';
 
 type CardData = Record<string, any>;
@@ -22,7 +17,7 @@ type CardData = Record<string, any>;
   styleUrls: ['profile-card.component.scss'],
 })
 export class ProfileCardComponent {
-  @ViewChild('form', { static: true }) form: DxFormComponent;
+  @ViewChild('form', { static: true }) form!: DxFormComponent;
 
   @Input() items: Record<string, any>[] = [];
 
@@ -32,7 +27,7 @@ export class ProfileCardComponent {
 
   @Output() dataChanged = new EventEmitter<any>();
 
-  @Input() cardData: CardData;
+  @Input() cardData: CardData = {};
 
   getSizeQualifier = getSizeQualifier;
 
@@ -40,7 +35,7 @@ export class ProfileCardComponent {
 
   constructor(public screen: ScreenService) {}
 
-  onFieldChange(fieldName?, value?) {
+  onFieldChange(fieldName?: any, value?: any) {
     const {isValid} = this.form.instance.validate();
 
     if (!isValid) {
@@ -54,30 +49,7 @@ export class ProfileCardComponent {
     this.dataChanged.emit(this.cardData);
   }
 
-  getFieldValue(cardData, fieldName) {
+  getFieldValue(cardData: any, fieldName: any) {
     return cardData[fieldName];
   }
 }
-
-@NgModule({
-  imports: [
-    ApplyPipeModule,
-    DxButtonModule,
-    DxDateBoxModule,
-    DxFormModule,
-    DxNumberBoxModule,
-    DxToolbarModule,
-    DxSelectBoxModule,
-    DxScrollViewModule,
-    DxTextBoxModule,
-    FormTextboxModule,
-    FormPhotoModule,
-    DxValidatorModule,
-    CommonModule,
-    PicturedItemSelectBoxModule,
-    StatusSelectBoxModule,
-  ],
-  declarations: [ProfileCardComponent],
-  exports: [ProfileCardComponent],
-})
-export class ProfileCardModule { }

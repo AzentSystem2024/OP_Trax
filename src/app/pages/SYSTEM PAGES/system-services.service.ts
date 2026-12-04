@@ -1,10 +1,11 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { ConfigService } from 'src/app/services/config.service';
+import { exportDataGrid as exportDataGridFile } from 'src/app/services/report-export.util';
 
 
 
-const Token = JSON.parse(localStorage.getItem('Token'));
+const Token = JSON.parse(localStorage.getItem('Token') || '{}');
 @Injectable({
   providedIn: 'root',
 })
@@ -13,6 +14,10 @@ export class SystemServicesService {
 
   private get BASE_URL(): string {
     return this.config.apiBaseUrl;
+  }
+
+  exportDataGrid(e: any, fileName: string): void {
+    exportDataGridFile(e, fileName);
   }
   //======Facility Drop down data=====================
   Get_GropDown(dropDownField: any) {

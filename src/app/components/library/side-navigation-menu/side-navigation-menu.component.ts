@@ -1,7 +1,6 @@
-import { AuthService, DataService } from 'src/app/services';
+import { AuthService, DataService } from 'src/app/shared';
 import {
   Component,
-  NgModule,
   Output,
   Input,
   EventEmitter,
@@ -19,7 +18,6 @@ import {
 } from 'devextreme-angular/ui/tree-view';
 import { DxTabPanelModule } from 'devextreme-angular';
 import * as events from 'devextreme/events';
-import { AnyARecord } from 'dns';
 
 @Component({
   selector: 'side-navigation-menu',
@@ -42,7 +40,7 @@ export class SideNavigationMenuComponent
   private _items!: Record<string, unknown>[];
   navigation: any[] = [];
   selectedItemKeys: string[] = [];
-  customerInfo: { customerName: any; version: string };
+  customerInfo: { customerName: any; version: string } = { customerName: '', version: '' };
 
   @Input()
   set selectedItem(value: string) {
@@ -74,8 +72,6 @@ export class SideNavigationMenuComponent
     return this._items;
   }
 
-  expandedItemKey: any = null;
-
   constructor(
     private elementRef: ElementRef,
     private AuthService: AuthService,
@@ -88,14 +84,27 @@ export class SideNavigationMenuComponent
     // const defaultPath = 'analytics-dashboard';
     // this.selectedItem = defaultPath;
     this.setSelectedItem();
-    this.customerInfo = this.dataservice.fetch_customer_name();
+    this.customerInfo = this.dataservice.fetch_customer_name() ?? { customerName: '', version: '' };
   }
 
   onTreeItemExpanded(e: any): void {
     const expandedItemId = e.itemData?.id;
-    this.menu.instance.collapseAll();
-    if (!expandedItemId || !this.menu?.instance) return;
-    this.menu.instance.expandItem(expandedItemId);
+    if (expandedItemId == null || !this.menu?.instance) return;
+
+    const expandedItem = this.navigation.find(
+      (item) => String(item.id) === String(expandedItemId),
+    );
+    if (!expandedItem) return;
+
+    this.navigation.forEach((item) => {
+      if (
+        !item.path &&
+        String(item.id) !== String(expandedItemId) &&
+        String(item.GroupID || '0') === String(expandedItem.GroupID || '0')
+      ) {
+        this.menu.instance.collapseItem(item.id);
+      }
+    });
   }
 
   ngAfterViewInit(): void {
@@ -112,9 +121,8 @@ export class SideNavigationMenuComponent
 
   onItemClick(event: DxTreeViewTypes.ItemClickEvent): void {
     const clickedItem = event.itemData;
-    const clickedItemKey = String(clickedItem?.id);
-
-    if (!this.menu?.instance || !clickedItemKey) return;
+    if (!clickedItem) return;
+    if (!this.menu?.instance) return;
 
     // 1. Leaf node? Emit and skip collapse/expand
     if (clickedItem?.path) {
@@ -122,35 +130,6 @@ export class SideNavigationMenuComponent
       this.selectedItemChanged.emit(event);
       return;
     }
-
-    const treeView: any = this.menu.instance;
-
-    // 2. Map items for lookup
-    const itemMap = new Map<string, any>();
-    this.items.forEach((i) => itemMap.set(String(i.id), i));
-
-    const clickedGroupID = String(clickedItem.GroupID || '0');
-
-    // 3. Collapse sibling items with same GroupID
-    this.items.forEach((i) => {
-      const siblingKey = String(i.id);
-      if (
-        siblingKey !== clickedItemKey &&
-        String(i.GroupID || '0') === clickedGroupID
-      ) {
-        treeView.collapseItem(siblingKey);
-      }
-    });
-
-    // 4. Toggle clicked item
-    if (treeView.isItemExpanded(clickedItemKey)) {
-      treeView.collapseItem(clickedItemKey);
-    } else {
-      treeView.expandItem(clickedItemKey);
-    }
-
-    // 5. Track expanded item
-    this.expandedItemKey = clickedItemKey;
   }
 
   setSelectedItem(): void {
@@ -158,7 +137,21 @@ export class SideNavigationMenuComponent
 
     if (this._selectedItem) {
       const selectedItem = this.navigation.find(
-        (item) => item.path === this._selectedItem
+        (item) => {
+          const itemPath = String(item.path || '')
+            .replace(/^\/+/, '')
+            .toLowerCase();
+          const selectedPath = this._selectedItem
+            .split('?')[0]
+            .replace(/^\/+/, '')
+            .toLowerCase();
+
+          return (
+            itemPath.length > 0 &&
+            (itemPath === selectedPath ||
+              selectedPath.endsWith(`/${itemPath}`))
+          );
+        },
       );
       if (!selectedItem) return;
 
@@ -210,11 +203,3 @@ export class SideNavigationMenuComponent
     return rootMenus;
   }
 }
-
-@NgModule({
-  imports: [DxTreeViewModule, DxTabPanelModule],
-  declarations: [SideNavigationMenuComponent],
-  exports: [SideNavigationMenuComponent],
-  schemas: [CUSTOM_ELEMENTS_SCHEMA],
-})
-export class SideNavigationMenuModule {}

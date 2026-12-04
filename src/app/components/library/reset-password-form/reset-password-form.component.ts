@@ -1,7 +1,6 @@
 import { CommonModule } from '@angular/common';
 import {
   Component,
-  NgModule,
   Input,
   OnInit,
   ViewChildren,
@@ -22,10 +21,10 @@ import {
 } from 'devextreme-angular';
 import { DxFormModule } from 'devextreme-angular/ui/form';
 import { DxLoadIndicatorModule } from 'devextreme-angular/ui/load-indicator';
-import { MasterReportService } from 'src/app/pages/MASTER PAGES/master-report.service';
-import { NotificationService } from 'src/app/services/notification.service';
-import { AuthService, IResponse } from 'src/app/services';
+import { NotificationService } from 'src/app/shared/notification.service';
+import { AuthService, IResponse } from 'src/app/shared';
 import { UserService } from 'src/app/services/user.service';
+import { UserMasterService } from 'src/app/features/masters/services/user-master.service';
 
 const notificationText =
   "We've sent a link to reset your password. Check your inbox.";
@@ -38,9 +37,9 @@ const notificationText =
 export class ResetPasswordFormComponent implements OnInit, OnDestroy {
   @Input() buttonLink = '/auth/login';
   @ViewChild('validationGroup', { static: true })
-  validationGroup: DxValidationGroupComponent;
+  validationGroup!: DxValidationGroupComponent;
   @ViewChildren('otp1, otp2, otp3, otp4, otp5, otp6')
-  otpInputs: QueryList<DxTextBoxComponent>;
+  otpInputs!: QueryList<DxTextBoxComponent>;
   formData: any = {};
   otpSent: boolean = false;
   otpVerified: boolean = false;
@@ -65,7 +64,7 @@ export class ResetPasswordFormComponent implements OnInit, OnDestroy {
     { type: 'required', message: 'Email or Phone number is required' },
     {
       type: 'custom',
-      validationCallback: (e) => this.validateEmailOrPhone(e.value),
+      validationCallback: (e: any) => this.validateEmailOrPhone(e.value),
       message: 'Invalid email or phone number format',
     },
   ];
@@ -76,7 +75,7 @@ export class ResetPasswordFormComponent implements OnInit, OnDestroy {
     private router: Router,
     private ngZone: NgZone,
     private cdr: ChangeDetectorRef,
-    private userservice: MasterReportService, private notificationService: NotificationService
+    private userMasterService: UserMasterService, private notificationService: NotificationService
   ) {}
 
   validateEmailOrPhone(value: string): boolean {
@@ -197,7 +196,7 @@ export class ResetPasswordFormComponent implements OnInit, OnDestroy {
       EmailID: emailorphone,
     };
 
-    this.userservice.getOtp(data).subscribe((res) => {
+    this.userMasterService.getOtp(data).subscribe((res) => {
       // console.log(res,"result");
       if (res.Flag === 1) {
         this.UserID = res.UserID;
@@ -295,7 +294,7 @@ export class ResetPasswordFormComponent implements OnInit, OnDestroy {
 
     // console.log(data, 'postdata');
 
-    this.userservice.reset_Password(data).subscribe((res) => {
+    this.userMasterService.reset_Password(data).subscribe((res) => {
       if (res.flag === '1') {
         this.notificationService.showNotification('Password reset successfully. Redirecting to login...', 'success');
         // Redirect to login page after successful password reset
@@ -310,7 +309,7 @@ export class ResetPasswordFormComponent implements OnInit, OnDestroy {
   }
 
   getSecurityPolicyData() {
-    this.userservice.getUserSecurityPolicityData().subscribe((res: any) => {
+    this.userMasterService.getUserSecurityPolicityData().subscribe((res: any) => {
       this.securityPolicyData = res.data[0];
       this.EmailEnabled = res.EmailEnabled;
       this.SmsEnabled = res.SmsEnabled
@@ -418,18 +417,3 @@ export class ResetPasswordFormComponent implements OnInit, OnDestroy {
     this.router.navigate(['/auth/login']); // Adjust the route to your actual login page path
   }
 }
-@NgModule({
-  imports: [
-    CommonModule,
-    RouterModule,
-    DxFormModule,
-    DxLoadIndicatorModule,
-    DxButtonModule,
-    DxTextBoxModule,
-    DxValidatorModule,
-    DxValidationGroupModule,
-  ],
-  declarations: [ResetPasswordFormComponent],
-  exports: [ResetPasswordFormComponent],
-})
-export class ResetPasswordFormModule {}

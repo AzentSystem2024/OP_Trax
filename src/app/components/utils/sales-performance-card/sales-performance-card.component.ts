@@ -5,7 +5,7 @@ import {
   Output,
   EventEmitter,
 } from '@angular/core';
-import { CardAnalyticsModule } from '../../library/card-analytics/card-analytics.component';
+import { LibraryModule } from '../../library/library.module';
 import { DxChartModule } from 'devextreme-angular/ui/chart';
 import { DxDropDownButtonModule } from 'devextreme-angular/ui/drop-down-button';
 import { Sale } from 'src/app/types/analytics';
@@ -16,30 +16,20 @@ import { Sale } from 'src/app/types/analytics';
   styleUrls: ['./sales-performance-card.component.scss'],
 })
 export class SalesPerformanceCardComponent {
-  @Input() groupByPeriods: string[];
+  @Input() groupByPeriods: string[] = [];
 
-  @Input() salesByDateAndCategory: Sale[];
+  @Input() salesByDateAndCategory: Sale[] = [];
 
   @Input() visualRange: unknown = {};
 
   @Output() performancePeriodChanged = new EventEmitter();
 
-  customiseToolip({ seriesName }) {
+  customiseToolip({ seriesName }: { seriesName: any }) {
     return { text: seriesName };
   }
 
-  onDropDownSelectionChange(event) {
+  onDropDownSelectionChange(event: any) {
     this.performancePeriodChanged.emit(event);
   }
 }
 
-@NgModule({
-  imports: [
-    CardAnalyticsModule,
-    DxChartModule,
-    DxDropDownButtonModule,
-  ],
-  declarations: [SalesPerformanceCardComponent],
-  exports: [SalesPerformanceCardComponent],
-})
-export class SalesPerformanceCardModule { }

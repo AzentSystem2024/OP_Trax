@@ -11,12 +11,8 @@ import { DxScrollViewComponent } from 'devextreme-angular/ui/scroll-view';
 import { CommonModule } from '@angular/common';
 
 import { Router, RouterModule, NavigationEnd, Event } from '@angular/router';
-import { ScreenService, AppInfoService, DataService } from '../../services';
-import {
-  SideNavigationMenuModule,
-  AppHeaderModule,
-  AppFooterModule,
-} from '../../components';
+import { ScreenService, AppInfoService, ActivityService } from '../../shared';
+import { LibraryModule } from '../../components/library/library.module';
 import {
   DxButtonModule,
   DxSortableModule,
@@ -26,7 +22,7 @@ import {
 } from 'devextreme-angular';
 import { Subscription } from 'rxjs';
 import { DxSortableTypes } from 'devextreme-angular/ui/sortable';
-import { InactivityService } from 'src/app/services/inactivity.service';
+import { InactivityService } from 'src/app/shared/inactivity.service';
 import { CustomReuseStrategy } from 'src/app/custom-reuse-strategy';
 import { ReuseStrategyService } from 'src/app/reuse-strategy.service';
 
@@ -34,7 +30,7 @@ import { ReuseStrategyService } from 'src/app/reuse-strategy.service';
   selector: 'app-side-nav-outer-toolbar',
   templateUrl: './side-nav-outer-toolbar.component.html',
   styleUrls: ['./side-nav-outer-toolbar.component.scss'],
-  providers: [DataService, CustomReuseStrategy],
+  providers: [CustomReuseStrategy],
 })
 export class SideNavOuterToolbarComponent implements OnInit, OnDestroy {
   @ViewChild(DxScrollViewComponent, { static: true })
@@ -50,7 +46,7 @@ export class SideNavOuterToolbarComponent implements OnInit, OnDestroy {
   minMenuSize = 0;
   shaderEnabled = false;
   routerSubscription: Subscription;
-  screenSubscription: Subscription;
+  screenSubscription!: Subscription;
   tabs: any[] = [];
   selectedIndex = 0;
 
@@ -59,7 +55,7 @@ export class SideNavOuterToolbarComponent implements OnInit, OnDestroy {
     private router: Router,
     public appInfo: AppInfoService,
     private inactiveservice: InactivityService,
-    private dataService: DataService,
+    private activityService: ActivityService,
     private customReuseStrategy: CustomReuseStrategy,
     private reuseStrategyService: ReuseStrategyService,
   ) {
@@ -68,9 +64,8 @@ export class SideNavOuterToolbarComponent implements OnInit, OnDestroy {
         const urlPath = event.urlAfterRedirects
           .split('?')[0]
           .replace(/^\/+/, '');
-        const tabExists = this.tabs.some(
-          (tab) =>
-            tab.path === urlPath || tab.path.replace(/^\/+/, '') === urlPath,
+        const tabExists = this.tabs.some((tab) =>
+          this.routeMatchesTab(tab.path, urlPath),
         );
         if (tabExists) {
           this.selectedRoute = event.urlAfterRedirects.split('?')[0];
@@ -82,8 +77,24 @@ export class SideNavOuterToolbarComponent implements OnInit, OnDestroy {
     inactiveservice.startTheInactiveService();
   }
 
+  private routeMatchesTab(tabPath: string, routePath: string): boolean {
+    const normalizedTabPath = String(tabPath)
+      .split('?')[0]
+      .replace(/^\/+/, '')
+      .toLowerCase();
+    const normalizedRoutePath = String(routePath)
+      .split('?')[0]
+      .replace(/^\/+/, '')
+      .toLowerCase();
+
+    return (
+      normalizedRoutePath === normalizedTabPath ||
+      normalizedRoutePath.endsWith(`/${normalizedTabPath}`)
+    );
+  }
+
   ngOnInit() {
-    let path = 'Home';
+    let path = 'home/Home';
     let title = '';
     this.tabs.push({
       title: title,
@@ -91,7 +102,13 @@ export class SideNavOuterToolbarComponent implements OnInit, OnDestroy {
       visible: title && title.trim() !== '' ? true : false,
     });
     this.selectedIndex = this.tabs.findIndex((tab) => tab.path === path);
-    this.router.navigate([path], { replaceUrl: true });
+
+    // Do not overwrite the route selected by the router during startup.
+    // Only use Home when this layout was opened without a child route.
+    const currentUrl = this.router.url.split('?')[0].replace(/^\/+/, '');
+    if (!currentUrl) {
+      this.router.navigate([path], { replaceUrl: true });
+    }
 
     this.menuOpened = this.screen.sizes['screen-large'];
     this.screenSubscription = this.screen.changed.subscribe(() =>
@@ -133,11 +150,12 @@ export class SideNavOuterToolbarComponent implements OnInit, OnDestroy {
 
   //===================================================================
   navigationChanged(event: any) {
-    const path = event.itemData?.path;
+    const itemPath = event.itemData?.path;
+    const path = itemPath === 'Home' ? 'home/Home' : itemPath;
     const pointerEvent = event.event;
 
     if (path) {
-      this.dataService.set_pageLoading_And_Closing_Log(0, path).subscribe();
+      this.activityService.set_pageLoading_And_Closing_Log(0, path).subscribe();
 
       const tabExists = this.tabs.some((tab) => tab.path === path);
       if (!tabExists) {
@@ -198,18 +216,18 @@ export class SideNavOuterToolbarComponent implements OnInit, OnDestroy {
   }
 
   closeButtonHandler(tab: any) {
-    if (tab.path === 'Home') {
+    if (tab.path === 'Home' || tab.path === 'home/Home') {
       return; // Don't allow deleting the home page
     }
 
     if (this.tabs.length > 1) {
       const index = this.tabs.indexOf(tab);
       if (index > -1) {
-        const isCurrentRoute = this.router.url.replace(/^\/+/, '') === tab.path;
+        const isCurrentRoute = this.routeMatchesTab(tab.path, this.router.url);
         this.tabs.splice(index, 1);
         // Remove from reuse cache
         this.customReuseStrategy.removeStoredComponent(tab.path);
-        this.dataService
+        this.activityService
           .set_pageLoading_And_Closing_Log(10, tab.path)
           .subscribe();
         // Only update selected tab and navigation if current tab was closed
@@ -222,8 +240,8 @@ export class SideNavOuterToolbarComponent implements OnInit, OnDestroy {
             this.selectedRoute = selectedTab.path;
             this.router.navigate([selectedTab.path]);
           } else {
-            this.selectedRoute = 'Home';
-            this.router.navigate(['Home']);
+            this.selectedRoute = 'home/Home';
+            this.router.navigate(['home/Home']);
           }
         }
       }
@@ -237,11 +255,9 @@ export class SideNavOuterToolbarComponent implements OnInit, OnDestroy {
 @NgModule({
   imports: [
     RouterModule,
-    SideNavigationMenuModule,
+    LibraryModule,
     DxDrawerModule,
-    AppHeaderModule,
     CommonModule,
-    AppFooterModule,
     DxButtonModule,
     DxSortableModule,
     DxTabPanelModule,

@@ -1,9 +1,6 @@
 import {
-  Component, NgModule, Input,
+  Component, Input,
 } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { CardAnalyticsModule } from 'src/app/components/library/card-analytics/card-analytics.component';
-import { DxFunnelModule } from 'devextreme-angular/ui/funnel';
 import { SalesOrOpportunitiesByCategory } from 'src/app/types/analytics';
 
 @Component({
@@ -17,14 +14,3 @@ export class ConversionCardComponent {
     return `$${arg.valueText}`;
   }
 }
-
-@NgModule({
-  imports: [
-    CommonModule,
-    CardAnalyticsModule,
-    DxFunnelModule,
-  ],
-  declarations: [ConversionCardComponent],
-  exports: [ConversionCardComponent],
-})
-export class ConversionCardModule { }

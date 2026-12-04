@@ -1,7 +1,6 @@
 import {
-  Component, Input, NgModule,
+  Component, Input,
 } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { ContactStatus } from 'src/app/types/contact';
 
 @Component({
@@ -12,14 +11,7 @@ import { ContactStatus } from 'src/app/types/contact';
   styleUrls: ['./contact-status.component.scss'],
 })
 export class ContactStatusComponent {
-  @Input() value: ContactStatus;
+  @Input() value!: ContactStatus;
 
   @Input() showText = true;
 }
-
-@NgModule({
-  imports: [CommonModule],
-  declarations: [ContactStatusComponent],
-  exports: [ContactStatusComponent],
-})
-export class ContactStatusModule { }

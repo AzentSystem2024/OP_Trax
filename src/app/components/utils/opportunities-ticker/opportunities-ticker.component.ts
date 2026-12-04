@@ -1,9 +1,7 @@
 import {
-  Component, NgModule, Input,
+  Component, Input,
 } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { SalesOrOpportunitiesByCategory } from 'src/app/types/analytics';
-import { TickerCardModule } from 'src/app/components/library/ticker-card/ticker-card.component';
 
 @Component({
   selector: 'opportunities-ticker',
@@ -13,13 +11,3 @@ import { TickerCardModule } from 'src/app/components/library/ticker-card/ticker-
 export class OpportunitiesTickerComponent {
   @Input() data: SalesOrOpportunitiesByCategory = null;
 }
-
-@NgModule({
-  imports: [
-    CommonModule,
-    TickerCardModule,
-  ],
-  declarations: [OpportunitiesTickerComponent],
-  exports: [OpportunitiesTickerComponent],
-})
-export class OpportunitiesTickerModule { }

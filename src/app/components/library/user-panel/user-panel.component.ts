@@ -1,12 +1,11 @@
-import { Component, NgModule, Input, ViewChild } from '@angular/core';
+import { Component, Input, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
 import { DxDropDownButtonModule } from 'devextreme-angular/ui/drop-down-button';
 import {
-  UserMenuSectionModule,
   UserMenuSectionComponent,
 } from '../user-menu-section/user-menu-section.component';
-import { IUser } from '../../../services/auth.service';
+import { IUser } from '../../../shared/auth.service';
 @Component({
   selector: 'user-panel',
   templateUrl: 'user-panel.component.html',
@@ -23,7 +22,7 @@ export class UserPanelComponent {
   user!: IUser | null;
 
   @ViewChild(UserMenuSectionComponent)
-  userMenuSection: UserMenuSectionComponent;
+  userMenuSection!: UserMenuSectionComponent;
 
   constructor() {}
   //==================fetch letters for logo=================
@@ -36,16 +35,9 @@ export class UserPanelComponent {
   //     return initials.toUpperCase();
   // }
 
-  handleDropDownButtonContentReady({ component }) {
+  handleDropDownButtonContentReady({ component }: { component: any }) {
     component.registerKeyHandler('downArrow', () => {
       this.userMenuSection.userInfoList.nativeElement.focus();
     });
   }
 }
-
-@NgModule({
-  imports: [DxDropDownButtonModule, UserMenuSectionModule, CommonModule],
-  declarations: [UserPanelComponent],
-  exports: [UserPanelComponent],
-})
-export class UserPanelModule {}

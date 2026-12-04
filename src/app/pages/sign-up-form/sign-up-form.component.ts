@@ -1,6 +1,4 @@
-import { Component, NgModule } from '@angular/core';
-
-import { CardAuthModule, CreateAccountFormModule } from 'src/app/components';
+import { Component } from '@angular/core';
 
 @Component({
   selector: 'app-sign-up-form',
@@ -8,17 +6,9 @@ import { CardAuthModule, CreateAccountFormModule } from 'src/app/components';
   styleUrls: ['./sign-up-form.component.scss'],
 })
 export class AppSignUpComponent {
-  defaultLink = '/sign-in-form';
+  defaultLink = '/system/sign-in-form';
 
-  buttonLink = '/sign-up-form';
+  buttonLink = '/system/sign-up-form';
 
   constructor() {}
 }
-
-@NgModule({
-  imports: [CreateAccountFormModule, CardAuthModule],
-  providers: [],
-  exports: [AppSignUpComponent],
-  declarations: [AppSignUpComponent],
-})
-export class AppSignUpComponentModule {}

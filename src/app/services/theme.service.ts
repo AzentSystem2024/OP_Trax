@@ -8,7 +8,7 @@ const themes = ['light', 'dark'] as const;
 type Theme = typeof themes[number];
 
 function getNextTheme(theme?: Theme) {
-  return themes[themes.indexOf(theme) + 1] || themes[0];
+  return themes[themes.indexOf(theme as Theme) + 1] || themes[0];
 }
 
 @Injectable({
@@ -18,7 +18,7 @@ export class ThemeService {
   private storageKey = 'app-theme';
   private themeMarker = 'theme-';
 
-  currentTheme: Theme = window.localStorage[this.storageKey] || getNextTheme();
+  currentTheme: Theme = (window.localStorage[this.storageKey] as Theme) || getNextTheme();
 
   public isDark = new BehaviorSubject<boolean>(this.currentTheme === 'dark');
 

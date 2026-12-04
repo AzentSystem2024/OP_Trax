@@ -1,6 +1,6 @@
 import { CommonModule } from '@angular/common';
 import {
-  Component, Input, NgModule,
+  Component, Input,
 } from '@angular/core';
 import {
   DxTextAreaModule,
@@ -12,7 +12,6 @@ import {
   DxValidatorModule,
 } from 'devextreme-angular';
 import { Message, Messages } from 'src/app/types/messages';
-import { UserAvatarModule } from 'src/app/components/library/user-avatar/user-avatar.component';
 
 @Component({
   selector: 'card-messages',
@@ -53,20 +52,3 @@ export class CardMessagesComponent {
     e.validationGroup.reset();
   };
 }
-
-@NgModule({
-  imports: [
-    DxTextAreaModule,
-    DxTextBoxModule,
-    DxToolbarModule,
-    DxFileUploaderModule,
-    DxButtonModule,
-    DxValidationGroupModule,
-    DxValidatorModule,
-    UserAvatarModule,
-    CommonModule,
-  ],
-  declarations: [CardMessagesComponent],
-  exports: [CardMessagesComponent],
-})
-export class CardMessagesModule { }

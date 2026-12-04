@@ -1,6 +1,6 @@
 import { CommonModule } from '@angular/common';
 import {
-  Component, Input, NgModule, OnInit,
+  Component, Input, OnInit,
 } from '@angular/core';
 import { TaskStatus, TaskPriority } from 'src/app/types/task';
 import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
@@ -28,7 +28,7 @@ import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
   styleUrls: ['./status-indicator.component.scss'],
 })
 export class StatusIndicatorComponent implements OnInit {
-  @Input() value: TaskStatus | TaskPriority;
+  @Input() value!: TaskStatus | TaskPriority;
 
   @Input() isField = true;
 
@@ -47,13 +47,3 @@ export class StatusIndicatorComponent implements OnInit {
   spaceToDash = (value: TaskStatus) =>
     (value?.replace(/ /g, '-') || '');
 }
-
-@NgModule({
-  imports: [
-    CommonModule,
-    DxTextBoxModule,
-  ],
-  declarations: [StatusIndicatorComponent],
-  exports: [StatusIndicatorComponent],
-})
-export class StatusIndicatorModule { }

@@ -1,34 +1,23 @@
-import { CommonModule } from '@angular/common';
 import {
   Component,
   ElementRef,
   EventEmitter,
-  NgModule,
   OnInit,
   Output,
   ViewChild,
 } from '@angular/core';
-import { BrowserModule } from '@angular/platform-browser';
-import {
-  DxButtonModule,
-  DxDataGridComponent,
-  DxDataGridModule,
-  DxLoadPanelModule,
-  DxProgressBarModule,
-  DxRadioGroupModule,
-  DxSelectBoxModule,
-  DxTemplateModule,
-  DxTextBoxModule,
-  DxTooltipModule,
-  DxValidatorModule,
-} from 'devextreme-angular';
-import { MasterReportService } from '../../MASTER PAGES/master-report.service';
+import { DxDataGridComponent } from 'devextreme-angular';
 import { ChangeDetectorRef } from '@angular/core';
 import * as XLSX from 'xlsx';
 import { Router } from '@angular/router';
+// @ts-ignore
 import * as pako from 'pako';
+// @ts-ignore
 import { debounce } from 'lodash';
-import { NotificationService } from "src/app/services/notification.service";
+import { NotificationService } from "src/app/shared/notification.service";
+import { MasterLookupService } from 'src/app/features/masters/services/master-lookup.service';
+import { DepartmentMasterService } from 'src/app/features/masters/services/department-master.service';
+import { MasterImportService } from 'src/app/features/masters/services/master-import.service';
 
 @Component({
   selector: 'app-import-master-data-form',
@@ -36,9 +25,9 @@ import { NotificationService } from "src/app/services/notification.service";
   styleUrls: ['./import-master-data-form.component.scss'],
 })
 export class ImportMasterDataFormComponent implements OnInit {
-  @ViewChild('fileInput', { static: false }) fileInput: ElementRef;
+  @ViewChild('fileInput', { static: false }) fileInput!: ElementRef;
   @ViewChild(DxDataGridComponent, { static: true })
-  dataGrid: DxDataGridComponent;
+  dataGrid!: DxDataGridComponent;
   @Output() closeForm = new EventEmitter();
   readonly allowedPageSizes: any = [50, 100, 1000];
   displayMode: any = 'full';
@@ -57,15 +46,15 @@ export class ImportMasterDataFormComponent implements OnInit {
   selectedImportOption: boolean = true; // Default selection
   masterList = [];
 
-  clinicianColumns = []; // Clinician columns
-  denialColumns = []; // Denial columns
-  insuranceColumns = []; // Insurance columns
-  cptColumns = []; // CPT columns
-  departmentColumns = [];
-  chartOfAccountsColumns = [];
-  gridColumns = []; // DataGrid columns
-  gridData = []; // DataGrid DataSource
-  columns: any[];
+  clinicianColumns: any[] = []; // Clinician columns
+  denialColumns: any[] = []; // Denial columns
+  insuranceColumns: any[] = []; // Insurance columns
+  cptColumns: any[] = []; // CPT columns
+  departmentColumns: any[] = [];
+  chartOfAccountsColumns: any[] = [];
+  gridColumns: any[] = []; // DataGrid columns
+  gridData: any[] = []; // DataGrid DataSource
+  columns: any[] = [];
   isColumnsLoaded: boolean = false;
   hasError: boolean = false;
   UserID: any;
@@ -84,7 +73,7 @@ export class ImportMasterDataFormComponent implements OnInit {
 
   newImportData = this.importData;
   constructor(
-    private service: MasterReportService,
+    private masterLookupService: MasterLookupService, private departmentMasterService: DepartmentMasterService, private masterImportService: MasterImportService,
     private cdr: ChangeDetectorRef,
     private router: Router, private notificationService: NotificationService
   ) {
@@ -104,39 +93,39 @@ export class ImportMasterDataFormComponent implements OnInit {
   }
 
   getCostingDepartmentList() {
-    this.service.Get_GropDown('COST_DEPARTMENT').subscribe((response: any) => {
+    this.masterLookupService.Get_GropDown('COST_DEPARTMENT').subscribe((response: any) => {
       this.costDepartmentList = response;
     });
   }
 
   getDepartmentList() {
-    this.service.getDepartmentData().subscribe((res: any) => {
+    this.departmentMasterService.getDepartmentData().subscribe((res: any) => {
       this.departmentList = res.datas;
     });
   }
 
   getCPTDepartmentList() {
-    this.service.getSubDepartmentData().subscribe((res: any) => {
+    this.departmentMasterService.getSubDepartmentData().subscribe((res: any) => {
       this.CPTDepartmentList = res.datas;
     });
   }
 
   getCostBucketList() {
-    this.service.Get_GropDown('COST_BUCKET').subscribe((res: any) => {
+    this.masterLookupService.Get_GropDown('COST_BUCKET').subscribe((res: any) => {
       this.CostBucketList = res;
       console.log(this.CostBucketList, '++++++++++++++++++++++');
     });
   }
 
   getMainGroupList() {
-    this.service.Get_GropDown('MAIN_GROUP').subscribe((res: any) => {
+    this.masterLookupService.Get_GropDown('MAIN_GROUP').subscribe((res: any) => {
       this.MainGroupList = res;
       console.log(this.MainGroupList, '++++++++++++++++++++++');
     });
   }
 
   getCostTypeList() {
-    this.service.Get_GropDown('COST_TYPE').subscribe((res: any) => {
+    this.masterLookupService.Get_GropDown('COST_TYPE').subscribe((res: any) => {
       this.CostTypeList = res;
     });
   }
@@ -222,7 +211,7 @@ export class ImportMasterDataFormComponent implements OnInit {
         value
       ) {
         const departmentExists = this.departmentList.some(
-          (d) =>
+          (d: any) =>
             d.DEPARTMENT?.toLowerCase().trim() === value.toLowerCase().trim()
         );
 
@@ -246,7 +235,7 @@ export class ImportMasterDataFormComponent implements OnInit {
         value
       ) {
         const departmentExists = this.departmentList.some(
-          (d) =>
+          (d: any) =>
             d.DEPARTMENT?.toLowerCase().trim() === value.toLowerCase().trim()
         );
 
@@ -283,7 +272,7 @@ export class ImportMasterDataFormComponent implements OnInit {
 
       if (column.dataField === 'CostingDepartment' && value) {
         const CostDepartmentExists = this.costDepartmentList.some(
-          (d) =>
+          (d: any) =>
             d.DESCRIPTION?.toLowerCase().trim() === value.toLowerCase().trim()
         );
 
@@ -301,7 +290,7 @@ export class ImportMasterDataFormComponent implements OnInit {
 
       if (column.dataField === 'CostBucket' && value) {
         const CostBucketExists = this.CostBucketList.some(
-          (d) =>
+          (d: any) =>
             d.DESCRIPTION?.toLowerCase().trim() === value.toLowerCase().trim()
         );
 
@@ -316,7 +305,7 @@ export class ImportMasterDataFormComponent implements OnInit {
 
       if (column.dataField === 'MainGroup' && value) {
         const MainGroupExists = this.MainGroupList.some(
-          (d) =>
+          (d: any) =>
             d.DESCRIPTION?.toLowerCase().trim() === value.toLowerCase().trim()
         );
 
@@ -331,7 +320,7 @@ export class ImportMasterDataFormComponent implements OnInit {
 
       if (column.dataField === 'CostType' && value) {
         const CostTypeExists = this.CostTypeList.some(
-          (d) =>
+          (d: any) =>
             d.DESCRIPTION?.toLowerCase().trim() === value.toLowerCase().trim()
         );
 
@@ -401,7 +390,7 @@ export class ImportMasterDataFormComponent implements OnInit {
         // Get the headers from the uploaded sheet (first row as headers)
         const uploadedHeaders = XLSX.utils.sheet_to_json(sheet, {
           header: 1,
-        })[0];
+        })[0] as any[];
 
         // Get the captions of the grid's columns
         const gridColumnsCaptions = this.gridColumns.map((col) => col.caption); // Ensure gridColumns is available
@@ -436,7 +425,7 @@ export class ImportMasterDataFormComponent implements OnInit {
           this.resetFileInput();
         } else {
           // Map the data to match the grid's dataField structure
-          const mappedData = data.map((row) => {
+          const mappedData = (data as any[]).map((row: any) => {
             const mappedRow: any = {};
             gridColumnsFields.forEach((field, index) => {
               // Use the grid column captions to get the corresponding values from the row
@@ -470,7 +459,7 @@ export class ImportMasterDataFormComponent implements OnInit {
 
     this.gridData.forEach((row) => {
       this.columns.forEach((col) => {
-        if (col.validationRules?.some((rule) => rule.type === 'required')) {
+        if (col.validationRules?.some((rule: any) => rule.type === 'required')) {
           if (!row[col.dataField]) {
             console.error(`Missing data for mandatory field: ${col.dataField}`);
             isAnyFieldMissing = true; // Set flag to true if any mandatory field is missing
@@ -481,7 +470,7 @@ export class ImportMasterDataFormComponent implements OnInit {
   }
 
   getImportingMasterList() {
-    this.service.get_Importing_Master_List().subscribe((res: any) => {
+    this.masterImportService.get_Importing_Master_List().subscribe((res: any) => {
       this.masterList = res.Master;
       this.clinicianColumns = res.Clinician;
       this.denialColumns = res.Denial;
@@ -668,7 +657,7 @@ export class ImportMasterDataFormComponent implements OnInit {
         console.log(`Sending chunk ${index}:`, data);
 
         // Send chunk to the server
-        this.service.Insert_Imported_Data(data).subscribe(
+        this.masterImportService.Insert_Imported_Data(data).subscribe(
           (res: any) => {
             if (res.flag === 1) {
               console.log(`Chunk ${index} uploaded successfully`);
@@ -721,7 +710,7 @@ export class ImportMasterDataFormComponent implements OnInit {
       Action: 2,
     };
 
-    this.service.Insert_Imported_Data(finalData).subscribe(
+    this.masterImportService.Insert_Imported_Data(finalData).subscribe(
       (res: any) => {
         if (res.flag === 1) {
           this.notificationService.showNotification('Data imported successfully.', 'success');
@@ -774,23 +763,3 @@ export class ImportMasterDataFormComponent implements OnInit {
     }
   }
 }
-@NgModule({
-  imports: [
-    CommonModule,
-    DxSelectBoxModule,
-    DxTemplateModule,
-    DxTextBoxModule,
-    DxButtonModule,
-    DxDataGridModule,
-    DxValidatorModule,
-    DxProgressBarModule,
-    BrowserModule,
-    DxTooltipModule,
-    DxRadioGroupModule,
-    DxLoadPanelModule,
-  ],
-  providers: [],
-  declarations: [ImportMasterDataFormComponent],
-  exports: [ImportMasterDataFormComponent],
-})
-export class ImportMasterDataFormModule {}

@@ -8,8 +8,8 @@ import {
 } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { catchError, finalize, Observable, tap, throwError } from 'rxjs';
-import { AuthService } from './auth.service';
-import { InactivityService } from './inactivity.service';
+import { AuthService } from '../shared/auth.service';
+import { InactivityService } from '../shared/inactivity.service';
 
 @Injectable({
   providedIn: 'root',

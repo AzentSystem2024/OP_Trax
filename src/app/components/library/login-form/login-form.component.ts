@@ -2,7 +2,6 @@ import { SystemServicesService } from './../../../pages/SYSTEM PAGES/system-serv
 import { CommonModule } from '@angular/common';
 import {
   Component,
-  NgModule,
   Input,
   OnInit,
   OnDestroy,
@@ -10,20 +9,19 @@ import {
   QueryList,
 } from '@angular/core';
 import { Router, RouterModule } from '@angular/router';
-import { LoginOauthModule } from 'src/app/components/library/login-oauth/login-oauth.component';
 import { DxFormModule } from 'devextreme-angular/ui/form';
 import { DxLoadIndicatorModule } from 'devextreme-angular/ui/load-indicator';
 import { DxButtonModule, DxButtonTypes } from 'devextreme-angular/ui/button';
-import { NotificationService } from 'src/app/services/notification.service';
+import { NotificationService } from 'src/app/shared/notification.service';
 import {
   AuthService,
   DataService,
   IResponse,
   ThemeService,
-} from 'src/app/services';
+} from 'src/app/shared';
 import { SharedServiceService } from 'src/app/services/shared-service.service';
 import { confirm, alert as customAlert } from 'devextreme/ui/dialog';
-import { InactivityService } from 'src/app/services/inactivity.service';
+import { InactivityService } from 'src/app/shared/inactivity.service';
 import {
   DxLoadPanelModule,
   DxPopupModule,
@@ -31,8 +29,7 @@ import {
   DxTextBoxModule,
 } from 'devextreme-angular';
 import { firstValueFrom } from 'rxjs';
-import { MasterReportService } from 'src/app/pages/MASTER PAGES/master-report.service';
-
+import { UserMasterService } from 'src/app/features/masters/services/user-master.service';
 @Component({
   selector: 'app-login-form',
   templateUrl: './login-form.component.html',
@@ -79,7 +76,7 @@ export class LoginFormComponent implements OnInit, OnDestroy {
     private inactive: InactivityService,
     private SystemService: SystemServicesService,
     private dataService: DataService,
-    private userservice: MasterReportService,
+    private userMasterService: UserMasterService,
     private notificationService: NotificationService,
   ) {
     this.formData = {};
@@ -541,7 +538,7 @@ export class LoginFormComponent implements OnInit, OnDestroy {
               logData?.UserRoleId ??
               logData?.userRoleId,
           );
-          const targetUrl = userRoleId === 2 ? '/Home' : '/analytics-dashboard';
+          const targetUrl = userRoleId === 2 ? '/home/Home' : '/home/analytics-dashboard';
 
           this.inactive.setUserlogginValue();
           this.sharedService.triggerLoadComponent(false);
@@ -563,7 +560,7 @@ export class LoginFormComponent implements OnInit, OnDestroy {
               logData?.UserRoleId ??
               logData?.userRoleId,
           );
-          const targetUrl = userRoleId === 2 ? '/Home' : '/analytics-dashboard';
+          const targetUrl = userRoleId === 2 ? '/home/Home' : '/home/analytics-dashboard';
 
           this.inactive.setUserlogginValue();
           this.sharedService.triggerLoadComponent(false);
@@ -593,7 +590,7 @@ export class LoginFormComponent implements OnInit, OnDestroy {
   }
 
   getSecurityPolicyData() {
-    this.userservice.getUserSecurityPolicityData().subscribe((res: any) => {
+    this.userMasterService.getUserSecurityPolicityData().subscribe((res: any) => {
       this.securityPolicyData = res;
       // console.log('user security policy data', this.securityPolicyData);
     });
@@ -619,19 +616,3 @@ export class LoginFormComponent implements OnInit, OnDestroy {
     }
   }
 }
-@NgModule({
-  imports: [
-    CommonModule,
-    RouterModule,
-    LoginOauthModule,
-    DxFormModule,
-    DxLoadIndicatorModule,
-    DxButtonModule,
-    DxPopupModule,
-    DxTextBoxModule,
-    DxLoadPanelModule,
-  ],
-  declarations: [LoginFormComponent],
-  exports: [LoginFormComponent],
-})
-export class LoginFormModule {}

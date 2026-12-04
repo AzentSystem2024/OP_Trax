@@ -1,9 +1,9 @@
 import { CommonModule } from '@angular/common';
-import { Component, NgModule, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { DxButtonModule } from 'devextreme-angular';
 import { DxLoadIndicatorModule } from 'devextreme-angular/ui/load-indicator';
-import { DataService } from 'src/app/services';
+import { DataService } from 'src/app/shared';
 
 @Component({
   selector: 'app-card-auth',
@@ -38,10 +38,3 @@ export class CardAuthComponent implements OnInit {
     this.router.navigateByUrl('auth/login');
   }
 }
-
-@NgModule({
-  imports: [CommonModule, DxLoadIndicatorModule, DxButtonModule],
-  declarations: [CardAuthComponent],
-  exports: [CardAuthComponent],
-})
-export class CardAuthModule {}

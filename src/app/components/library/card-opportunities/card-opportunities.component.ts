@@ -1,5 +1,5 @@
 import {
-  Component, Input, NgModule, OnChanges, SimpleChanges,
+  Component, Input, OnChanges, SimpleChanges,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import {
@@ -7,8 +7,7 @@ import {
   DxLoadPanelModule,
 } from 'devextreme-angular';
 import { Opportunity } from 'src/app/types/opportunities';
-import { OpportunityTileModule } from 'src/app/components/utils/opportunity-tile/opportunity-tile.component';
-import { NotificationService } from "src/app/services/notification.service";
+import { NotificationService } from "src/app/shared/notification.service";
 
 @Component({
   selector: 'card-opportunities',
@@ -32,16 +31,3 @@ export class CardOpportunitiesComponent implements OnChanges {
     constructor(private notificationService: NotificationService) {
     }
 }
-
-@NgModule({
-  imports: [
-    DxButtonModule,
-    DxLoadPanelModule,
-    OpportunityTileModule,
-
-    CommonModule,
-  ],
-  declarations: [CardOpportunitiesComponent],
-  exports: [CardOpportunitiesComponent],
-})
-export class CardOpportunitiesModule { }

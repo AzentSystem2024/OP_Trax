@@ -1,13 +1,12 @@
 import { CommonModule } from '@angular/common';
-import { Component, NgModule, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { Router, RouterModule } from '@angular/router';
 
-import { LoginOauthModule } from 'src/app/components/library/login-oauth/login-oauth.component';
 import { ValidationCallbackData } from 'devextreme-angular/common';
 import { DxFormModule } from 'devextreme-angular/ui/form';
 import { DxLoadIndicatorModule } from 'devextreme-angular/ui/load-indicator';
-import { NotificationService } from 'src/app/services/notification.service';
-import { AuthService, IResponse } from 'src/app/services';
+import { NotificationService } from 'src/app/shared/notification.service';
+import { AuthService, IResponse } from 'src/app/shared';
 
 @Component({
   selector: 'app-create-account-form',
@@ -46,15 +45,3 @@ export class CreateAccountFormComponent implements OnInit {
     this.defaultAuthData = await this.authService.getUser();
   }
 }
-@NgModule({
-  imports: [
-    CommonModule,
-    RouterModule,
-    LoginOauthModule,
-    DxFormModule,
-    DxLoadIndicatorModule,
-  ],
-  declarations: [CreateAccountFormComponent],
-  exports: [CreateAccountFormComponent],
-})
-export class CreateAccountFormModule { }

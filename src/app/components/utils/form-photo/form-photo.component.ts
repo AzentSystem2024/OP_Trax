@@ -1,8 +1,6 @@
-import { CommonModule } from '@angular/common';
 import {
-  Component, ElementRef, Input, NgModule, OnInit,
+  Component, ElementRef, Input, OnInit,
 } from '@angular/core';
-import { DxFileUploaderModule } from 'devextreme-angular/ui/file-uploader';
 
 @Component({
   selector: 'form-photo',
@@ -10,13 +8,13 @@ import { DxFileUploaderModule } from 'devextreme-angular/ui/file-uploader';
   styleUrls: ['./form-photo.component.scss'],
 })
 export class FormPhotoComponent implements OnInit {
-  @Input() link: string;
+  @Input() link: string = '';
 
   @Input() editable = false;
 
   @Input() size = 124;
 
-  imageUrl: string;
+  imageUrl: string = '';
 
   hostRef = this.elRef.nativeElement;
 
@@ -26,13 +24,3 @@ export class FormPhotoComponent implements OnInit {
     this.imageUrl = `url('data:image/png;base64,${this.link}')`;
   }
 }
-
-@NgModule({
-  imports: [
-    DxFileUploaderModule,
-    CommonModule
-  ],
-  declarations: [FormPhotoComponent],
-  exports: [FormPhotoComponent],
-})
-export class FormPhotoModule { }

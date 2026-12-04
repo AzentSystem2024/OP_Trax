@@ -1,18 +1,10 @@
-import { CommonModule, formatDate } from '@angular/common';
-import { Component, NgModule, ViewChild } from '@angular/core';
+import { formatDate } from '@angular/common';
+import { Component, ViewChild } from '@angular/core';
 
-import {
-  DxDataGridModule,
-  DxButtonModule,
-  DxSelectBoxModule,
-  DxTextBoxModule,
-  DxLookupModule,
-  DxDataGridComponent,
-  DxDateBoxModule,
-} from 'devextreme-angular';
-import { DxDropDownButtonModule } from 'devextreme-angular/ui/drop-down-button';
+import { DxDataGridComponent } from 'devextreme-angular';
 import DataSource from 'devextreme/data/data_source';
-import { DataService } from 'src/app/services';
+import { DataService } from 'src/app/shared';
+import { DownloadSettingsService } from 'src/app/services/download-settings.service';
 
 @Component({
   selector: 'app-download-log-view',
@@ -21,7 +13,7 @@ import { DataService } from 'src/app/services';
 })
 export class DownloadLogViewComponent {
   @ViewChild(DxDataGridComponent, { static: true })
-  dataGrid: DxDataGridComponent;
+  dataGrid!: DxDataGridComponent;
 
   readonly allowedPageSizes: any = [5, 10, 'all'];
   displayMode: any = 'full';
@@ -63,7 +55,10 @@ export class DownloadLogViewComponent {
     onClick: () => this.fetch_download_log_data(),
     elementAttr: { class: 'add-button' },
   };
-  constructor(private dataService: DataService) {
+  constructor(
+    private dataService: DataService,
+    private downloadSettingsService: DownloadSettingsService,
+  ) {
     this.fetch_download_log_data();
   }
 
@@ -78,7 +73,7 @@ export class DownloadLogViewComponent {
         new Promise((resolve, reject) => {
           const fromDate = this.formatDateTime(this.startDate);
           const endDate = this.formatDateTime(this.endDate);
-          this.dataService
+          this.downloadSettingsService
             .get_Download_Log_DataView(fromDate, endDate)
             .subscribe({
               next: (response: any) => {
@@ -178,19 +173,3 @@ export class DownloadLogViewComponent {
     this.dataGrid.instance.refresh();
   };
 }
-@NgModule({
-  imports: [
-    CommonModule,
-    DxDataGridModule,
-    DxButtonModule,
-    DxDropDownButtonModule,
-    DxSelectBoxModule,
-    DxTextBoxModule,
-    DxLookupModule,
-    DxDateBoxModule,
-  ],
-  providers: [],
-  exports: [],
-  declarations: [DownloadLogViewComponent],
-})
-export class DownloadLogViewModule {}

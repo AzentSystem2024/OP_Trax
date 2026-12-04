@@ -1,8 +1,6 @@
 import {
-  Component, NgModule,
+  Component,
 } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { TickerCardModule } from 'src/app/components/library/ticker-card/ticker-card.component';
 
 @Component({
   selector: 'conversion-ticker',
@@ -11,13 +9,3 @@ import { TickerCardModule } from 'src/app/components/library/ticker-card/ticker-
 
 export class ConversionTickerComponent {
 }
-
-@NgModule({
-  imports: [
-    CommonModule,
-    TickerCardModule,
-  ],
-  declarations: [ConversionTickerComponent],
-  exports: [ConversionTickerComponent],
-})
-export class ConversionTickerModule { }

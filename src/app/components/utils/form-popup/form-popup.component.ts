@@ -1,22 +1,15 @@
 import {
   Component,
-  NgModule,
   Input,
   ViewChild,
   Output,
   EventEmitter,
 } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import {
-  DxButtonModule,
-  DxToolbarModule,
-  DxPopupModule,
-  DxValidationGroupModule,
   DxValidationGroupComponent,
   DxFormComponent,
 } from 'devextreme-angular';
-import { ScreenService } from 'src/app/services';
-import { ApplyPipeModule } from 'src/app/pipes/apply.pipe';
+import { ScreenService } from 'src/app/shared';
 
 @Component({
   selector: 'form-popup',
@@ -87,17 +80,3 @@ export class FormPopupComponent {
     };
   };
 }
-
-@NgModule({
-  imports: [
-    ApplyPipeModule,
-    DxButtonModule,
-    DxToolbarModule,
-    DxPopupModule,
-    DxValidationGroupModule,
-    CommonModule,
-  ],
-  declarations: [FormPopupComponent],
-  exports: [FormPopupComponent],
-})
-export class FormPopupModule {}

@@ -2,7 +2,6 @@ import {
   Component,
   EventEmitter,
   Input,
-  NgModule,
   Output, 
   ViewChild,
 } from '@angular/core';
@@ -14,8 +13,6 @@ import {
   DxValidatorModule
 } from 'devextreme-angular';
 import { ValidationRule, EditorStyle } from 'devextreme-angular/common';
-import { ApplyPipeModule } from 'src/app/pipes/apply.pipe';
-import { ContactStatusModule } from 'src/app/components/utils/contact-status/contact-status.component';
 
 
 @Component({
@@ -24,9 +21,9 @@ import { ContactStatusModule } from 'src/app/components/utils/contact-status/con
   styles: [],
 })
 export class PasswordTextBoxComponent {
-  @ViewChild('validator', { static: true }) validator: DxValidatorComponent;
+  @ViewChild('validator', { static: true }) validator!: DxValidatorComponent;
 
-  @Input() value: string;
+  @Input() value: string = '';
 
   @Input() placeholder = '';
 
@@ -47,7 +44,7 @@ export class PasswordTextBoxComponent {
     this.isPasswordMode = !this.isPasswordMode;
   }
 
-  onValueChange(value) {
+  onValueChange(value: any) {
     this.value = value;
     this.valueChange.emit(value);
     this.valueChanged.emit(value);
@@ -57,16 +54,3 @@ export class PasswordTextBoxComponent {
     this.validator?.instance.validate();
   }
 }
-
-@NgModule({
-  imports: [
-    ApplyPipeModule,
-    DxSelectBoxModule,
-    DxTextBoxModule,
-    ContactStatusModule,
-    DxValidatorModule,
-    CommonModule],
-  declarations: [PasswordTextBoxComponent],
-  exports: [PasswordTextBoxComponent],
-})
-export class PasswordTextBoxModule {}

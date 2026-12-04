@@ -3,7 +3,6 @@ import {
   OnInit,
   OnChanges,
   OnDestroy,
-  NgModule,
   Output,
   Input,
   SimpleChanges,
@@ -24,13 +23,7 @@ import {
   DxValidationGroupModule,
 } from 'devextreme-angular';
 import { DxButtonTypes } from 'devextreme-angular/ui/button';
-import {
-  FormTextboxModule,
-  FormPhotoModule,
-  CardActivitiesModule,
-  ContactStatusModule,
-} from 'src/app/components';
-import { ScreenService, DataService } from 'src/app/services';
+import { ScreenService, DataService } from 'src/app/shared';
 import { distinctUntilChanged, Subject, Subscription} from 'rxjs';
 import { Contact } from 'src/app/types/contact';
 
@@ -133,26 +126,3 @@ export class ContactPanelComponent implements OnInit, OnChanges, AfterViewChecke
     this.router.navigate(['/crm-contact-details']);
   };
 }
-
-@NgModule({
-  imports: [
-    DxAccordionModule,
-    DxButtonModule,
-    DxDropDownButtonModule,
-    DxToolbarModule,
-    DxLoadPanelModule,
-    DxScrollViewModule,
-    DxFormModule,
-    DxValidatorModule,
-    DxValidationGroupModule,
-
-    FormTextboxModule,
-    FormPhotoModule,
-    CardActivitiesModule,
-    ContactStatusModule,
-    CommonModule,
-  ],
-  declarations: [ContactPanelComponent],
-  exports: [ContactPanelComponent],
-})
-export class ContactPanelModule { }

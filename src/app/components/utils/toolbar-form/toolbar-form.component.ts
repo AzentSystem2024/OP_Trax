@@ -1,9 +1,6 @@
 import {
-  Component, Input, NgModule, Output, EventEmitter
+  Component, Input, Output, EventEmitter
 } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { DxToolbarModule } from 'devextreme-angular/ui/toolbar';
-import { DxButtonModule } from 'devextreme-angular/ui/button';
 
 @Component({
   selector: 'toolbar-form',
@@ -11,9 +8,9 @@ import { DxButtonModule } from 'devextreme-angular/ui/button';
   styleUrls: ['./toolbar-form.component.scss'],
 })
 export class ToolbarFormComponent {
-  @Input() isEditing: boolean;
+  @Input() isEditing: boolean = false;
 
-  @Input() titleClass: string;
+  @Input() titleClass: string = '';
 
   @Output() editModeToggled = new EventEmitter();
 
@@ -29,20 +26,7 @@ export class ToolbarFormComponent {
     this.editModeToggled.emit();
   }
 
-  handleSaveButtonClick (event) {
+  handleSaveButtonClick (event: any) {
     this.saveButtonClicked.emit(event);
   }
 }
-
-@NgModule({
-  imports: [
-    DxToolbarModule,
-    DxButtonModule,
-
-    CommonModule,
-  ],
-  providers: [],
-  exports: [ToolbarFormComponent],
-  declarations: [ToolbarFormComponent],
-})
-export class ToolbarFormModule { }

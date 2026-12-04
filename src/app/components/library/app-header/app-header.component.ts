@@ -1,6 +1,5 @@
 import {
   Component,
-  NgModule,
   Input,
   Output,
   EventEmitter,
@@ -12,13 +11,11 @@ import { CommonModule } from '@angular/common';
 import { DxButtonModule } from 'devextreme-angular/ui/button';
 import { DxToolbarModule } from 'devextreme-angular/ui/toolbar';
 
-import { UserPanelModule } from '../user-panel/user-panel.component';
-import { AuthService, DataService, IUser } from 'src/app/services';
-import { ThemeSwitcherModule } from 'src/app/components/library/theme-switcher/theme-switcher.component';
+import { AuthService, DataService, IUser } from 'src/app/shared';
 import { DxTooltipModule } from 'devextreme-angular';
 import { Router } from '@angular/router';
 import { CustomReuseStrategy } from 'src/app/custom-reuse-strategy';
-import { InactivityService } from 'src/app/services/inactivity.service';
+import { InactivityService } from 'src/app/shared/inactivity.service';
 import { alert as customAlert } from 'devextreme/ui/dialog';
 
 @Component({
@@ -151,24 +148,10 @@ export class AppHeaderComponent implements OnInit, OnDestroy {
   }
 
   changePassword() {
-    this.router.navigateByUrl('/change-password');
+    this.router.navigateByUrl('/system/change-password');
   }
 
   toggleMenu = () => {
     this.menuToggle.emit();
   };
 }
-
-@NgModule({
-  imports: [
-    CommonModule,
-    DxButtonModule,
-    DxToolbarModule,
-    ThemeSwitcherModule,
-    UserPanelModule,
-    DxTooltipModule,
-  ],
-  declarations: [AppHeaderComponent],
-  exports: [AppHeaderComponent],
-})
-export class AppHeaderModule {}

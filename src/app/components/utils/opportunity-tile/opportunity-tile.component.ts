@@ -1,9 +1,8 @@
 import {
-  Component, NgModule, Input,
+  Component, Input,
 } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { Opportunity } from 'src/app/types/opportunities';
-import { NotificationService } from "src/app/services/notification.service";
+import { NotificationService } from "src/app/shared/notification.service";
 
 @Component({
   selector: 'opportunity-tile',
@@ -21,10 +20,3 @@ export class OpportunityTileComponent {
     constructor(private notificationService: NotificationService) {
     }
 }
-
-@NgModule({
-  imports: [CommonModule],
-  declarations: [OpportunityTileComponent],
-  exports: [OpportunityTileComponent],
-})
-export class OpportunityTileModule { }

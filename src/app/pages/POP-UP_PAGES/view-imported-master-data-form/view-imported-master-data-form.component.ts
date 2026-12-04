@@ -1,24 +1,11 @@
-import { CommonModule } from '@angular/common';
 import {
   Component,
   Input,
-  NgModule,
   OnChanges,
   SimpleChanges,
 } from '@angular/core';
-import { BrowserModule } from '@angular/platform-browser';
-import {
-  DxButtonModule,
-  DxDataGridModule,
-  DxLoadPanelModule,
-  DxProgressBarModule,
-  DxTemplateModule,
-  DxTextBoxModule,
-  DxTooltipModule,
-  DxValidatorModule,
-} from 'devextreme-angular';
-import { MasterReportService } from '../../MASTER PAGES/master-report.service';
 import DataSource from 'devextreme/data/data_source';
+import { MasterImportService } from 'src/app/features/masters/services/master-import.service';
 
 @Component({
   selector: 'app-view-imported-master-data-form',
@@ -35,7 +22,7 @@ export class ViewImportedMasterDataFormComponent implements OnChanges {
   importedDate: any;
   user: any;
   isLoading: boolean = false;
-  constructor(private service: MasterReportService) {}
+  constructor(private masterImportService: MasterImportService) {}
 
   clearData() {
     this.dataSource = [];
@@ -54,7 +41,7 @@ export class ViewImportedMasterDataFormComponent implements OnChanges {
         load: () => {
           return new Promise((resolve, reject) => {
             // API call to get data based on the formdata ID
-            this.service.get_Imported_Data_By_Id(this.formdata.ID).subscribe(
+            this.masterImportService.get_Imported_Data_By_Id(this.formdata.ID).subscribe(
               (res: any) => {
                 if (res) {
                   // Store general information for display
@@ -76,32 +63,32 @@ export class ViewImportedMasterDataFormComponent implements OnChanges {
                   switch (this.formdata.MasterID) {
                     case 1:
                       data = res.import_clinician.map(
-                        ({ ID, LogID, ...rest }) => rest
+                        ({ ID, LogID, ...rest }: { ID: any; LogID: any; [key: string]: any }) => rest
                       );
                       break;
                     case 2:
                       data = res.import_Denial.map(
-                        ({ ID, LogID, ...rest }) => rest
+                        ({ ID, LogID, ...rest }: { ID: any; LogID: any; [key: string]: any }) => rest
                       );
                       break;
                     case 3:
                       data = res.import_Insurance.map(
-                        ({ ID, LogID, ...rest }) => rest
+                        ({ ID, LogID, ...rest }: { ID: any; LogID: any; [key: string]: any }) => rest
                       );
                       break;
                     case 4:
                       data = res.import_Cpt.map(
-                        ({ ID, LogID, ...rest }) => rest
+                        ({ ID, LogID, ...rest }: { ID: any; LogID: any; [key: string]: any }) => rest
                       );
                       break;
                     case 5:
                       data = res.import_department.map(
-                        ({ ID, LogID, ...rest }) => rest
+                        ({ ID, LogID, ...rest }: { ID: any; LogID: any; [key: string]: any }) => rest
                       );
                       break;
                     case 6:
                       data = res.import_accounts.map(
-                        ({ ID, LogID, ...rest }) => rest
+                        ({ ID, LogID, ...rest }: { ID: any; LogID: any; [key: string]: any }) => rest
                       );
                       break;
                     default:
@@ -123,21 +110,3 @@ export class ViewImportedMasterDataFormComponent implements OnChanges {
     }
   }
 }
-@NgModule({
-  imports: [
-    CommonModule,
-    DxTemplateModule,
-    DxTextBoxModule,
-    DxButtonModule,
-    DxDataGridModule,
-    DxValidatorModule,
-    DxProgressBarModule,
-    BrowserModule,
-    DxTooltipModule,
-    DxLoadPanelModule,
-  ],
-  providers: [],
-  declarations: [ViewImportedMasterDataFormComponent],
-  exports: [ViewImportedMasterDataFormComponent],
-})
-export class ViewImportedMasterDataFormModule {}

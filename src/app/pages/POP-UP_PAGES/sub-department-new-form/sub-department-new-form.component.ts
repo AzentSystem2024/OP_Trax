@@ -1,15 +1,11 @@
-import { Component, EventEmitter, NgModule, OnInit, Output, ViewChild } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { DxButtonModule, DxCheckBoxModule, DxFormComponent, DxFormModule, DxTextAreaModule, DxValidationGroupComponent, DxValidationGroupModule, DxValidatorModule } from 'devextreme-angular';
-import { FormTextboxModule, FormPhotoUploaderModule } from 'src/app/components';
+import { Component, EventEmitter, Output, ViewChild } from '@angular/core';
+import { DxValidationGroupComponent } from 'devextreme-angular';
 import { getSizeQualifier } from 'src/app/services/screen.service';
-import { ReactiveFormsModule } from '@angular/forms';
-import { NotificationService } from 'src/app/services/notification.service';
-import { DataService } from 'src/app/services';
-import { DxSelectBoxModule } from 'devextreme-angular';
-import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
-import { MasterReportService } from '../../MASTER PAGES/master-report.service';
+import { NotificationService } from 'src/app/shared/notification.service';
+import { DataService } from 'src/app/shared';
 import validationEngine from 'devextreme/ui/validation_engine';
+import { MasterLookupService } from 'src/app/features/masters/services/master-lookup.service';
+import { DepartmentMasterService } from 'src/app/features/masters/services/department-master.service';
 
 @Component({
   selector: 'sub-department-new-form',
@@ -35,7 +31,7 @@ export class SubDepartmentNewFormComponent {
 
   getSizeQualifier = getSizeQualifier;
 
-  constructor(private service: MasterReportService, private notificationService: NotificationService) {
+  constructor(private masterLookupService: MasterLookupService, private departmentMasterService: DepartmentMasterService, private notificationService: NotificationService) {
     this.getCostBucket_DropDown();
   }
 
@@ -48,7 +44,7 @@ export class SubDepartmentNewFormComponent {
   }
   //=============Get Denial Type Drop dwn Data==============================
   getCostBucket_DropDown() {
-    this.service.Get_GropDown('DEPARTMENT').subscribe((data: any) => {
+    this.masterLookupService.Get_GropDown('DEPARTMENT').subscribe((data: any) => {
       this.Department_DropDownData = data;
     });
   }
@@ -63,7 +59,7 @@ export class SubDepartmentNewFormComponent {
       return;
     }
 
-    this.service.getSubDepartmentData().subscribe({
+    this.departmentMasterService.getSubDepartmentData().subscribe({
       next: (res: any) => {
         const existing = res.datas?.some(
           (item: any) =>
@@ -81,7 +77,7 @@ export class SubDepartmentNewFormComponent {
   const result = validationGroup.instance.validate();
 
   if (result.status === 'pending') {
-    result.complete.then((res: any) => {
+    result.complete?.then((res: any) => {
       if (res.isValid) {
         this.proceedToSave();
       }
@@ -95,7 +91,7 @@ proceedToSave() {
   const subdep = this.newDepartmentData.SUB_DEPARTMENT;
   const departmentID = this.newDepartmentData.DEPARTMENT_ID;
 
-  this.service.addSubDepartment(subdep, departmentID).subscribe((res: any) => {
+  this.departmentMasterService.addSubDepartment(subdep, departmentID).subscribe((res: any) => {
     if (res.flag === '1') {
       this.notificationService.showNotification("Sub Department saved successfully!", "success");
       this.newDepartmentData.SUB_DEPARTMENT = '';
@@ -107,24 +103,3 @@ proceedToSave() {
   });
 }
 }
-
-@NgModule({
-  imports: [
-    DxTextBoxModule,
-    DxFormModule,
-    DxValidatorModule,
-    FormTextboxModule,
-    FormPhotoUploaderModule,
-    CommonModule,
-    ReactiveFormsModule,
-    DxSelectBoxModule,
-    DxTextAreaModule,
-    DxCheckBoxModule,
-    DxButtonModule,
-    DxValidatorModule,
-    DxValidationGroupModule
-  ],
-  declarations: [SubDepartmentNewFormComponent],
-  exports: [SubDepartmentNewFormComponent],
-})
-export class SubDepartmentNewFormModule {}

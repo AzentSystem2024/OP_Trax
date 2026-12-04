@@ -1,10 +1,8 @@
 import {
   Component,
-  NgModule,
   Input,
 } from '@angular/core';
-import { CardAnalyticsModule } from '../../library/card-analytics/card-analytics.component';
-import { DxVectorMapModule, DxVectorMapTypes } from 'devextreme-angular/ui/vector-map';
+import { DxVectorMapTypes } from 'devextreme-angular/ui/vector-map';
 
 // import * as mapsData from 'devextreme-dist/js/vectormap-data/usa.js';
 import { MapLayerElement } from 'devextreme/viz/vector_map';
@@ -35,13 +33,3 @@ export class SalesMapCardComponent {
     }
   }
 }
-
-@NgModule({
-  imports: [
-    CardAnalyticsModule,
-    DxVectorMapModule,
-  ],
-  declarations: [SalesMapCardComponent],
-  exports: [SalesMapCardComponent],
-})
-export class SalesMapCardModule { }

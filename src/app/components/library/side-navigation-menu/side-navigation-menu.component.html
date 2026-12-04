@@ -9,6 +9,7 @@
     [(selectedItemKeys)]="selectedItemKeys"
     [focusStateEnabled]="false"
     (onItemClick)="onItemClick($event)"
+    (onItemExpanded)="onTreeItemExpanded($event)"
     expandEvent="click"
     [searchEnabled]="true"
     searchMode="contains"

@@ -1,8 +1,8 @@
-import { Component, NgModule, Input, ViewChild, ElementRef } from '@angular/core';
+import { Component, Input, ViewChild, ElementRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
 import { DxListModule, DxListTypes } from 'devextreme-angular/ui/list';
-import { IUser } from '../../../services/auth.service';
+import { IUser } from '../../../shared/auth.service';
 
 @Component({
   selector: 'user-menu-section',
@@ -20,7 +20,7 @@ export class UserMenuSectionComponent {
   @Input()
   user!: IUser | null;
 
-  @ViewChild('userInfoList', { read: ElementRef }) userInfoList: ElementRef<HTMLElement>;
+  @ViewChild('userInfoList', { read: ElementRef }) userInfoList!: ElementRef<HTMLElement>;
 
 
   constructor() {}
@@ -29,13 +29,3 @@ export class UserMenuSectionComponent {
     e.itemData?.onClick();
   }
 }
-
-@NgModule({
-  imports: [
-    DxListModule,
-    CommonModule,
-  ],
-  declarations: [UserMenuSectionComponent],
-  exports: [UserMenuSectionComponent],
-})
-export class UserMenuSectionModule { }

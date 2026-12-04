@@ -4,7 +4,6 @@ import {
   AfterViewInit,
   ChangeDetectorRef,
   Component,
-  NgModule,
   OnInit,
   QueryList,
   ViewChildren,
@@ -15,13 +14,11 @@ import {
   DxTextBoxModule,
 } from 'devextreme-angular';
 import { FormsModule } from '@angular/forms';
-import { CardAuthModule } from '../card-auth/card-auth.component';
-import { ResetPasswordFormModule } from '../reset-password-form/reset-password-form.component';
 import { SingleCardModule } from 'src/app/layouts';
 import { confirm } from 'devextreme/ui/dialog';
-import { InactivityService } from 'src/app/services/inactivity.service';
-import { AuthService } from 'src/app/services/auth.service';
-import { NotificationService } from "src/app/services/notification.service";
+import { InactivityService } from 'src/app/shared/inactivity.service';
+import { AuthService } from 'src/app/shared/auth.service';
+import { NotificationService } from "src/app/shared/notification.service";
 
 @Component({
   selector: 'app-two-step-verification',
@@ -54,9 +51,9 @@ export class TwoStepVerificationComponent implements OnInit, AfterViewInit {
 
   logData: any;
 
-  mfaEmail: boolean = null;
-  mfaWhatsapp: boolean = null;
-  mfaSMS: boolean = null;
+  mfaEmail: boolean | null = null;
+  mfaWhatsapp: boolean | null = null;
+  mfaSMS: boolean | null = null;
   mfaAuthenticator: boolean = false;
   isGoogleAuthSetup: boolean = false;
   qrCodeImageUrl: string = '';
@@ -72,9 +69,9 @@ export class TwoStepVerificationComponent implements OnInit, AfterViewInit {
   userWhatsappNum: any;
 
   instructionText: string = '';
-  smsOtpHeading: string;
-  emailOtpHeading: string;
-  whatsappOtpHeading: string;
+  smsOtpHeading: string = '';
+  emailOtpHeading: string = '';
+  whatsappOtpHeading: string = '';
 
   currentOtpStep = '';
   MFASingleToken: any;
@@ -312,7 +309,7 @@ export class TwoStepVerificationComponent implements OnInit, AfterViewInit {
 
     // If no more steps are applicable, log the user in
     this.inactive.setUserlogginValue();
-    this.router.navigateByUrl('/analytics-dashboard');
+    this.router.navigateByUrl('/home/analytics-dashboard');
   }
 
   // =================== Verify OTP =======================
@@ -404,18 +401,3 @@ export class TwoStepVerificationComponent implements OnInit, AfterViewInit {
     }, 1000);
   }
 }
-
-@NgModule({
-  imports: [
-    CommonModule,
-    CardAuthModule,
-    ResetPasswordFormModule,
-    DxButtonModule,
-    FormsModule,
-    SingleCardModule,
-    DxTextBoxModule,
-  ],
-  declarations: [TwoStepVerificationComponent],
-  exports: [TwoStepVerificationComponent],
-})
-export class TwoStepVerificationModule {}
