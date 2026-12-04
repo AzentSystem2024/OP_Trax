@@ -80,7 +80,7 @@ import { UserComponent } from './pages/user/user.component';
 import { UserNewFormComponent } from './pages/user/pop-up-pages/user-new-form/user-new-form.component';
 import { UserEditFormComponent } from './pages/user/pop-up-pages/user-edit-form/user-edit-form.component';
 import { UserLevelMasterComponent } from './pages/user-role-master/user-role-master.component';
-import { ResetPasswordModule } from '../system/pages/security-policy/pop-up-pages/reset-password/reset-password.component';
+import { ResetPasswordComponent } from '../system/pages/security-policy/pop-up-pages/reset-password/reset-password.component';
 
 @NgModule({
   declarations: [
@@ -136,7 +136,7 @@ import { ResetPasswordModule } from '../system/pages/security-policy/pop-up-page
     DxValidationGroupModule,
     DxValidatorModule,
     DxoSummaryModule,
-    ResetPasswordModule,
+    ResetPasswordComponent,
   ],
   exports: [
     AdocClassChangePopupComponent,

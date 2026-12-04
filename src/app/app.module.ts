@@ -16,7 +16,6 @@ import { AppRoutingModule } from './app-routing.module';
 import { ThemeService } from './shared';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { TwoStepVerificationComponent } from './components/library/two-step-verification/two-step-verification.component';
-import { ResetPasswordModule } from './features/system/pages/security-policy/pop-up-pages/reset-password/reset-password.component';
 import { PopupsModule } from './pages/POP-UP_PAGES/popups.module';
 import { RouteReuseStrategy } from '@angular/router';
 import { CustomReuseStrategy } from './custom-reuse-strategy';
@@ -42,7 +41,6 @@ export function initializeApp(configService: ConfigService) {
     DxFormModule,
     ReactiveFormsModule,
     FormsModule,
-    ResetPasswordModule,
     PopupsModule,
   ],
   providers: [

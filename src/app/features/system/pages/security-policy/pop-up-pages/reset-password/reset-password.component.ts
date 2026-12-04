@@ -3,9 +3,7 @@ import {
   Component,
   EventEmitter,
   Input,
-  NgModule,
   OnChanges,
-  OnInit,
   Output,
   SimpleChanges,
 } from '@angular/core';
@@ -21,6 +19,15 @@ import { UserMasterService } from 'src/app/features/masters/services/user-master
 
 @Component({
   selector: 'app-reset-password',
+  standalone: true,
+  imports: [
+    CommonModule,
+    DxTextBoxModule,
+    DxButtonModule,
+    DxValidatorModule,
+    DxTooltipModule,
+    DxPopupModule,
+  ],
   templateUrl: './reset-password.component.html',
   styleUrls: ['./reset-password.component.scss'],
 })
@@ -237,17 +244,3 @@ export class ResetPasswordComponent implements OnChanges {
     this.closeForm.emit();
   }
 }
-@NgModule({
-  imports: [
-    CommonModule,
-    DxTextBoxModule,
-    DxButtonModule,
-    DxValidatorModule,
-    DxTooltipModule,
-    DxPopupModule,
-  ],
-  providers: [],
-  declarations: [ResetPasswordComponent],
-  exports: [ResetPasswordComponent],
-})
-export class ResetPasswordModule {}
