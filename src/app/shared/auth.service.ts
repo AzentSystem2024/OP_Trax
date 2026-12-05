@@ -96,11 +96,46 @@ export class AuthService {
     return this.http.get<any>(`${this.BaseURL}test`, { observe: 'response' });
   }
 
-  initializeProject(version: any) {
+  initializeProject(
+    version?: any,
+    isRegistration: boolean = false,
+    customerKey?: string,
+    productKey?: string,
+    isApproved: boolean = true,
+  ) {
+    if (isRegistration) {
+      return this.http.post(`${this.BaseURL}CustomerInfo/getinfo`, {
+        CustomerKey: customerKey,
+        ProductKey: productKey,
+        ProductVersion: version,
+        IsApproved: isApproved,
+      });
+    }
+
     const data = {
       ProductVersion: version,
+      IsApproved: isApproved,
     };
     return this.http.post(`${this.BaseURL}CustomerInfo/getinfo`, data);
+  }
+
+  registerLicense(
+    customerKey: string,
+    productKey: string,
+    isApproved: boolean = false,
+    productVersion?: string,
+  ) {
+    return this.initializeProject(
+      productVersion,
+      true,
+      customerKey,
+      productKey,
+      isApproved,
+    );
+  }
+
+  getLicenseInfo() {
+    return this.http.get<any>(`${this.BaseURL}CustomerInfo/licenseinfo`);
   }
 
   logIn(username: any, password: any, forcelogin: any) {

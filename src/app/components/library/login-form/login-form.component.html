@@ -223,3 +223,9 @@
 </dx-popup>
 -->
 
+<app-license-registration
+  [(visible)]="isLicensePopupVisible"
+  [productKey]="licenseProductKey"
+  (registered)="onLicenseRegistered()"
+></app-license-registration>
+

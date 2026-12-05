@@ -51,6 +51,7 @@ const legacyFeaturePaths: Record<string, string> = {
   'post-office-credentials': 'system/post-office-credentials',
   'security-policy': 'system/security-policy',
   'license-info-page': 'system/license-info-page',
+  'license-registration': 'system/license-registration',
   'notification-settings-page': 'system/notification-settings-page',
   'Email-Log-Scheduling': 'system/Email-Log-Scheduling',
   'change-password': 'system/change-password',

@@ -4,6 +4,7 @@ import { AuthGuardService } from 'src/app/shared';
 import { SecurityPolicyComponent } from './pages/security-policy/security-policy.component';
 import { PostOfficeCredentialsComponent } from './pages/post-office-credentials/post-office-credentials.component';
 import { LicenseInfoComponent } from './pages/license-info/license-info.component';
+import { LicenseRegistrationPageComponent } from './pages/license-registration/license-registration-page.component';
 import { NotificationSettingsComponent } from './pages/notificarion-settings/notificarion-settings.component';
 import { EmailLogDataComponent } from './pages/Report-Email-Schedule/email-log-data.component';
 import { AutoDownloadSettingsComponent } from 'src/app/pages/ACTIVITY/download-settings/auto-download-settings.component';
@@ -18,6 +19,7 @@ const routes: Routes = [
   { path: 'post-office-credentials', component: PostOfficeCredentialsComponent, canActivate: [AuthGuardService] },
   { path: 'security-policy', component: SecurityPolicyComponent, canActivate: [AuthGuardService] },
   { path: 'license-info-page', component: LicenseInfoComponent, canActivate: [AuthGuardService] },
+  { path: 'license-registration', component: LicenseRegistrationPageComponent, canActivate: [AuthGuardService] },
   { path: 'notification-settings-page', component: NotificationSettingsComponent, canActivate: [AuthGuardService] },
   { path: 'Email-Log-Scheduling', component: EmailLogDataComponent, canActivate: [AuthGuardService] },
   { path: 'change-password', component: ChangePasswordComponent },

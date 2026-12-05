@@ -36,6 +36,7 @@ import { AppSignInComponent } from 'src/app/pages/sign-in-form/sign-in-form.comp
 import { AppSignUpComponent } from 'src/app/pages/sign-up-form/sign-up-form.component';
 import { EmailLogDataComponent } from './pages/Report-Email-Schedule/email-log-data.component';
 import { LicenseInfoComponent } from './pages/license-info/license-info.component';
+import { LicenseRegistrationPageComponent } from './pages/license-registration/license-registration-page.component';
 import { PostOfficeCredentialsComponent } from './pages/post-office-credentials/post-office-credentials.component';
 import { SecurityPolicyComponent } from './pages/security-policy/security-policy.component';
 import { NotificationSettingsComponent } from './pages/notificarion-settings/notificarion-settings.component';
@@ -44,6 +45,7 @@ import { NotificationSettingsComponent } from './pages/notificarion-settings/not
 @NgModule({
   declarations: [
     LicenseInfoComponent,
+    LicenseRegistrationPageComponent,
     PostOfficeCredentialsComponent,
     SecurityPolicyComponent,
     NotificationSettingsComponent,

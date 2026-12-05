@@ -1,0 +1,308 @@
+<dx-popup
+  [(visible)]="visible"
+  [width]="isRegistered ? 720 : 540"
+  [height]="'auto'"
+  [maxHeight]="'92vh'"
+  [showTitle]="false"
+  [dragEnabled]="false"
+  [hideOnOutsideClick]="false"
+  [showCloseButton]="false"
+  [shading]="true"
+  shadingColor="rgba(15, 23, 42, 0.75)"
+  [wrapperAttr]="{ class: 'license-registration-popup-wrapper' }"
+>
+  <!-- Step 1: License Registration Input Form -->
+  <div class="license-card" *ngIf="!isRegistered">
+    <!-- Header with Emblem -->
+    <div class="license-header">
+      <div class="license-icon-badge">
+        <img
+          src="assets/OPtrax Logo.png"
+          alt="OPTrax Logo"
+          class="badge-shield-img"
+        />
+      </div>
+      <div class="license-title-wrap">
+        <h3 class="license-title">Product Registration</h3>
+        <p class="license-subtitle">
+          A valid license is required to activate and use OPTrax. Please enter
+          your license key below.
+        </p>
+      </div>
+    </div>
+
+    <!-- License Alert Banner -->
+    <div class="license-notice">
+      <div class="notice-icon">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <circle cx="12" cy="12" r="10" />
+          <line x1="12" y1="8" x2="12" y2="12" />
+          <line x1="12" y1="16" x2="12.01" y2="16" />
+        </svg>
+      </div>
+      <span class="notice-text">
+        License verification indicated no active license found. Enter your
+        license key to activate the product.
+      </span>
+    </div>
+
+    <!-- Form Body -->
+    <form class="license-form" (ngSubmit)="onSubmit()">
+      <!-- Field 1: Product Key (Readonly) -->
+      <div class="field-group">
+        <label class="field-label" for="productKeyBox"> Product Key </label>
+        <div class="key-input-wrapper">
+          <dx-text-box
+            [value]="productKey"
+            [readOnly]="true"
+            [stylingMode]="'outlined'"
+            height="46"
+            class="custom-key-input readonly-key-input"
+          >
+          </dx-text-box>
+        </div>
+      </div>
+
+      <!-- Field 2: Customer Key (Input) -->
+      <div class="field-group">
+        <label class="field-label" for="customerKeyInput">
+          License Key <span class="required-star">*</span>
+        </label>
+        <div class="key-input-wrapper">
+          <dx-text-box
+            [(value)]="customerKey"
+            placeholder="Enter your License Key (e.g. ZGCZ-XXXX-XXXX-XXXX)"
+            [stylingMode]="'outlined'"
+            height="46"
+            class="custom-key-input"
+            (onEnterKey)="onSubmit()"
+          >
+          </dx-text-box>
+        </div>
+        <div class="error-msg" *ngIf="errorMessage">
+          <i class="dx-icon-warning"></i>
+          <span>{{ errorMessage }}</span>
+        </div>
+        <span class="field-hint" *ngIf="!errorMessage">
+          Provided with your organization's license key.
+        </span>
+      </div>
+
+      <!-- Actions -->
+      <div class="license-actions">
+        <dx-button
+          type="default"
+          stylingMode="contained"
+          class="submit-license-btn"
+          [disabled]="isSubmitting"
+          (onClick)="onSubmit()"
+        >
+          <div *dxTemplate="let data of 'content'" class="btn-label-wrap">
+            <span *ngIf="!isSubmitting">Register License</span>
+            <span *ngIf="isSubmitting" class="loading-state">
+              <span>Registering</span>
+              <span class="animated-dots">
+                <span class="dot">.</span>
+                <span class="dot">.</span>
+                <span class="dot">.</span>
+              </span>
+            </span>
+          </div>
+        </dx-button>
+      </div>
+    </form>
+
+    <!-- Support Help Footer -->
+    <div class="license-footer">
+      <p class="help-text">
+        Need assistance with your license? Please contact your administrator.
+      </p>
+    </div>
+  </div>
+
+  <!-- Step 2: License Registration Success & Details Popup -->
+  <div class="license-card license-success-card" *ngIf="isRegistered">
+    <!-- Header with OPTrax Emblem -->
+    <div class="license-header">
+      <div class="license-icon-badge">
+        <img
+          src="assets/OPtrax Logo.png"
+          alt="OPTrax Logo"
+          class="badge-shield-img"
+        />
+      </div>
+      <div class="license-title-wrap">
+        <h3 class="license-title">License Info</h3>
+      </div>
+    </div>
+
+    <!-- Registration Summary (Licensed To, Product Key, License Key) -->
+    <div class="license-details-container">
+      <!-- Licensed To -->
+      <div class="detail-box licensed-to-box">
+        <div class="detail-label">Licensed To</div>
+        <div class="licensed-to-val">
+          {{ registrationData?.CUST_NAME || '—' }}
+        </div>
+      </div>
+
+      <!-- Keys Row: Product Key & License Key -->
+      <div class="license-keys-row">
+        <div class="detail-box key-box">
+          <div class="detail-label">Product Key</div>
+          <div class="key-value-text">
+            {{ registrationData?.PRODUCT_KEY || '—' }}
+          </div>
+        </div>
+
+        <div class="detail-box key-box">
+          <div class="detail-label">License Key</div>
+          <div class="key-value-text">
+            {{ registrationData?.CUSTOMER_KEY || '—' }}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Facility Info Section -->
+    <div class="facility-section">
+      <div class="facility-section-header">
+        <div class="section-title-wrap">
+          <svg
+            class="section-icon"
+            xmlns="http://www.w3.org/2000/svg"
+            width="15"
+            height="15"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+          </svg>
+          <h4 class="facility-section-title">Facility Information</h4>
+          <span class="facility-count-badge">{{
+            registrationData?.FacilityInfo?.length || 0
+          }}</span>
+        </div>
+      </div>
+
+      <!-- Facilities Table -->
+      <div
+        class="table-container"
+        *ngIf="
+          registrationData?.FacilityInfo &&
+          registrationData.FacilityInfo.length > 0
+        "
+      >
+        <table class="facility-table">
+          <thead>
+            <tr>
+              <th>Facility License</th>
+              <th>Facility Name</th>
+              <th>Post Office</th>
+              <th>Expiry Date</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let facility of registrationData.FacilityInfo">
+              <td class="col-license">
+                {{
+                  facility.FACILITY_LICENSE ||
+                    facility.FacilityLicense ||
+                    facility.facility_license ||
+                    '—'
+                }}
+              </td>
+              <td
+                class="col-name"
+                [title]="
+                  facility.FACILITY_NAME ||
+                  facility.FacilityName ||
+                  facility.facility_name
+                "
+              >
+                {{
+                  facility.FACILITY_NAME ||
+                    facility.FacilityName ||
+                    facility.facility_name ||
+                    '—'
+                }}
+              </td>
+              <td class="col-postoffice">
+                {{
+                  facility.POST_OFFICE ||
+                    facility.PostOffice ||
+                    facility.post_office ||
+                    '—'
+                }}
+              </td>
+              <td class="col-expiry">
+                {{
+                  formatExpiryDate(
+                    facility.EXPIRY_DATE ||
+                      facility.ExpiryDate ||
+                      facility.expiry_date
+                  )
+                }}
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Empty state if no facilities -->
+      <div
+        class="empty-facilities"
+        *ngIf="
+          !registrationData?.FacilityInfo ||
+          registrationData.FacilityInfo.length === 0
+        "
+      >
+        <p>No facility details associated with this license.</p>
+      </div>
+    </div>
+
+    <!-- Actions -->
+    <div class="license-actions">
+      <dx-button
+        text="Cancel"
+        type="normal"
+        stylingMode="outlined"
+        class="cancel-btn"
+        [disabled]="isProceeding"
+        (onClick)="onCancel()"
+      ></dx-button>
+      <dx-button
+        type="default"
+        stylingMode="contained"
+        class="submit-license-btn success-proceed-btn"
+        [disabled]="isProceeding"
+        (onClick)="onProceed()"
+      >
+        <div *dxTemplate="let data of 'content'" class="btn-label-wrap">
+          <span *ngIf="!isProceeding">Proceed</span>
+          <span *ngIf="isProceeding" class="loading-state">
+            <span>Proceeding</span>
+            <span class="animated-dots">
+              <span class="dot">.</span>
+              <span class="dot">.</span>
+              <span class="dot">.</span>
+            </span>
+          </span>
+        </div>
+      </dx-button>
+    </div>
+  </div>
+</dx-popup>

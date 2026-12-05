@@ -1,5 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { CUSTOM_ELEMENTS_SCHEMA, NgModule } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
 import {
   DxAccordionModule,
@@ -45,6 +46,7 @@ import { ChangePasswordFormComponent } from './change-password-form/change-passw
 import { ChangeProfilePasswordFormComponent } from './change-profile-password-form/change-profile-password-form.component';
 import { ContactPanelComponent } from './contact-panel/contact-panel.component';
 import { CreateAccountFormComponent } from './create-account-form/create-account-form.component';
+import { LicenseRegistrationComponent } from './license-registration/license-registration.component';
 import { LoginFormComponent } from './login-form/login-form.component';
 import { LoginOauthComponent } from './login-oauth/login-oauth.component';
 import { PasswordTextBoxComponent } from './password-text-box/password-text-box.component';
@@ -76,6 +78,7 @@ const uiComponents = [
   ChangeProfilePasswordFormComponent,
   ContactPanelComponent,
   CreateAccountFormComponent,
+  LicenseRegistrationComponent,
   LoginFormComponent,
   LoginOauthComponent,
   PasswordTextBoxComponent,
@@ -101,6 +104,7 @@ const uiComponents = [
 @NgModule({
   imports: [
     CommonModule,
+    FormsModule,
     RouterModule,
     DxAccordionModule,
     DxButtonModule,

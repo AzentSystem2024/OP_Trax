@@ -68,6 +68,9 @@ export class LoginFormComponent implements OnInit, OnDestroy {
   isResendingOtp: boolean = false;
   isVerifyingOtp: boolean = false;
 
+  isLicensePopupVisible: boolean = false;
+  licenseProductKey: string = 'AEIM-ZZZE-ZKZE-VZCG';
+
   constructor(
     private authService: AuthService,
     private router: Router,
@@ -109,6 +112,15 @@ export class LoginFormComponent implements OnInit, OnDestroy {
       // Allow if HTTP 200 OR flag === 1
       if (testRes.status !== 200 && testRes.body?.flag !== 1) {
         this.showNotify('Server Error. Please try again later.', 'error');
+        this.sharedService.triggerLoadComponent(false);
+        return;
+      }
+
+      // ===== STEP 0.5: CHECK LICENSE INFO =====
+      const licenseRes: any = await firstValueFrom(
+        this.authService.getLicenseInfo(),
+      );
+      if (licenseRes && this.handleMissingLicense(licenseRes)) {
         this.sharedService.triggerLoadComponent(false);
         return;
       }
@@ -215,6 +227,10 @@ export class LoginFormComponent implements OnInit, OnDestroy {
       this.showNotify(`Error: ${err.message}`, 'error');
       this.sharedService.triggerLoadComponent(false);
     }
+  }
+
+  onLicenseRegistered() {
+    this.isLicensePopupVisible = false;
   }
 
   // ====== Complete login helper ======
@@ -587,6 +603,43 @@ export class LoginFormComponent implements OnInit, OnDestroy {
 
   async ngOnInit(): Promise<void> {
     this.getSecurityPolicyData();
+    await this.checkLicenseOnInit();
+  }
+
+  private async checkLicenseOnInit(): Promise<void> {
+    try {
+      const licenseRes: any = await firstValueFrom(
+        this.authService.getLicenseInfo(),
+      );
+      if (licenseRes) {
+        this.handleMissingLicense(licenseRes);
+      }
+    } catch {
+      // If server is unreachable on initial load, onSubmit will handle connection check
+    }
+  }
+
+  private handleMissingLicense(initResponse: any): boolean {
+    const isFlag1 = initResponse?.flag === 1 || initResponse?.flag === '1';
+    const licenseExists = Boolean(
+      initResponse?.exists === true ||
+        initResponse?.exists === 'true' ||
+        initResponse?.exists === 1 ||
+        initResponse?.exists === '1',
+    );
+
+    if (isFlag1 && !licenseExists) {
+      this.licenseProductKey =
+        initResponse.PRODUCT_KEY ||
+        initResponse.ProductKey ||
+        initResponse.product_key ||
+        this.licenseProductKey ||
+        'AEIM-ZZZE-ZKZE-VZCG';
+      this.isLicensePopupVisible = true;
+      return true;
+    }
+
+    return false;
   }
 
   getSecurityPolicyData() {
